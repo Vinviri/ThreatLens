@@ -10,9 +10,10 @@ Every component exchanges data through the types defined here:
   ``RuleSet`` is all loaded rules plus their version.
 - ``Finding`` is one rule firing for one actor against one target in one deduplication
   window, with ``EvidenceItem``s that point back to the exact raw log lines.
+- ``Actor`` is everything one source IP did: its events, findings, risk score and a
+  chronological ``TimelineEntry`` list.
 
-Actor and Campaign models are added in later sessions together with the code that
-creates them.
+The Campaign model is added in a later session together with the code that creates it.
 """
 
 from __future__ import annotations
@@ -293,3 +294,55 @@ class Finding:
     score_contribution: int | None = None
     status: Status | None = None
     alert_reason: str | None = None
+
+
+class TimelineEntryType(StrEnum):
+    """Kind of item on a timeline."""
+
+    EVENT = "event"
+    FINDING = "finding"
+
+
+@dataclass(frozen=True, slots=True)
+class TimelineEntry:
+    """One item on a chronological timeline: an event or a finding, with a short summary."""
+
+    timestamp: datetime
+    entry_type: TimelineEntryType
+    ref_id: str
+    source_ip: str
+    target: str
+    summary: str
+
+
+@dataclass(frozen=True, slots=True)
+class ScoreItem:
+    """How much one rule added to an actor's risk score, and how many findings the cap left out."""
+
+    rule_id: str
+    risk_points: int
+    counted_findings: int
+    capped_findings: int
+    subtotal: int
+
+
+@dataclass(frozen=True, slots=True)
+class Actor:
+    """Everything one source IP did, with its risk score and status.
+
+    ``status`` is ALERT if any of the actor's findings is an alert, otherwise OBSERVED.
+    ``campaign_ids`` is filled in by the correlation engine.
+    """
+
+    source_ip: str
+    risk_score: int
+    risk_level: RiskLevel
+    status: Status
+    finding_ids: tuple[str, ...]
+    event_ids: tuple[str, ...]
+    campaign_ids: tuple[str, ...]
+    timeline: tuple[TimelineEntry, ...]
+    first_seen: datetime
+    last_seen: datetime
+    targets: tuple[str, ...]
+    score_breakdown: tuple[ScoreItem, ...]

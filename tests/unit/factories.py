@@ -15,6 +15,8 @@ from engine.models import (
     Aggregation,
     DetectionRule,
     EventType,
+    EvidenceItem,
+    Finding,
     LogSource,
     MatchCondition,
     Matcher,
@@ -110,4 +112,31 @@ def make_rule(
         attack_stage=attack_stage, description="d", rationale="r", limitations="l", false_positives=("f",),
         condition=condition, matchers=tuple(matchers), aggregation=aggregation,
         source_file=f"{rule_id}.yaml", source_text=text, source_sha256=sha256_hex(text.encode("utf-8")),
+    )
+
+
+def make_finding(
+    rule_id: str = "TL-901", ip: str = "192.0.2.10", seconds: float = 0, severity: Severity = Severity.LOW,
+    risk_points: int = 5, target: str = "web-server-01", attack_stage: str | None = "reconnaissance",
+    duration: float = 0, payload_signatures: tuple[str, ...] = (), events: list[NormalizedEvent] | None = None,
+) -> Finding:
+    """Build a finding directly (as the detector would), spanning ``[seconds, seconds + duration]``.
+
+    Without ``events``, one synthetic evidence item is created so the finding is never empty.
+    """
+    if events is None:
+        events = [http_event(seconds=seconds, ip=ip, target=target, path=f"/{rule_id.lower()}")]
+    finding_id = "fnd-" + sha256_hex(f"{rule_id}|{ip}|{target}|{seconds}".encode("utf-8"))[:16]
+    return Finding(
+        finding_id=finding_id, rule_id=rule_id, title=f"Test rule {rule_id}", severity=severity,
+        risk_points=risk_points, source_ip=ip, target=target, log_source=LogSource.NGINX,
+        mitre_tactic=None, mitre_technique=None, mitre_note="test", attack_stage=attack_stage,
+        timestamp=at(seconds), first_seen=at(seconds), last_seen=at(seconds + duration),
+        event_ids=tuple(e.event_id for e in events),
+        evidence=tuple(
+            EvidenceItem(e.event_id, e.timestamp, e.source_file, e.line_number, e.raw_log, e.raw_sha256, e.duplicate_of)
+            for e in events
+        ),
+        payload_signatures=payload_signatures, matched_conditions=("test",), detection_reason="test",
+        matched_rule_yaml=f"id: {rule_id}\n", rule_sha256=sha256_hex(f"id: {rule_id}\n".encode("utf-8")),
     )

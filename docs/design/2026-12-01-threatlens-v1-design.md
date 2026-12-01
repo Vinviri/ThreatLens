@@ -238,7 +238,25 @@ aggregation:             # optional
 - `severity`: the rule's severity is in `risk.alert_severities` (HIGH, CRITICAL). This applies regardless of the actor's score.
 - `actor_risk`: the actor's score is ≥ `risk.alert_escalation_score` (60), which escalates all of that actor's findings.
 
+When both apply, `alert_reason` is `severity`, because that finding would be an alert on its own.
+
 **Actor status.** `ALERT` if any of its findings is an alert, otherwise `OBSERVED`. Actors with no findings are `OBSERVED` with score 0.
+
+**Actor record.** One actor per source IP seen in the events.
+
+- **Fields:**
+  - the brief's fields (`source_ip`, `risk_score`, `risk_level`, `status`, `finding_ids`, `event_ids`, `campaign_ids`, `timeline`);
+  - `first_seen` and `last_seen`, across its events and findings;
+  - `targets` (sorted);
+  - `score_breakdown`: one item per rule with its points, counted findings, findings left out by the cap, and subtotal, so the score can be explained line by line.
+- **Order.** Actors are sorted by risk score (descending), then by IP numerically (IPv4 before IPv6), so `192.0.2.9` comes before `192.0.2.10`.
+- **Timeline.** The actor's events and findings, sorted by (`timestamp`, event before finding, ID), so a finding never appears before the event that triggered it.
+- **Timeline summaries.** Built from parsed fields, never from raw text:
+  - events: `GET /path?query -> 404` or `auth_failure for user root`;
+  - findings: `TL-001 <title> (LOW, OBSERVED)`.
+
+  They are still untrusted text for display purposes.
+- `campaign_ids` is filled in by the correlation engine.
 
 **Worked example.** IP A sends 20 recon requests within 4 minutes (TL-001), then 30 minutes later 8 more (TL-001, new window), using `nikto` throughout (TL-004).
 
