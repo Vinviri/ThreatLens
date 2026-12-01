@@ -1,9 +1,13 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App";
 import indexFixture from "./fixtures/index.json";
 import scenarioFixture from "./fixtures/scenario_3_coordinated_attack.json";
+
+/** The value shown under a total in the Overview stat strip. */
+const statValue = (label: string) => screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
+const overviewLoaded = () => screen.findByText("Events", { selector: "dt" });
 
 /** Serves the committed fixtures; any other data file is a 404, like a missing export. */
 function fixtureFetch(overrides: Record<string, () => Response> = {}): typeof fetch {
@@ -22,7 +26,8 @@ describe("App shell", () => {
   it("shows the selected scenario with its ruleset and totals", async () => {
     window.location.hash = "#/overview?scenario=scenario_3_coordinated_attack";
     render(<App fetchFn={fixtureFetch()} />);
-    expect(await screen.findByText(/85 events, 8 findings, 3 alerts, 10 actors, 1 campaign\./)).toBeInTheDocument();
+    await overviewLoaded();
+    expect(["Events", "Findings", "Alerts", "Actors", "Campaigns"].map(statValue)).toEqual(["85", "8", "3", "10", "1"]);
     expect(screen.getByRole("combobox", { name: "Scenario" })).toHaveValue("scenario_3_coordinated_attack");
     expect(screen.getByText("rs-ff069d434810")).toBeInTheDocument();
     // On load the replay sits at the end: visitors keep browsing until 07:29:22.
@@ -33,9 +38,9 @@ describe("App shell", () => {
   it("keeps the replay running while switching views", async () => {
     window.location.hash = "#/overview?scenario=scenario_3_coordinated_attack";
     render(<App fetchFn={fixtureFetch()} />);
-    await screen.findByText(/85 events/);
+    await overviewLoaded();
     fireEvent.click(screen.getByRole("button", { name: "Reset replay" }));
-    expect(screen.getByText(/^0 events, 0 findings/)).toBeInTheDocument();
+    expect(statValue("Events")).toBe("0");
     expect(screen.getByText("Before the first event")).toBeInTheDocument();
 
     vi.useFakeTimers();
@@ -47,6 +52,7 @@ describe("App shell", () => {
       fireEvent.click(screen.getByRole("tab", { name: "Actors" }));
       act(() => vi.advanceTimersByTime(1000));
       expect(screen.getByText("07:00:59 UTC")).toBeInTheDocument(); // still running, not reset
+      expect(screen.getByRole("region", { name: "Actor 203.0.113.70" })).toBeInTheDocument(); // the recon actor, live
 
       fireEvent.click(screen.getByRole("tab", { name: "Overview" }));
       fireEvent.click(screen.getByRole("button", { name: "Pause replay" }));
@@ -61,10 +67,19 @@ describe("App shell", () => {
   it("jumps to a detection when its dot on the spine is clicked", async () => {
     window.location.hash = "#/overview?scenario=scenario_3_coordinated_attack";
     render(<App fetchFn={fixtureFetch()} />);
-    await screen.findByText(/85 events/);
+    await overviewLoaded();
     fireEvent.click(screen.getByRole("button", { name: /^TL-002 SSH brute force, High, 198\.51\.100\.90 at 07:06:00 UTC$/ }));
     expect(screen.getByText("07:06:00 UTC")).toBeInTheDocument();
-    expect(screen.getByText(/^\d+ events, 4 findings, 2 alerts/)).toBeInTheDocument();
+    expect([statValue("Findings"), statValue("Alerts")]).toEqual(["4", "2"]);
+  });
+
+  it("opens an actor from the detections feed", async () => {
+    window.location.hash = "#/overview?scenario=scenario_3_coordinated_attack";
+    render(<App fetchFn={fixtureFetch()} />);
+    const feed = await screen.findByRole("region", { name: "Detections" });
+    fireEvent.click(within(feed).getAllByRole("button", { name: "198.51.100.90" })[0]!);
+    expect(window.location.hash).toBe("#/actors/198.51.100.90?scenario=scenario_3_coordinated_attack");
+    expect(screen.getByRole("region", { name: "Actor 198.51.100.90" })).toBeInTheDocument();
   });
 
   it("switches views through the URL hash and the keyboard", async () => {
@@ -91,7 +106,7 @@ describe("App shell", () => {
     const user = userEvent.setup();
     window.location.hash = "#/overview?scenario=scenario_3_coordinated_attack";
     render(<App fetchFn={fixtureFetch()} />);
-    await screen.findByText(/85 events/);
+    await overviewLoaded();
     await user.selectOptions(screen.getByRole("combobox", { name: "Scenario" }), "scenario_1_botnet_noise");
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("scenario_1_botnet_noise.json (HTTP 404)"));
     expect(screen.getByRole("combobox", { name: "Scenario" })).toHaveValue("scenario_1_botnet_noise");

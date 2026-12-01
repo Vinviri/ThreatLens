@@ -5,6 +5,8 @@ import { useHashRoute, type View } from "./hooks/useHashRoute";
 import { useLoad } from "./hooks/useLoad";
 import { ReplayProvider } from "./features/replay/ReplayContext";
 import { TimeSpine } from "./features/replay/TimeSpine";
+import { ActorsPage } from "./pages/ActorsPage";
+import { OverviewPage } from "./pages/OverviewPage";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 import type { AnalysisOutput, ScenarioIndex } from "./utils/analysisTypes";
 import { loadAnalysis, loadIndex } from "./utils/loadAnalysis";
@@ -27,6 +29,8 @@ export default function App({ fetchFn = fetch }: AppProps) {
 
   const selectScenario = (scenarioId: string) => navigate({ view: route.view, id: null, scenario: scenarioId });
   const selectView = (view: View) => navigate({ view, id: null, scenario: selected?.scenario_id ?? null });
+  const openActor = (ip: string) => navigate({ view: "actors", id: ip, scenario: selected?.scenario_id ?? null });
+  const openCampaign = (id: string) => navigate({ view: "campaigns", id, scenario: selected?.scenario_id ?? null });
 
   if (index.status === "loading") return <Loading what="scenarios" />;
   if (index.status === "error") return <LoadFailed message={index.message} />;
@@ -47,7 +51,11 @@ export default function App({ fetchFn = fetch }: AppProps) {
           <TimeSpine />
           <TabBar current={route.view} onChange={selectView} />
           <main id={`panel-${route.view}`} role="tabpanel" aria-labelledby={`tab-${route.view}`} aria-label={VIEW_LABELS[route.view]}>
-            <PlaceholderPage view={route.view} analysis={ready} />
+            {route.view === "overview" && <OverviewPage analysis={ready} onOpenActor={openActor} onOpenCampaign={openCampaign} />}
+            {route.view === "actors" && (
+              <ActorsPage analysis={ready} selectedIp={route.id} onSelectActor={openActor} onOpenCampaign={openCampaign} />
+            )}
+            {(route.view === "campaigns" || route.view === "parse-log") && <PlaceholderPage view={route.view} analysis={ready} />}
           </main>
         </ReplayProvider>
       )}

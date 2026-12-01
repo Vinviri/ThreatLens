@@ -32,10 +32,20 @@ export interface ReplayContextValue {
 
 const ReplayContext = createContext<ReplayContextValue | null>(null);
 
-export function ReplayProvider({ analysis, children }: { analysis: AnalysisOutput; children: ReactNode }) {
+interface ReplayProviderProps {
+  analysis: AnalysisOutput;
+  /** Start at this time instead of the end (tests; later, deep links). */
+  initialTime?: number;
+  children: ReactNode;
+}
+
+export function ReplayProvider({ analysis, initialTime, children }: ReplayProviderProps) {
   const index = useMemo(() => buildReplayIndex(analysis), [analysis]);
   const spine = useMemo(() => spineData(index, bucketCountFor(index.range)), [index]);
-  const [clock, dispatch] = useReducer(clockReducer, index.range, initialClock);
+  const [clock, dispatch] = useReducer(clockReducer, index.range, (range) => {
+    const clock = initialClock(range);
+    return initialTime === undefined ? clock : clockReducer(clock, { type: "seek", t: initialTime });
+  });
 
   useEffect(() => {
     if (!clock.playing) return;
