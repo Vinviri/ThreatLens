@@ -6,11 +6,12 @@ import { OverviewPage } from "./OverviewPage";
 function renderOverview(options: Parameters<typeof renderWithReplay>[1] = {}) {
   const onOpenActor = vi.fn();
   const onOpenCampaign = vi.fn();
+  const onOpenFinding = vi.fn();
   renderWithReplay(
-    <OverviewPage analysis={options.analysis ?? SCENARIO_3} onOpenActor={onOpenActor} onOpenCampaign={onOpenCampaign} />,
+    <OverviewPage analysis={options.analysis ?? SCENARIO_3} onOpenActor={onOpenActor} onOpenCampaign={onOpenCampaign} onOpenFinding={onOpenFinding} />,
     options,
   );
-  return { onOpenActor, onOpenCampaign };
+  return { onOpenActor, onOpenCampaign, onOpenFinding };
 }
 
 const statValue = (label: string) => screen.getByText(label, { selector: "dt" }).nextElementSibling?.textContent;
@@ -48,6 +49,14 @@ describe("OverviewPage at the end of the replay", () => {
     expect(rows[rows.length - 1]).toHaveTextContent("07:00:00");
     fireEvent.click(within(rows[0]!).getByRole("button", { name: "192.0.2.99" }));
     expect(onOpenActor).toHaveBeenCalledWith("192.0.2.99");
+  });
+
+  it("opens a detection in the investigation drawer", () => {
+    const { onOpenFinding } = renderOverview();
+    const rows = within(screen.getByRole("region", { name: "Detections" })).getAllByRole("listitem");
+    fireEvent.click(within(rows[0]!).getByRole("button", { name: "TL-001 Sensitive endpoint reconnaissance" }));
+    const scanner = SCENARIO_3.findings.find((f) => f.source_ip === "192.0.2.99" && f.rule_id === "TL-001")!;
+    expect(onOpenFinding).toHaveBeenCalledWith(scanner.finding_id);
   });
 });
 

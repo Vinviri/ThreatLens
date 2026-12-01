@@ -1,3 +1,4 @@
+import { FindingButton } from "../components/FindingButton";
 import { Panel } from "../components/Panel";
 import { RiskBar } from "../components/RiskBar";
 import { StatusPill } from "../components/StatusPill";
@@ -12,9 +13,10 @@ interface OverviewPageProps {
   analysis: AnalysisOutput;
   onOpenActor: (ip: string) => void;
   onOpenCampaign: (campaignId: string) => void;
+  onOpenFinding: (findingId: string) => void;
 }
 
-export function OverviewPage({ analysis, onOpenActor, onOpenCampaign }: OverviewPageProps) {
+export function OverviewPage({ analysis, onOpenActor, onOpenCampaign, onOpenFinding }: OverviewPageProps) {
   const { snapshot, clock, index } = useReplay();
   const marks = riskMarks(analysis);
   const levels = new Map<string, RiskLevel>(snapshot.actors.map((a) => [a.source_ip, a.levelAtT]));
@@ -110,9 +112,9 @@ export function OverviewPage({ analysis, onOpenActor, onOpenCampaign }: Overview
                 <span className="w-14 text-xs" style={{ color: SEVERITY_COLOR[finding.severity] }}>
                   {SEVERITY_LABEL[finding.severity]}
                 </span>
-                <span className="min-w-0 flex-1">
+                <FindingButton findingId={finding.finding_id} onOpen={onOpenFinding} className="min-w-0 flex-1">
                   <span className="text-ink-2">{finding.rule_id}</span> {finding.title}
-                </span>
+                </FindingButton>
                 <button type="button" onClick={() => onOpenActor(finding.source_ip)} className="font-mono text-[13px] text-ink-2 hover:text-ink hover:underline">
                   {finding.source_ip}
                 </button>

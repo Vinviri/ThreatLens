@@ -7,11 +7,18 @@ import { ActorsPage } from "./ActorsPage";
 function renderActors(selectedIp: string | null, options: { analysis?: AnalysisOutput; time?: number } = {}) {
   const onSelectActor = vi.fn();
   const onOpenCampaign = vi.fn();
+  const onOpenFinding = vi.fn();
   const view = renderWithReplay(
-    <ActorsPage analysis={options.analysis ?? SCENARIO_3} selectedIp={selectedIp} onSelectActor={onSelectActor} onOpenCampaign={onOpenCampaign} />,
+    <ActorsPage
+      analysis={options.analysis ?? SCENARIO_3}
+      selectedIp={selectedIp}
+      onSelectActor={onSelectActor}
+      onOpenCampaign={onOpenCampaign}
+      onOpenFinding={onOpenFinding}
+    />,
     options,
   );
-  return { onSelectActor, onOpenCampaign, ...view };
+  return { onSelectActor, onOpenCampaign, onOpenFinding, ...view };
 }
 
 describe("ActorsPage", () => {
@@ -46,6 +53,13 @@ describe("ActorsPage", () => {
     const timeline = within(screen.getByRole("region", { name: "Timeline" })).getAllByRole("listitem");
     expect(timeline.at(-1)).toHaveTextContent("07:06:00TL-002 SSH brute force (HIGH, ALERT)");
     expect(screen.queryByText("auth_success for user webadmin")).not.toBeInTheDocument();
+  });
+
+  it("opens a finding from the timeline", () => {
+    const { onOpenFinding } = renderActors("198.51.100.90");
+    fireEvent.click(screen.getByRole("button", { name: "TL-002 SSH brute force (HIGH, ALERT)" }));
+    const brute = SCENARIO_3.findings.find((f) => f.rule_id === "TL-002")!;
+    expect(onOpenFinding).toHaveBeenCalledWith(brute.finding_id);
   });
 
   it("explains an actor that has not appeared yet and can jump to it", () => {

@@ -3,11 +3,13 @@ import { LoadFailed, Loading } from "./components/StatusMessage";
 import { TabBar, VIEW_LABELS } from "./components/TabBar";
 import { useHashRoute, type View } from "./hooks/useHashRoute";
 import { useLoad } from "./hooks/useLoad";
+import { InvestigationDrawer } from "./features/investigation/InvestigationDrawer";
 import { ReplayProvider } from "./features/replay/ReplayContext";
 import { TimeSpine } from "./features/replay/TimeSpine";
 import { ActorsPage } from "./pages/ActorsPage";
+import { CampaignsPage } from "./pages/CampaignsPage";
 import { OverviewPage } from "./pages/OverviewPage";
-import { PlaceholderPage } from "./pages/PlaceholderPage";
+import { ParseLogPage } from "./pages/ParseLogPage";
 import type { AnalysisOutput, ScenarioIndex } from "./utils/analysisTypes";
 import { loadAnalysis, loadIndex } from "./utils/loadAnalysis";
 
@@ -27,10 +29,14 @@ export default function App({ fetchFn = fetch }: AppProps) {
     selected?.file ?? "none",
   );
 
-  const selectScenario = (scenarioId: string) => navigate({ view: route.view, id: null, scenario: scenarioId });
-  const selectView = (view: View) => navigate({ view, id: null, scenario: selected?.scenario_id ?? null });
-  const openActor = (ip: string) => navigate({ view: "actors", id: ip, scenario: selected?.scenario_id ?? null });
-  const openCampaign = (id: string) => navigate({ view: "campaigns", id, scenario: selected?.scenario_id ?? null });
+  const scenarioId = selected?.scenario_id ?? null;
+  const selectScenario = (next: string) => navigate({ view: route.view, id: null, scenario: next, finding: null });
+  const selectView = (view: View) => navigate({ view, id: null, scenario: scenarioId, finding: null });
+  // Opening an actor or a campaign keeps an open finding, so an investigation can follow its links.
+  const openActor = (ip: string) => navigate({ view: "actors", id: ip, scenario: scenarioId, finding: route.finding });
+  const openCampaign = (id: string) => navigate({ view: "campaigns", id, scenario: scenarioId, finding: route.finding });
+  const openFinding = (findingId: string) => navigate({ ...route, scenario: scenarioId, finding: findingId });
+  const closeFinding = () => navigate({ ...route, scenario: scenarioId, finding: null });
 
   if (index.status === "loading") return <Loading what="scenarios" />;
   if (index.status === "error") return <LoadFailed message={index.message} />;
@@ -48,15 +54,35 @@ export default function App({ fetchFn = fetch }: AppProps) {
       {analysis.status === "error" && <LoadFailed message={analysis.message} />}
       {ready && selected && (
         <ReplayProvider key={selected.scenario_id} analysis={ready}>
-          <TimeSpine />
+          <TimeSpine onOpenFinding={openFinding} />
           <TabBar current={route.view} onChange={selectView} />
           <main id={`panel-${route.view}`} role="tabpanel" aria-labelledby={`tab-${route.view}`} aria-label={VIEW_LABELS[route.view]}>
-            {route.view === "overview" && <OverviewPage analysis={ready} onOpenActor={openActor} onOpenCampaign={openCampaign} />}
-            {route.view === "actors" && (
-              <ActorsPage analysis={ready} selectedIp={route.id} onSelectActor={openActor} onOpenCampaign={openCampaign} />
+            {route.view === "overview" && (
+              <OverviewPage analysis={ready} onOpenActor={openActor} onOpenCampaign={openCampaign} onOpenFinding={openFinding} />
             )}
-            {(route.view === "campaigns" || route.view === "parse-log") && <PlaceholderPage view={route.view} analysis={ready} />}
+            {route.view === "actors" && (
+              <ActorsPage
+                analysis={ready}
+                selectedIp={route.id}
+                onSelectActor={openActor}
+                onOpenCampaign={openCampaign}
+                onOpenFinding={openFinding}
+              />
+            )}
+            {route.view === "campaigns" && (
+              <CampaignsPage
+                analysis={ready}
+                selectedCampaignId={route.id}
+                onSelectCampaign={openCampaign}
+                onOpenActor={openActor}
+                onOpenFinding={openFinding}
+              />
+            )}
+            {route.view === "parse-log" && <ParseLogPage analysis={ready} />}
           </main>
+          {route.finding && (
+            <InvestigationDrawer analysis={ready} findingId={route.finding} onClose={closeFinding} onOpenActor={openActor} />
+          )}
         </ReplayProvider>
       )}
     </div>

@@ -1,4 +1,5 @@
 import { AttackBadges } from "../components/AttackBadges";
+import { FindingButton } from "../components/FindingButton";
 import { Panel } from "../components/Panel";
 import { RiskBar } from "../components/RiskBar";
 import { StatusPill } from "../components/StatusPill";
@@ -15,9 +16,10 @@ interface ActorsPageProps {
   selectedIp: string | null;
   onSelectActor: (ip: string) => void;
   onOpenCampaign: (campaignId: string) => void;
+  onOpenFinding: (findingId: string) => void;
 }
 
-export function ActorsPage({ analysis, selectedIp, onSelectActor, onOpenCampaign }: ActorsPageProps) {
+export function ActorsPage({ analysis, selectedIp, onSelectActor, onOpenCampaign, onOpenFinding }: ActorsPageProps) {
   const { snapshot } = useReplay();
   const marks = riskMarks(analysis);
   const selected = selectedIp === null ? snapshot.actors[0] : snapshot.actors.find((a) => a.source_ip === selectedIp);
@@ -56,7 +58,7 @@ export function ActorsPage({ analysis, selectedIp, onSelectActor, onOpenCampaign
       </Panel>
 
       {selected ? (
-        <ActorDetail actor={selected} findings={snapshot.findings.filter((f) => f.source_ip === selected.source_ip)} t={snapshot.t} onOpenCampaign={onOpenCampaign} marks={marks} />
+        <ActorDetail actor={selected} findings={snapshot.findings.filter((f) => f.source_ip === selected.source_ip)} t={snapshot.t} onOpenCampaign={onOpenCampaign} onOpenFinding={onOpenFinding} marks={marks} />
       ) : (
         <NotYetVisible analysis={analysis} ip={selectedIp} />
       )}
@@ -70,9 +72,10 @@ interface ActorDetailProps {
   t: number;
   marks: number[];
   onOpenCampaign: (campaignId: string) => void;
+  onOpenFinding: (findingId: string) => void;
 }
 
-function ActorDetail({ actor, findings, t, marks, onOpenCampaign }: ActorDetailProps) {
+function ActorDetail({ actor, findings, t, marks, onOpenCampaign, onOpenFinding }: ActorDetailProps) {
   const breakdown = breakdownAt(findings);
   const timeline = timelineAt(actor, t);
   const findingById = new Map(findings.map((f) => [f.finding_id, f]));
@@ -163,7 +166,13 @@ function ActorDetail({ actor, findings, t, marks, onOpenCampaign }: ActorDetailP
                   className="size-2 shrink-0 translate-y-[-1px] rounded-full"
                   style={{ background: finding ? SEVERITY_COLOR[finding.severity] : "var(--color-line-strong)" }}
                 />
-                <span className={`min-w-0 break-words ${finding ? "" : "text-ink-2"}`}>{entry.summary}</span>
+                {finding ? (
+                  <FindingButton findingId={finding.finding_id} onOpen={onOpenFinding} className="min-w-0 break-words">
+                    {entry.summary}
+                  </FindingButton>
+                ) : (
+                  <span className="min-w-0 break-words text-ink-2">{entry.summary}</span>
+                )}
               </li>
             );
           })}

@@ -20,7 +20,7 @@ function axisTicks({ start, end }: ReplayRange): number[] {
   return ticks;
 }
 
-export function TimeSpine() {
+export function TimeSpine({ onOpenFinding }: { onOpenFinding: (findingId: string) => void }) {
   const { clock, snapshot, index, spine, play, pause, reset, seek, setSpeed } = useReplay();
   const { start, end } = index.range;
   const span = Math.max(1, end - start);
@@ -69,6 +69,7 @@ export function TimeSpine() {
               onClick={() => {
                 pause();
                 seek(finding.t);
+                onOpenFinding(finding.finding_id);
               }}
               aria-label={`${finding.rule_id} ${finding.title}, ${SEVERITY_LABEL[finding.severity]}, ${finding.source_ip} at ${clockOf(finding.t)} UTC`}
               title={`${finding.rule_id} ${finding.title} (${finding.source_ip}, ${clockOf(finding.t)})`}

@@ -89,11 +89,33 @@ describe("App shell", () => {
     await user.click(await screen.findByRole("tab", { name: "Campaigns" }));
     expect(screen.getByRole("tab", { name: "Campaigns" })).toHaveAttribute("aria-selected", "true");
     expect(window.location.hash).toBe("#/campaigns?scenario=scenario_3_coordinated_attack");
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("1 campaign from 6 correlation edges.");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("Confidence 70, strong");
 
     await user.keyboard("{ArrowRight}");
     expect(screen.getByRole("tab", { name: "Parse log" })).toHaveFocus();
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("0 parse errors, 2 skipped lines.");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("No parse errors");
+  });
+
+  it("opens a finding in the drawer and closes it with Escape", async () => {
+    window.location.hash = "#/overview?scenario=scenario_3_coordinated_attack";
+    render(<App fetchFn={fixtureFetch()} />);
+    const feed = await screen.findByRole("region", { name: "Detections" });
+    fireEvent.click(within(feed).getAllByRole("button", { name: "TL-002 SSH brute force" })[0]!);
+    const brute = scenarioFixture.findings.find((f) => f.rule_id === "TL-002")!;
+    expect(window.location.hash).toBe(`#/overview?scenario=scenario_3_coordinated_attack&finding=${brute.finding_id}`);
+    expect(screen.getByRole("dialog", { name: "SSH brute force" })).toHaveTextContent("Evidence (8 log lines)");
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(window.location.hash).toBe("#/overview?scenario=scenario_3_coordinated_attack");
+  });
+
+  it("opens a shared link to a finding directly", async () => {
+    const sqli = scenarioFixture.findings.find((f) => f.source_ip === "192.0.2.80" && f.rule_id === "TL-003")!;
+    window.location.hash = `#/campaigns?scenario=scenario_3_coordinated_attack&finding=${sqli.finding_id}`;
+    render(<App fetchFn={fixtureFetch()} />);
+    expect(await screen.findByRole("dialog", { name: "SQL injection pattern in request" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Campaigns" })).toHaveAttribute("aria-selected", "true");
   });
 
   it("explains what to run when the data is missing", async () => {
