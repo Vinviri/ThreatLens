@@ -1,0 +1,6 @@
+# Keep line endings identical on every OS so that evidence hashes and
+# event IDs computed from the sample logs are the same on Windows and in CI.
+* text=auto eol=lf
+
+# Sample logs are evidence: store and check them out byte-for-byte.
+*.log -text

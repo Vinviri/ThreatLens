@@ -1,0 +1,28 @@
+# ThreatLens engine configuration.
+# Values follow docs/design/2026-12-01-threatlens-v1-design.md (section 6.6).
+# Every number the engine uses for detection, scoring or correlation lives here.
+
+limits:
+  max_file_size_bytes: 52428800     # 50 MiB per log file; larger files are rejected before reading
+  max_line_length: 8192             # longer lines become parse errors (also limits regex work per line)
+  max_rule_pattern_length: 512      # longest regex a rule may contain
+
+dedup:
+  window_seconds: 300               # repeats of the same (IP, rule) inside one window add no score
+  max_windows_per_rule: 3           # cap: an (IP, rule) pair scores in at most 3 windows
+
+risk:
+  levels: {LOW: 0, MEDIUM: 20, HIGH: 40, CRITICAL: 60}   # minimum actor score for each level
+  alert_escalation_score: 60        # at or above this, all of the actor's findings become ALERT
+  alert_severities: [HIGH, CRITICAL]  # findings of these severities are always ALERT
+
+correlation:
+  window_seconds: 600               # max gap between two actors' finding evidence
+  campaign_threshold: 60            # minimum edge score to link two actors
+  weights:
+    same_target: 20
+    temporal_proximity: 15
+    kill_chain_handoff: 35
+    shared_payload_signature: 40
+  confidence_levels: {WEAK: 0, POSSIBLE: 30, STRONG: 60, HIGH: 80}
+  kill_chain_order: [reconnaissance, initial_access, exploitation]
