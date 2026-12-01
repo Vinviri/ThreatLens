@@ -62,7 +62,7 @@ Each change below was proposed with its reason and approved by the project owner
 | D5 | §7 | Every rule has `mitre_tactic` and `mitre_technique` | Both may be `null`, with a required `mitre_note` explaining why. TL-004 uses `null` for both. *(confirm: TL-004 `mitre_tactic` and `attack_stage` are also `null`, not only `mitre_technique`.)* | A tool User-Agent is evidence of tooling, not of one technique: most listed tools are scanners, but `sqlmap` is exploitation tooling. The technique comes from co-occurring findings (for example TL-003). A `null` `attack_stage` keeps TL-004 out of kill-chain handoff, so a User-Agent alone cannot link two actors. |
 | D6 | §7 | Rule fields listed | Additional rule fields: `mitre_note`, `description`, `rationale`, `limitations`, `false_positives`, and optional `aggregation` | §7 requires each rule to document why it exists, its limits and its false positives. Keeping that next to the detection logic stops the two drifting apart. `docs/DETECTION_RULES.md` summarises it. |
 | D7 | §11 | `parse_errors` only | Adds `skipped_lines` and `summary.total_skipped_lines` | A real `auth.log` is mostly lines from other programs (CRON, systemd) or unsupported sshd messages. Those lines are valid, just out of scope; counting them as parse errors would hide real errors. |
-| D8 | §5 | Directory structure | Adds `engine/config.py`, `engine/yaml_utils.py`, `config/threatlens.yaml`, `scripts/generate_scenarios.py`, `docs/PROJECT_BRIEF.md`, `docs/design/` | All thresholds must be configurable (§4A, coding standards). `yaml_utils.py` is the one strict YAML loader shared by config, scenario and rule loading: `safe_load` semantics plus rejection of duplicate keys, which PyYAML otherwise resolves silently by keeping the last value. §13 asks for a generator but gives no location; it is not part of the engine, so it goes under `scripts/`. |
+| D8 | §5 | Directory structure | Adds `engine/config.py`, `engine/yaml_utils.py`, `config/threatlens.yaml`, `scripts/generate_scenarios.py`, `docs/PROJECT_BRIEF.md`, `docs/design/` | All thresholds must be configurable (§4A, coding standards). `config.py` loads both the engine settings and each `scenario.yaml` (`load_scenario`), because both are configuration and share the same strict validation helpers. `yaml_utils.py` is the one strict YAML loader shared by config, scenario and rule loading: `safe_load` semantics plus rejection of duplicate keys, which PyYAML otherwise resolves silently by keeping the last value. §13 asks for a generator but gives no location; it is not part of the engine, so it goes under `scripts/`. |
 
 ## 6. Decisions where the brief is silent
 
@@ -115,7 +115,18 @@ Every source line becomes one `NormalizedEvent` (brief §6) with these additiona
 
 **auth.log (traditional syslog)** (`Mmm dd HH:MM:SS host program[pid]: message`)
 
-- Year and timezone come from `scenario.yaml` (IANA name, for example `Asia/Jakarta`; the `tzdata` package supplies the database on Windows). If the month goes backwards (December → January), the year is incremented. This rule is documented.
+- The day field is two characters and space-padded (`Dec  1`). `Dec 1` with a single space is a format error.
+- Year and timezone come from `scenario.yaml` (IANA name, for example `Asia/Jakarta`; the `tzdata` package supplies the database on Windows).
+- **Year rollover.** If the month goes backwards (December → January), the year is incremented. Every line with a valid timestamp counts for this, including skipped lines and lines from the wrong host, because they are part of the same chronological file. Lines with invalid timestamps do not change the state. The rule assumes the file is in chronological order across month boundaries. Ambiguous local times at a DST change resolve to the first occurrence (`fold=0`).
+- **Order of checks**, each with its reason code:
+  1. Syslog header (`invalid_format`).
+  2. Timestamp (`invalid_timestamp`).
+  3. Hostname equals target (`hostname_mismatch`).
+  4. A program other than `sshd` is skipped (`unsupported_message`).
+  5. An sshd message starting with `Failed password for `, `Accepted ` or `Invalid user ` must match its full pattern, including port 1–65535 (`invalid_auth_message`). Any other sshd message is skipped (`unsupported_message`).
+  6. IP (`invalid_ip`).
+- A message that starts like a supported one but does not match (for example an empty username, or `Accepted keyboard-interactive/pam`) is a parse error rather than a skipped line. It is security-relevant and should be visible, not silently ignored.
+- A username containing spaces cannot be parsed unambiguously and becomes `invalid_auth_message`.
 - The syslog hostname must equal the `target` configured for the file; otherwise the line is a parse error. This prevents silently mixing hosts.
 - Supported sshd messages:
 
@@ -126,7 +137,8 @@ Every source line becomes one `NormalizedEvent` (brief §6) with these additiona
   | `Invalid user <user> from <ip>[ port <n>]` | `auth_invalid_user` |
 
 - `auth_invalid_user` is not counted by TL-002, because sshd logs it next to the matching `Failed password` line; counting both would double-count.
-- Other programs and other sshd messages are `skipped_lines` (reason `unsupported_message`). A line that looks like a supported message but fails validation (for example an invalid IP) is a parse error.
+- Other programs (CRON, systemd) and other sshd messages (`Connection closed`, `pam_unix(...)`) are `skipped_lines` (reason `unsupported_message`).
+- The syslog header pattern was checked on adversarial lines up to 16 KB: matching time grows linearly (about 0.35 ms at the 8 KB line limit).
 - Unsupported formats (ISO-8601 syslog timestamps, journald export, Windows event logs) are listed in the README as not supported.
 
 ### 6.3 Rules
@@ -259,7 +271,17 @@ sources:
   - {file: auth.log,   log_source: auth,  target: web-server-01}
 ```
 
-- **Path validation.** `file` must be a plain file name inside the scenario folder (no separators, no `..`, not absolute). Output is written only under `data/output/<scenario_id>/`.
+- **Validation of `scenario.yaml`** (errors are prefixed with the file's path):
+  - Required keys are `scenario_id`, `title`, `year`, `timezone` and `sources`; `description` is optional. Unknown keys are errors.
+  - `scenario_id` matches `[a-z0-9][a-z0-9_]{0,63}` and must equal the folder name, so the output folder and the input folder can never disagree.
+  - `year` is an integer (not a boolean) in 1970–9999.
+  - `timezone` must load with `zoneinfo.ZoneInfo`. Path-like values (`../../etc/passwd`, absolute paths) and unknown names are refused.
+  - `sources` is a non-empty list of `{file, log_source, target}`. `target` is a host name (`[A-Za-z0-9][A-Za-z0-9.-]{0,252}`).
+- **Path validation.**
+  - `file` must be a plain file name inside the scenario folder: `[A-Za-z0-9][A-Za-z0-9._-]{0,127}`, no `..`, no separators, not absolute.
+  - Windows device names (`NUL`, `CON`, `COM1`, … with or without an extension) are refused.
+  - A file may be listed only once, compared case-insensitively because Windows file names are.
+  - Output is written only under `data/output/<scenario_id>/`.
 
 ### 6.7 Output
 

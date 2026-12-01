@@ -1,8 +1,13 @@
-"""Engine configuration: every threshold, window, weight and limit in one place.
+"""Configuration loading: engine settings and scenario descriptions.
 
-``load_config`` reads ``config/threatlens.yaml`` and returns typed, immutable
-dataclasses. Validation is strict: unknown keys, missing keys, wrong types and
-inconsistent level tables are reported with the dotted path of the bad value,
+- ``load_config`` reads ``config/threatlens.yaml``: every threshold, window, weight
+  and limit the engine uses.
+- ``load_scenario`` reads a scenario folder's ``scenario.yaml``: which log files the
+  scenario has, their format and target, and the year and timezone that traditional
+  syslog lines do not record.
+
+Both return typed, immutable dataclasses. Validation is strict: unknown keys, missing
+keys, wrong types and unsafe values are reported with the dotted path of the bad value,
 for example ``dedup.window_seconds must be a positive integer``.
 """
 
@@ -13,11 +18,23 @@ from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 from typing import Any, TypeVar
+from zoneinfo import ZoneInfo
 
-from engine.models import ConfidenceLevel, RiskLevel, Severity
+from engine.models import ConfidenceLevel, LogSource, RiskLevel, Severity
 from engine.yaml_utils import YamlLoadError, load_yaml_strict
 
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent.parent / "config" / "threatlens.yaml"
+SCENARIO_FILE_NAME = "scenario.yaml"
+
+_SCENARIO_ID_PATTERN = re.compile(r"[a-z0-9][a-z0-9_]{0,63}")
+# A plain file name inside the scenario folder: no separators, no leading dot.
+_SOURCE_FILE_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}")
+# Names Windows maps to devices, with or without an extension (NUL, con.log, COM1, ...).
+_WINDOWS_DEVICE_NAMES = re.compile(r"(?i)(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?")
+_TARGET_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9.-]{0,252}")
+_MIN_YEAR, _MAX_YEAR = 1970, 9999
+_MAX_TITLE_LENGTH = 200
+_MAX_DESCRIPTION_LENGTH = 2000
 
 # Limit on the configuration file itself (it cannot be configured by the file it limits).
 _MAX_CONFIG_FILE_BYTES = 1024 * 1024
@@ -88,6 +105,28 @@ class ThreatLensConfig:
     correlation: CorrelationConfig
 
 
+@dataclass(frozen=True, slots=True)
+class SourceSpec:
+    """One log file of a scenario: its file name, its format and the host it belongs to."""
+
+    file: str
+    log_source: LogSource
+    target: str
+
+
+@dataclass(frozen=True, slots=True)
+class ScenarioConfig:
+    """A scenario folder: its identity, the year and timezone for syslog lines, and its sources."""
+
+    scenario_id: str
+    title: str
+    description: str | None
+    year: int
+    timezone: str
+    sources: tuple[SourceSpec, ...]
+    directory: Path
+
+
 def load_config(path: Path = DEFAULT_CONFIG_PATH) -> ThreatLensConfig:
     """Load and validate the engine configuration from ``path``."""
     data = _read_yaml_file(path)
@@ -99,6 +138,102 @@ def load_config(path: Path = DEFAULT_CONFIG_PATH) -> ThreatLensConfig:
         risk=_parse_risk(root["risk"]),
         correlation=_parse_correlation(root["correlation"]),
     )
+
+
+def load_scenario(directory: Path) -> ScenarioConfig:
+    """Load and validate ``<directory>/scenario.yaml``.
+
+    Error messages start with the path of the scenario file, because several
+    scenarios are usually processed together.
+    """
+    path = directory / SCENARIO_FILE_NAME
+    try:
+        return _parse_scenario(_read_yaml_file(path), directory)
+    except ConfigError as exc:
+        raise ConfigError(f"{path}: {exc}") from exc
+
+
+def _parse_scenario(data: object, directory: Path) -> ScenarioConfig:
+    root = _mapping(data, "scenario")
+    _check_keys(root, "", {"scenario_id", "title", "year", "timezone", "sources"}, optional={"description"})
+
+    scenario_id = _matching_string(root["scenario_id"], "scenario_id", _SCENARIO_ID_PATTERN,
+                                   "lowercase letters, digits and underscores, at most 64 characters")
+    folder_name = directory.resolve().name
+    if scenario_id != folder_name:
+        raise ConfigError(f"scenario_id {scenario_id!r} must equal the folder name {folder_name!r}")
+
+    year = root["year"]
+    if not _is_int(year) or not _MIN_YEAR <= year <= _MAX_YEAR:
+        raise ConfigError(f"year must be an integer between {_MIN_YEAR} and {_MAX_YEAR}")
+
+    return ScenarioConfig(
+        scenario_id=scenario_id,
+        title=_bounded_string(root["title"], "title", _MAX_TITLE_LENGTH),
+        description=(None if root.get("description") is None
+                     else _bounded_string(root["description"], "description", _MAX_DESCRIPTION_LENGTH)),
+        year=year,
+        timezone=_timezone_name(root["timezone"]),
+        sources=_parse_sources(root["sources"]),
+        directory=directory,
+    )
+
+
+def _parse_sources(value: object) -> tuple[SourceSpec, ...]:
+    if not isinstance(value, list) or not value:
+        raise ConfigError("sources must be a non-empty list")
+    specs: list[SourceSpec] = []
+    seen_files: set[str] = set()
+    for index, item in enumerate(value):
+        path = f"sources[{index}]"
+        entry = _mapping(item, path)
+        _check_keys(entry, path, {"file", "log_source", "target"})
+        file_name = _source_file_name(entry["file"], f"{path}.file")
+        # Compare case-insensitively: on Windows, Access.log and access.log are the same file.
+        if file_name.lower() in seen_files:
+            raise ConfigError(f"{path}.file {file_name!r} is listed more than once")
+        seen_files.add(file_name.lower())
+        log_source = entry["log_source"]
+        allowed = [member.value for member in LogSource]
+        if log_source not in allowed:
+            raise ConfigError(f"{path}.log_source must be one of {allowed}")
+        target = _matching_string(entry["target"], f"{path}.target", _TARGET_PATTERN,
+                                  "a host name (letters, digits, dots and hyphens)")
+        specs.append(SourceSpec(file=file_name, log_source=LogSource(log_source), target=target))
+    return tuple(specs)
+
+
+def _source_file_name(value: object, path: str) -> str:
+    """Accept only a plain file name inside the scenario folder (no traversal, no devices)."""
+    if (not isinstance(value, str) or not _SOURCE_FILE_PATTERN.fullmatch(value)
+            or ".." in value or _WINDOWS_DEVICE_NAMES.fullmatch(value)):
+        raise ConfigError(
+            f"{path} must be a plain file name inside the scenario folder "
+            f"(letters, digits, '.', '_', '-'; no path separators or '..'), got {value!r}"
+        )
+    return value
+
+
+def _timezone_name(value: object) -> str:
+    if not isinstance(value, str) or not value:
+        raise ConfigError("timezone must be an IANA timezone name such as 'Asia/Jakarta'")
+    try:
+        ZoneInfo(value)
+    except (KeyError, ValueError, OSError) as exc:  # ZoneInfoNotFoundError is a KeyError
+        raise ConfigError(f"timezone {value!r} is not a known IANA timezone name") from exc
+    return value
+
+
+def _matching_string(value: object, path: str, pattern: re.Pattern[str], expected: str) -> str:
+    if not isinstance(value, str) or not pattern.fullmatch(value):
+        raise ConfigError(f"{path} must be {expected}, got {value!r}")
+    return value
+
+
+def _bounded_string(value: object, path: str, max_length: int) -> str:
+    if not isinstance(value, str) or not value.strip() or len(value) > max_length:
+        raise ConfigError(f"{path} must be a non-empty string of at most {max_length} characters")
+    return value
 
 
 def _read_yaml_file(path: Path) -> object:
@@ -186,9 +321,13 @@ def _mapping(value: object, path: str) -> dict[str, Any]:
     return value
 
 
-def _check_keys(section: dict[str, Any], path: str, expected: set[str]) -> None:
+def _check_keys(
+    section: dict[str, Any], path: str, expected: set[str], optional: set[str] | None = None,
+) -> None:
+    """Reject keys outside ``expected | optional`` and report the first missing ``expected`` key."""
     prefix = f"{path}." if path else ""
-    unknown = sorted(str(key) for key in section if key not in expected)
+    allowed = expected | (optional or set())
+    unknown = sorted(str(key) for key in section if key not in allowed)
     if unknown:
         raise ConfigError(f"unknown config key: {prefix}{unknown[0]}")
     missing = sorted(expected - section.keys())

@@ -7,7 +7,10 @@ The module has three layers:
    line-length limit, UTF-8 decoding, control characters and byte order marks, hands
    every remaining line to a format-specific line parser, and marks duplicate lines.
 3. Format-specific line parsers implement ``LineParser.parse_line``:
-   ``NginxParser`` for Nginx Combined access logs (auth.log follows in Session 3).
+   ``NginxParser`` for Nginx Combined access logs and ``AuthLogParser`` for
+   traditional-syslog auth.log (sshd).
+
+``parse_scenario_sources`` parses every log file listed in a scenario.yaml.
 
 Parsers are strict: a line that does not match the supported format exactly becomes a
 ``ParseError`` with a stable ``reason`` code. Nothing is guessed, and one bad line never
@@ -23,8 +26,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Protocol, Sequence
 from urllib.parse import unquote, unquote_plus
+from zoneinfo import ZoneInfo
 
-from engine.config import LimitsConfig
+from engine.config import LimitsConfig, ScenarioConfig
 from engine.models import (
     EventType,
     LogSource,
@@ -68,6 +72,29 @@ _NGINX_TIME = re.compile(
 )
 _REQUEST_LINE = re.compile(r"(?P<method>[A-Z]{1,16}) (?P<target>/\S*) HTTP/(?P<version>\d\.\d)")
 _MIN_STATUS, _MAX_STATUS = 100, 599
+
+# Traditional syslog: "Dec  1 09:00:00 web-server-01 sshd[1001]: message".
+# The day is two characters, space-padded ("Dec  1"). No year, no timezone.
+_SYSLOG_LINE = re.compile(
+    r"(?P<month>[A-Z][a-z]{2}) (?P<day>[ \d]\d) (?P<hour>\d{2}):(?P<minute>\d{2}):(?P<second>\d{2}) "
+    r"(?P<host>\S+) (?P<program>[^\s\[\]:]+)(?:\[(?P<pid>\d+)\])?: (?P<message>.*)"
+)
+_SSHD_PROGRAM = "sshd"
+_SSHD_FAILED = re.compile(
+    r"Failed password for (?:invalid user )?(?P<user>\S+) from (?P<ip>\S+) port (?P<port>\d{1,5}) ssh2"
+)
+_SSHD_ACCEPTED = re.compile(
+    r"Accepted (?:password|publickey) for (?P<user>\S+) from (?P<ip>\S+) port (?P<port>\d{1,5}) ssh2(?:: \S.*)?"
+)
+_SSHD_INVALID_USER = re.compile(r"Invalid user (?P<user>\S+) from (?P<ip>\S+)(?: port (?P<port>\d{1,5}))?")
+# (prefix, full pattern, event type): a message starting with the prefix must match the
+# pattern exactly, otherwise it is a parse error rather than a silently skipped line.
+_SSHD_MESSAGES = (
+    ("Failed password for ", _SSHD_FAILED, EventType.AUTH_FAILURE),
+    ("Accepted ", _SSHD_ACCEPTED, EventType.AUTH_SUCCESS),
+    ("Invalid user ", _SSHD_INVALID_USER, EventType.AUTH_INVALID_USER),
+)
+_MIN_PORT, _MAX_PORT = 1, 65535
 
 
 class LogFileError(ValueError):
@@ -262,6 +289,131 @@ def parse_nginx_file(path: Path, context: SourceContext, limits: LimitsConfig) -
     """Read and parse one Nginx Combined access log."""
     lines = read_log_lines(path, limits.max_file_size_bytes)
     return parse_log_lines(lines, NginxParser(context), context.source_file, limits.max_line_length)
+
+
+# --------------------------------------------------------------------------- auth.log
+
+
+class AuthLogParser:
+    """Strict parser for traditional-syslog auth.log lines written by sshd.
+
+    Traditional syslog records neither the year nor the timezone, so both come from
+    scenario.yaml. The parser is stateful: when the month goes backwards (December
+    followed by January) the year is incremented, so use one instance per file and
+    feed it lines in file order.
+    """
+
+    def __init__(self, context: SourceContext, year: int, timezone_name: str) -> None:
+        self._context = context
+        self._year = year
+        self._zone = ZoneInfo(timezone_name)
+        self._previous_month: int | None = None
+
+    def parse_line(self, text: str, raw: bytes, line_number: int) -> LineOutcome:
+        """Parse one auth.log line into an event, a skipped line, or a parse error."""
+        try:
+            return self._parse(text, raw, line_number)
+        except _LineRejected as rejected:
+            return ParseError(self._context.source_file, line_number, rejected.reason, text, rejected.detail)
+
+    def _parse(self, text: str, raw: bytes, line_number: int) -> NormalizedEvent | SkippedLine:
+        header = _SYSLOG_LINE.fullmatch(text)
+        if header is None:
+            raise _LineRejected("invalid_format", "line does not match 'Mmm dd HH:MM:SS host program[pid]: message'")
+        timestamp = self._timestamp(header)
+        if header["host"] != self._context.target:
+            raise _LineRejected(
+                "hostname_mismatch",
+                f"host {header['host']!r} does not match the configured target {self._context.target!r}",
+            )
+        if header["program"] != _SSHD_PROGRAM:
+            return SkippedLine(self._context.source_file, line_number, "unsupported_message")
+
+        message = header["message"]
+        for prefix, pattern, event_type in _SSHD_MESSAGES:
+            if message.startswith(prefix):
+                return self._build_event(message, pattern, event_type, timestamp, text, raw, line_number)
+        return SkippedLine(self._context.source_file, line_number, "unsupported_message")
+
+    def _timestamp(self, header: re.Match[str]) -> datetime:
+        """Build the UTC timestamp, rolling the year over when the month goes backwards."""
+        month = _MONTHS.get(header["month"])
+        if month is None:
+            raise _LineRejected("invalid_timestamp", f"{header['month']!r} is not an English month abbreviation")
+        year = self._year
+        if self._previous_month is not None and month < self._previous_month:
+            year += 1
+        try:
+            local = datetime(
+                year, month, int(header["day"]),
+                int(header["hour"]), int(header["minute"]), int(header["second"]),
+                tzinfo=self._zone,
+            )
+        except ValueError as exc:
+            raise _LineRejected("invalid_timestamp", f"not a real date and time in {year}: {exc}") from exc
+        # Commit the year/month state only for valid timestamps.
+        self._year, self._previous_month = year, month
+        return local.astimezone(timezone.utc)
+
+    def _build_event(
+        self, message: str, pattern: re.Pattern[str], event_type: EventType,
+        timestamp: datetime, text: str, raw: bytes, line_number: int,
+    ) -> NormalizedEvent:
+        match = pattern.fullmatch(message)
+        if match is None:
+            raise _LineRejected("invalid_auth_message", f"sshd message is not in a supported form: {message!r}")
+        port = match["port"]
+        if port is not None and not _MIN_PORT <= int(port) <= _MAX_PORT:
+            raise _LineRejected("invalid_auth_message", f"port {port} is outside {_MIN_PORT}-{_MAX_PORT}")
+        context = self._context
+        return NormalizedEvent(
+            event_id=make_event_id(context.scenario_id, context.source_file, line_number, raw),
+            timestamp=timestamp,
+            source_ip=_normalize_ip(match["ip"]),
+            target=context.target,
+            log_source=LogSource.AUTH,
+            event_type=event_type,
+            raw_log=text,
+            raw_sha256=sha256_hex(raw),
+            source_file=context.source_file,
+            line_number=line_number,
+            username=match["user"],
+        )
+
+
+def parse_auth_file(
+    path: Path, context: SourceContext, year: int, timezone_name: str, limits: LimitsConfig,
+) -> ParseResult:
+    """Read and parse one traditional-syslog auth.log."""
+    lines = read_log_lines(path, limits.max_file_size_bytes)
+    parser = AuthLogParser(context, year, timezone_name)
+    return parse_log_lines(lines, parser, context.source_file, limits.max_line_length)
+
+
+# --------------------------------------------------------------------------- scenario
+
+
+def parse_scenario_sources(scenario: ScenarioConfig, limits: LimitsConfig) -> ParseResult:
+    """Parse every log file listed in ``scenario`` and concatenate the results in source order.
+
+    A file that cannot be read at all raises ``LogFileError``; bad lines inside a file
+    only become parse errors.
+    """
+    results: list[ParseResult] = []
+    for spec in scenario.sources:
+        context = SourceContext(scenario.scenario_id, spec.file, spec.target)
+        path = scenario.directory / spec.file
+        if spec.log_source is LogSource.NGINX:
+            results.append(parse_nginx_file(path, context, limits))
+        elif spec.log_source is LogSource.AUTH:
+            results.append(parse_auth_file(path, context, scenario.year, scenario.timezone, limits))
+        else:  # pragma: no cover - LogSource has no other members
+            raise ValueError(f"no parser for log source {spec.log_source!r}")
+    return ParseResult(
+        events=tuple(event for result in results for event in result.events),
+        parse_errors=tuple(error for result in results for error in result.parse_errors),
+        skipped_lines=tuple(line for result in results for line in result.skipped_lines),
+    )
 
 
 # --------------------------------------------------------------------------- field helpers
