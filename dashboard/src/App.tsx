@@ -3,9 +3,10 @@ import { LoadFailed, Loading } from "./components/StatusMessage";
 import { TabBar, VIEW_LABELS } from "./components/TabBar";
 import { useHashRoute, type View } from "./hooks/useHashRoute";
 import { useLoad } from "./hooks/useLoad";
+import { ReplayProvider } from "./features/replay/ReplayContext";
+import { TimeSpine } from "./features/replay/TimeSpine";
 import { PlaceholderPage } from "./pages/PlaceholderPage";
 import type { AnalysisOutput, ScenarioIndex } from "./utils/analysisTypes";
-import { formatRange } from "./utils/format";
 import { loadAnalysis, loadIndex } from "./utils/loadAnalysis";
 
 interface AppProps {
@@ -41,17 +42,14 @@ export default function App({ fetchFn = fetch }: AppProps) {
       />
       {analysis.status === "loading" && <Loading what={selected?.title ?? "scenario"} />}
       {analysis.status === "error" && <LoadFailed message={analysis.message} />}
-      {ready && (
-        <>
-          <section aria-label="Time range" className="border-b border-line px-4 py-3 text-sm">
-            <p>{ready.metadata.scenario.description}</p>
-            <p className="mt-1 text-xs text-ink-2">{formatRange(ready.events.map((event) => event.timestamp))}</p>
-          </section>
+      {ready && selected && (
+        <ReplayProvider key={selected.scenario_id} analysis={ready}>
+          <TimeSpine />
           <TabBar current={route.view} onChange={selectView} />
           <main id={`panel-${route.view}`} role="tabpanel" aria-labelledby={`tab-${route.view}`} aria-label={VIEW_LABELS[route.view]}>
             <PlaceholderPage view={route.view} analysis={ready} />
           </main>
-        </>
+        </ReplayProvider>
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import App from "./App";
@@ -25,8 +25,46 @@ describe("App shell", () => {
     expect(await screen.findByText(/85 events, 8 findings, 3 alerts, 10 actors, 1 campaign\./)).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Scenario" })).toHaveValue("scenario_3_coordinated_attack");
     expect(screen.getByText("rs-ff069d434810")).toBeInTheDocument();
-    // Visitors keep browsing after the attack, until 07:29:22.
-    expect(screen.getByText("2026-12-03, 07:00:00–07:29:22 UTC")).toBeInTheDocument();
+    // On load the replay sits at the end: visitors keep browsing until 07:29:22.
+    expect(screen.getByText("07:29:22 UTC")).toBeInTheDocument();
+    expect(screen.getByText("Full scenario, 8 findings")).toBeInTheDocument();
+  });
+
+  it("keeps the replay running while switching views", async () => {
+    window.location.hash = "#/overview?scenario=scenario_3_coordinated_attack";
+    render(<App fetchFn={fixtureFetch()} />);
+    await screen.findByText(/85 events/);
+    fireEvent.click(screen.getByRole("button", { name: "Reset replay" }));
+    expect(screen.getByText(/^0 events, 0 findings/)).toBeInTheDocument();
+    expect(screen.getByText("Before the first event")).toBeInTheDocument();
+
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(screen.getByRole("button", { name: "Play replay" }));
+      act(() => vi.advanceTimersByTime(1000)); // 10 ticks x 3 s = 30 s of scenario time
+      expect(screen.getByText("07:00:29 UTC")).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole("tab", { name: "Actors" }));
+      act(() => vi.advanceTimersByTime(1000));
+      expect(screen.getByText("07:00:59 UTC")).toBeInTheDocument(); // still running, not reset
+
+      fireEvent.click(screen.getByRole("tab", { name: "Overview" }));
+      fireEvent.click(screen.getByRole("button", { name: "Pause replay" }));
+      act(() => vi.advanceTimersByTime(5000));
+      expect(screen.getByText("07:00:59 UTC")).toBeInTheDocument(); // paused
+      expect(screen.getByText(/findings? so far/)).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("jumps to a detection when its dot on the spine is clicked", async () => {
+    window.location.hash = "#/overview?scenario=scenario_3_coordinated_attack";
+    render(<App fetchFn={fixtureFetch()} />);
+    await screen.findByText(/85 events/);
+    fireEvent.click(screen.getByRole("button", { name: /^TL-002 SSH brute force, High, 198\.51\.100\.90 at 07:06:00 UTC$/ }));
+    expect(screen.getByText("07:06:00 UTC")).toBeInTheDocument();
+    expect(screen.getByText(/^\d+ events, 4 findings, 2 alerts/)).toBeInTheDocument();
   });
 
   it("switches views through the URL hash and the keyboard", async () => {

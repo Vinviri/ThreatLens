@@ -1,23 +1,24 @@
-import type { AnalysisOutput } from "../utils/analysisTypes";
+import { useReplay } from "../features/replay/ReplayContext";
 import type { View } from "../hooks/useHashRoute";
+import type { AnalysisOutput } from "../utils/analysisTypes";
 import { plural } from "../utils/format";
 
-// Temporary content until the real views land (P3-3 and P3-4). It shows the final totals
-// so the shell can be checked against the engine output.
-const DESCRIPTIONS: Record<View, (analysis: AnalysisOutput) => string> = {
-  overview: (a) =>
-    `${plural(a.summary.total_events, "event")}, ${plural(a.summary.total_findings, "finding")}, ` +
-    `${plural(a.summary.total_alerts, "alert")}, ${plural(a.summary.total_actors, "actor")}, ` +
-    `${plural(a.summary.total_campaigns, "campaign")}.`,
-  actors: (a) => `${plural(a.actors.length, "actor")}, ${a.actors.filter((x) => x.status === "ALERT").length} with alerts.`,
-  campaigns: (a) => `${plural(a.campaigns.length, "campaign")} from ${plural(a.correlation_edges.length, "correlation edge")}.`,
-  "parse-log": (a) => `${plural(a.parse_errors.length, "parse error")}, ${plural(a.skipped_lines.length, "skipped line")}.`,
-};
-
+// Temporary content until the real views land (P3-3 and P3-4). The overview line already
+// follows the replay time, so the shell shows approach A working end to end.
 export function PlaceholderPage({ view, analysis }: { view: View; analysis: AnalysisOutput }) {
+  const { counts } = useReplay().snapshot;
+  const descriptions: Record<View, string> = {
+    overview:
+      `${plural(counts.events, "event")}, ${plural(counts.findings, "finding")}, ${plural(counts.alerts, "alert")}, ` +
+      `${plural(counts.actors, "actor")}, ${plural(counts.campaigns, "campaign")}.`,
+    actors: `${plural(analysis.actors.length, "actor")}, ${analysis.actors.filter((x) => x.status === "ALERT").length} with alerts.`,
+    campaigns: `${plural(analysis.campaigns.length, "campaign")} from ${plural(analysis.correlation_edges.length, "correlation edge")}.`,
+    "parse-log": `${plural(analysis.parse_errors.length, "parse error")}, ${plural(analysis.skipped_lines.length, "skipped line")}.`,
+  };
   return (
     <div className="p-4">
-      <p className="text-sm">{DESCRIPTIONS[view](analysis)}</p>
+      {view === "overview" && <p className="mb-2 max-w-3xl text-sm text-ink-2">{analysis.metadata.scenario.description}</p>}
+      <p className="text-sm">{descriptions[view]}</p>
       <p className="mt-1 text-xs text-ink-2">The detailed view is built in a later session.</p>
     </div>
   );
