@@ -19,6 +19,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
+[project.scripts]
+threatlens = "engine.cli:main"
+
 [tool.setuptools]
 packages = ["engine"]
 

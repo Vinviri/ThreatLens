@@ -1,0 +1,11 @@
+scenario_id: scenario_1_botnet_noise
+title: Botnet noise
+description: >-
+  Thirty minutes of ordinary traffic to web-server-01 with background noise from
+  four unrelated internet scanners and one administrator. Expected result: a few
+  LOW and MEDIUM findings, no alerts and no campaign.
+year: 2026
+timezone: Asia/Jakarta
+sources:
+  - {file: access.log, log_source: nginx, target: web-server-01}
+  - {file: auth.log, log_source: auth, target: web-server-01}

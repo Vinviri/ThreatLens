@@ -354,13 +354,67 @@ sources:
 
 ### 6.7 Output
 
-- Brief §11 applies, plus `skipped_lines` and `summary.total_skipped_lines` (D7). `metadata.timestamp_timezone` is `"UTC"`.
-- The file is written atomically: a temporary file in the same folder, then `os.replace`.
-- Determinism:
-  - JSON is written with sorted keys.
+- **Top-level keys.**
+  - Required by brief §11: `metadata`, `summary`, `actors`, `campaigns`, `findings`, `alerts`, `timeline`, `parse_errors`.
+  - Added:
+    - `skipped_lines` (D7);
+    - `events`: all normalized events, so the dashboard can show any event and replay benign traffic too;
+    - `correlation_edges`: every gated actor-pair edge, including the ones below the threshold.
+- **`metadata`.**
+  - `project`, `schema_version` (`"1.0"`), `engine_version`, `ruleset_version`, `generated_at` (UTC, whole seconds);
+  - `scenario` (`scenario_id`, `title`, `description`);
+  - `timestamp_timezone` (`"UTC"`);
+  - `configuration`: the thresholds used, as plain mappings such as `{"LOW": 0, ...}`;
+  - `rules`: ID, title, severity, points, file and SHA-256 for each rule.
+- **`summary`.** The brief's seven totals, plus `total_skipped_lines` and `total_correlation_edges`.
+- **`alerts`.** Short references to the ALERT findings: `finding_id`, `rule_id`, `title`, `severity`, `source_ip`, `target`, `timestamp`, `alert_reason`. The full data stays in `findings`.
+- **`timeline`.** All actor timelines merged, in the same order rule as actor timelines.
+- **Formats.** Datetimes are written as `YYYY-MM-DDTHH:MM:SSZ`, enums as their values, tuples as lists. Raw text stays raw; JSON escapes control characters, and HTML escaping is the dashboard's job.
+- **Atomic write.**
+  1. Write to a temporary file in the target folder (UTF-8, LF line endings).
+  2. `fsync` it.
+  3. `os.replace` it into place.
+
+  On any failure the temporary file is removed and nothing is left behind.
+- **Contained.** The output path `<output root>/<scenario_id>/analysis_output.json` is checked to stay inside the output root.
+- **Determinism:**
+  - JSON is written with sorted keys and a trailing newline.
   - Actors are sorted by risk score descending, then by IP numerically.
   - Findings and the timeline are sorted by (`timestamp`, `event_id` / `finding_id`).
-  - Two runs must be identical apart from `generated_at`, and a test checks this.
+  - Two runs are identical apart from `generated_at`. Tests check this, and a manual run on Scenario 1 (379,939 bytes, 0 CR bytes) differed in that one line only.
+- **Generated output is not committed** (`data/output/*/` is git-ignored). How the dashboard receives it is decided in Phase 4.
+
+**CLI.**
+
+```
+threatlens analyze --scenario DIR [--config FILE] [--rules DIR] [--output DIR]
+```
+
+- The command runs the whole pipeline and prints totals and the output path.
+- Expected input problems (missing files, invalid YAML or rules, unreadable logs, unwritable output) print one `error:` line and exit with code 1. Usage errors exit with 2.
+- Unexpected exceptions are bugs and surface with a traceback.
+- `python -m engine.cli analyze ...` works too.
+
+### 6.8 Scenario 1 — Botnet noise
+
+`scripts/generate_scenarios.py` uses seed 1337 and fixed timestamps (2026-12-01 09:00–09:30, Asia/Jakarta, target `web-server-01`). It writes `data/scenarios/scenario_1_botnet_noise/`, and the files are reproduced byte for byte (tested).
+
+| Actor | Activity | Expected |
+|---|---|---|
+| 198.51.100.20–29 | Ten visitors browsing, including searches for `union jack shirt` and `how to sleep better`, and `/blog/benchmarking-databases` | No findings: these are the TL-003 false-positive checks |
+| 192.0.2.50 | Administrator using `/admin` (four requests in four minutes) and a publickey SSH login | One TL-001 finding, LOW, OBSERVED: a documented false positive that does not alert |
+| 203.0.113.10 | zgrab scan, under 5 minutes | TL-001 + TL-004 = 15, LOW |
+| 203.0.113.11 | masscan scan | TL-001 + TL-004 = 15, LOW |
+| 203.0.113.12 | Nmap Scripting Engine scan, plus 3 SSH root failures | TL-001 + TL-004 = 15, LOW; the 3 failures are below the TL-002 threshold |
+| 203.0.113.13 | python-requests scan and one TLS handshake line | TL-001 = 5, LOW; the TLS line is an `invalid_request_line` parse error |
+| 198.51.100.21 | Two SSH password typos, then a successful login | No findings |
+
+**Result:**
+
+- 216 events, 1 parse error, 5 skipped lines (CRON, systemd, sshd `Connection closed`);
+- 8 findings, all LOW or MEDIUM, and **0 alerts**;
+- 15 actors, with the highest score 15;
+- 7 correlation edges, all 35 (POSSIBLE): same target and time only, with no handoff, because bots only do reconnaissance or carry a stage-less User-Agent. This gives **0 campaigns**.
 
 ## 7. Known limitations (to appear in README)
 

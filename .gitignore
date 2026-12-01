@@ -7,6 +7,9 @@ __pycache__/
 build/
 dist/
 
+# Generated analysis output (regenerate with `threatlens analyze`; publishing is decided in Phase 4)
+data/output/*/
+
 # Dashboard (Phase 3)
 dashboard/node_modules/
 dashboard/dist/

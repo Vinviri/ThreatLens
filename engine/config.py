@@ -160,8 +160,9 @@ def load_scenario(directory: Path) -> ScenarioConfig:
     scenarios are usually processed together.
     """
     path = directory / SCENARIO_FILE_NAME
+    data = _read_yaml_file(path)  # its messages already name the file
     try:
-        return _parse_scenario(_read_yaml_file(path), directory)
+        return _parse_scenario(data, directory)
     except ConfigError as exc:
         raise ConfigError(f"{path}: {exc}") from exc
 
@@ -253,17 +254,17 @@ def _read_yaml_file(path: Path) -> object:
     try:
         size = path.stat().st_size
     except FileNotFoundError as exc:
-        raise ConfigError(f"config file not found: {path}") from exc
+        raise ConfigError(f"file not found: {path}") from exc
     except OSError as exc:
-        raise ConfigError(f"cannot read config file {path}: {exc.strerror}") from exc
+        raise ConfigError(f"cannot read {path}: {exc.strerror}") from exc
     if size > _MAX_CONFIG_FILE_BYTES:
-        raise ConfigError(f"config file {path} is larger than {_MAX_CONFIG_FILE_BYTES} bytes")
+        raise ConfigError(f"{path} is larger than {_MAX_CONFIG_FILE_BYTES} bytes")
     try:
         text = path.read_text(encoding="utf-8")
     except UnicodeDecodeError as exc:
-        raise ConfigError(f"config file {path} is not valid UTF-8") from exc
+        raise ConfigError(f"{path} is not valid UTF-8") from exc
     except OSError as exc:
-        raise ConfigError(f"cannot read config file {path}: {exc.strerror}") from exc
+        raise ConfigError(f"cannot read {path}: {exc.strerror}") from exc
     try:
         return load_yaml_strict(text, str(path))
     except YamlLoadError as exc:
