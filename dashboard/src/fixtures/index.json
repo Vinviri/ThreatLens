@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-01T00:00:00Z",
+  "scenarios": [
+    {
+      "description": "Thirty minutes of ordinary traffic to web-server-01 with background noise from four unrelated internet scanners and one administrator. Expected result: a few LOW and MEDIUM findings, no alerts and no campaign.",
+      "file": "scenario_1_botnet_noise.json",
+      "scenario_id": "scenario_1_botnet_noise",
+      "summary": {
+        "matched_events": 23,
+        "total_actors": 15,
+        "total_alerts": 0,
+        "total_campaigns": 0,
+        "total_correlation_edges": 7,
+        "total_events": 216,
+        "total_findings": 8,
+        "total_parse_errors": 1,
+        "total_skipped_lines": 5
+      },
+      "title": "Botnet noise"
+    },
+    {
+      "description": "One night-time hour on web-server-01. One attacker scans with Nikto, then guesses SSH passwords in two bursts that are fast enough for TL-002. A second attacker guesses one password every four minutes and stays below the threshold. Expected result: four findings, two alerts, no campaign, and one undetected actor that documents the TL-002 blind spot.",
+      "file": "scenario_2_low_and_slow.json",
+      "scenario_id": "scenario_2_low_and_slow",
+      "summary": {
+        "matched_events": 17,
+        "total_actors": 9,
+        "total_alerts": 2,
+        "total_campaigns": 0,
+        "total_correlation_edges": 0,
+        "total_events": 98,
+        "total_findings": 4,
+        "total_parse_errors": 0,
+        "total_skipped_lines": 5
+      },
+      "title": "Low and slow"
+    },
+    {
+      "description": "Thirty minutes on web-server-01. Three IPs act like one team: one scans and tests an SQL injection probe, one brute-forces SSH and logs in, and one exploits the injection with the identical probe. An unrelated scanner arrives a few minutes later. Expected result: one STRONG campaign of the three IPs, with the scanner left out.",
+      "file": "scenario_3_coordinated_attack.json",
+      "scenario_id": "scenario_3_coordinated_attack",
+      "summary": {
+        "matched_events": 22,
+        "total_actors": 10,
+        "total_alerts": 3,
+        "total_campaigns": 1,
+        "total_correlation_edges": 6,
+        "total_events": 85,
+        "total_findings": 8,
+        "total_parse_errors": 0,
+        "total_skipped_lines": 2
+      },
+      "title": "Coordinated attack"
+    }
+  ],
+  "schema_version": "1.0"
+}

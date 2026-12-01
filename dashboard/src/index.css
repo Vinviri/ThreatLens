@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Design tokens: docs/design/2026-12-01-phase3-dashboard-design.md §3 */
+@theme {
+  --color-ground: #171b21;
+  --color-panel: #1e232b;
+  --color-raised: #252b34;
+  --color-line: #2c333d;
+  --color-line-strong: #3a4350;
+  --color-ink: #e4e7eb;
+  --color-ink-2: #8e98a6;
+  --color-code: #12151a;
+  --color-low: #8fa3bf;
+  --color-medium: #d9a63a;
+  --color-high: #e8813a;
+  --color-critical: #e5534b;
+  --color-link: #9d8cf0;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ground text-ink font-sans antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}

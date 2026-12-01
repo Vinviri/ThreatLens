@@ -1,0 +1,4682 @@
+{
+  "actors": [
+    {
+      "campaign_ids": [
+        "cmp-8777b2a8b5de"
+      ],
+      "event_ids": [
+        "evt-fde3446afc5b5325",
+        "evt-01d7dd12de64b797",
+        "evt-debb5e34d6e0ccee",
+        "evt-3325a6f2eec94a3b",
+        "evt-9f17747da37725ac",
+        "evt-516ae76d5513a9bc"
+      ],
+      "finding_ids": [
+        "fnd-b0f0f68c99696e96",
+        "fnd-ff4806ddc21c89b7",
+        "fnd-5d41e33d991167ee"
+      ],
+      "first_seen": "2026-12-03T07:00:00Z",
+      "last_seen": "2026-12-03T07:02:00Z",
+      "risk_level": "HIGH",
+      "risk_score": 45,
+      "score_breakdown": [
+        {
+          "capped_findings": 0,
+          "counted_findings": 1,
+          "risk_points": 5,
+          "rule_id": "TL-001",
+          "subtotal": 5
+        },
+        {
+          "capped_findings": 0,
+          "counted_findings": 1,
+          "risk_points": 30,
+          "rule_id": "TL-003",
+          "subtotal": 30
+        },
+        {
+          "capped_findings": 0,
+          "counted_findings": 1,
+          "risk_points": 10,
+          "rule_id": "TL-004",
+          "subtotal": 10
+        }
+      ],
+      "source_ip": "203.0.113.70",
+      "status": "ALERT",
+      "targets": [
+        "web-server-01"
+      ],
+      "timeline": [
+        {
+          "entry_type": "event",
+          "ref_id": "evt-fde3446afc5b5325",
+          "source_ip": "203.0.113.70",
+          "summary": "GET /admin -> 404",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:00:00Z"
+        },
+        {
+          "entry_type": "finding",
+          "ref_id": "fnd-b0f0f68c99696e96",
+          "source_ip": "203.0.113.70",
+          "summary": "TL-001 Sensitive endpoint reconnaissance (LOW, OBSERVED)",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:00:00Z"
+        },
+        {
+          "entry_type": "finding",
+          "ref_id": "fnd-ff4806ddc21c89b7",
+          "source_ip": "203.0.113.70",
+          "summary": "TL-004 Offensive tool User-Agent (MEDIUM, OBSERVED)",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:00:00Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-01d7dd12de64b797",
+          "source_ip": "203.0.113.70",
+          "summary": "GET /.env -> 404",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:00:20Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-debb5e34d6e0ccee",
+          "source_ip": "203.0.113.70",
+          "summary": "GET /backup.zip -> 404",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:00:40Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-3325a6f2eec94a3b",
+          "source_ip": "203.0.113.70",
+          "summary": "GET /phpmyadmin/ -> 404",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:01:00Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-9f17747da37725ac",
+          "source_ip": "203.0.113.70",
+          "summary": "GET /wp-login.php -> 404",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:01:20Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-516ae76d5513a9bc",
+          "source_ip": "203.0.113.70",
+          "summary": "GET /products?id=1%27%20OR%20%271%27%3D%271 -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:02:00Z"
+        },
+        {
+          "entry_type": "finding",
+          "ref_id": "fnd-5d41e33d991167ee",
+          "source_ip": "203.0.113.70",
+          "summary": "TL-003 SQL injection pattern in request (HIGH, ALERT)",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:02:00Z"
+        }
+      ]
+    },
+    {
+      "campaign_ids": [
+        "cmp-8777b2a8b5de"
+      ],
+      "event_ids": [
+        "evt-fd2ddb4bc737c624",
+        "evt-bc6ca0b8599a30cd",
+        "evt-f16bbaf4f02b01e4",
+        "evt-be003d4d2ba9d98e"
+      ],
+      "finding_ids": [
+        "fnd-5971f98e7f59e4fa",
+        "fnd-bc63f0823cc73af9"
+      ],
+      "first_seen": "2026-12-03T07:08:00Z",
+      "last_seen": "2026-12-03T07:09:00Z",
+      "risk_level": "HIGH",
+      "risk_score": 40,
+      "score_breakdown": [
+        {
+          "capped_findings": 0,
+          "counted_findings": 1,
+          "risk_points": 30,
+          "rule_id": "TL-003",
+          "subtotal": 30
+        },
+        {
+          "capped_findings": 0,
+          "counted_findings": 1,
+          "risk_points": 10,
+          "rule_id": "TL-004",
+          "subtotal": 10
+        }
+      ],
+      "source_ip": "192.0.2.80",
+      "status": "ALERT",
+      "targets": [
+        "web-server-01"
+      ],
+      "timeline": [
+        {
+          "entry_type": "event",
+          "ref_id": "evt-fd2ddb4bc737c624",
+          "source_ip": "192.0.2.80",
+          "summary": "GET /products?id=1 -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:08:00Z"
+        },
+        {
+          "entry_type": "finding",
+          "ref_id": "fnd-5971f98e7f59e4fa",
+          "source_ip": "192.0.2.80",
+          "summary": "TL-004 Offensive tool User-Agent (MEDIUM, OBSERVED)",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:08:00Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-bc6ca0b8599a30cd",
+          "source_ip": "192.0.2.80",
+          "summary": "GET /products?id=1%27%20OR%20%271%27%3D%271 -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:08:20Z"
+        },
+        {
+          "entry_type": "finding",
+          "ref_id": "fnd-bc63f0823cc73af9",
+          "source_ip": "192.0.2.80",
+          "summary": "TL-003 SQL injection pattern in request (HIGH, ALERT)",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:08:20Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-f16bbaf4f02b01e4",
+          "source_ip": "192.0.2.80",
+          "summary": "GET /products?id=1%20UNION%20SELECT%20username,password%20FROM%20users-- -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:08:40Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-be003d4d2ba9d98e",
+          "source_ip": "192.0.2.80",
+          "summary": "GET /products?id=1%20AND%20SLEEP(5) -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:09:00Z"
+        }
+      ]
+    },
+    {
+      "campaign_ids": [],
+      "event_ids": [
+        "evt-3e1e5f0cac051d28",
+        "evt-fbfe88639e5f60ea",
+        "evt-3e67d7b43e20c821",
+        "evt-bbe32e9f503e7fe1"
+      ],
+      "finding_ids": [
+        "fnd-8fe1bb58805308c7",
+        "fnd-075c8bcb7fb0504b"
+      ],
+      "first_seen": "2026-12-03T07:11:00Z",
+      "last_seen": "2026-12-03T07:11:45Z",
+      "risk_level": "LOW",
+      "risk_score": 15,
+      "score_breakdown": [
+        {
+          "capped_findings": 0,
+          "counted_findings": 1,
+          "risk_points": 5,
+          "rule_id": "TL-001",
+          "subtotal": 5
+        },
+        {
+          "capped_findings": 0,
+          "counted_findings": 1,
+          "risk_points": 10,
+          "rule_id": "TL-004",
+          "subtotal": 10
+        }
+      ],
+      "source_ip": "192.0.2.99",
+      "status": "OBSERVED",
+      "targets": [
+        "web-server-01"
+      ],
+      "timeline": [
+        {
+          "entry_type": "event",
+          "ref_id": "evt-3e1e5f0cac051d28",
+          "source_ip": "192.0.2.99",
+          "summary": "GET / -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:11:00Z"
+        },
+        {
+          "entry_type": "finding",
+          "ref_id": "fnd-8fe1bb58805308c7",
+          "source_ip": "192.0.2.99",
+          "summary": "TL-004 Offensive tool User-Agent (MEDIUM, OBSERVED)",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:11:00Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-fbfe88639e5f60ea",
+          "source_ip": "192.0.2.99",
+          "summary": "GET /.env -> 404",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:11:15Z"
+        },
+        {
+          "entry_type": "finding",
+          "ref_id": "fnd-075c8bcb7fb0504b",
+          "source_ip": "192.0.2.99",
+          "summary": "TL-001 Sensitive endpoint reconnaissance (LOW, OBSERVED)",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:11:15Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-3e67d7b43e20c821",
+          "source_ip": "192.0.2.99",
+          "summary": "GET /admin -> 404",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:11:30Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-bbe32e9f503e7fe1",
+          "source_ip": "192.0.2.99",
+          "summary": "GET /robots.txt -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:11:45Z"
+        }
+      ]
+    },
+    {
+      "campaign_ids": [
+        "cmp-8777b2a8b5de"
+      ],
+      "event_ids": [
+        "evt-433870cd1087b541",
+        "evt-5d19bace22174df9",
+        "evt-9a1f5f813d428bf4",
+        "evt-43fa1f9ee03d34e8",
+        "evt-a3c8036a4bc67eb4",
+        "evt-71424fe34718e458",
+        "evt-ab7b7028366a0ca9",
+        "evt-24e6762d621c5012",
+        "evt-9bf5bdad08940a2e",
+        "evt-8af7886c186151ea",
+        "evt-8cb64226d4eb8dbc",
+        "evt-0d38f2422e231ae2",
+        "evt-46f5140c216f7d5a",
+        "evt-5c0f680adc0a72b9"
+      ],
+      "finding_ids": [
+        "fnd-4503242a1459a98b"
+      ],
+      "first_seen": "2026-12-03T07:05:00Z",
+      "last_seen": "2026-12-03T07:07:00Z",
+      "risk_level": "LOW",
+      "risk_score": 15,
+      "score_breakdown": [
+        {
+          "capped_findings": 0,
+          "counted_findings": 1,
+          "risk_points": 15,
+          "rule_id": "TL-002",
+          "subtotal": 15
+        }
+      ],
+      "source_ip": "198.51.100.90",
+      "status": "ALERT",
+      "targets": [
+        "web-server-01"
+      ],
+      "timeline": [
+        {
+          "entry_type": "event",
+          "ref_id": "evt-433870cd1087b541",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_failure for user root",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:05:00Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-5d19bace22174df9",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_invalid_user for user admin",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:05:15Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-9a1f5f813d428bf4",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_failure for user admin",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:05:15Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-43fa1f9ee03d34e8",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_invalid_user for user test",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:05:30Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-a3c8036a4bc67eb4",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_failure for user test",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:05:30Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-71424fe34718e458",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_failure for user oracle",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:05:45Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-ab7b7028366a0ca9",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_invalid_user for user oracle",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:05:45Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-24e6762d621c5012",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_invalid_user for user ubuntu",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:06:00Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-9bf5bdad08940a2e",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_failure for user ubuntu",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:06:00Z"
+        },
+        {
+          "entry_type": "finding",
+          "ref_id": "fnd-4503242a1459a98b",
+          "source_ip": "198.51.100.90",
+          "summary": "TL-002 SSH brute force (HIGH, ALERT)",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:06:00Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-8af7886c186151ea",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_failure for user guest",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:06:15Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-8cb64226d4eb8dbc",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_invalid_user for user guest",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:06:15Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-0d38f2422e231ae2",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_failure for user webadmin",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:06:30Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-46f5140c216f7d5a",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_failure for user webadmin",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:06:45Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-5c0f680adc0a72b9",
+          "source_ip": "198.51.100.90",
+          "summary": "auth_success for user webadmin",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:07:00Z"
+        }
+      ]
+    },
+    {
+      "campaign_ids": [],
+      "event_ids": [
+        "evt-606d90a45d022e6d",
+        "evt-067ec90cec8031de",
+        "evt-7ca6da505fb51d60",
+        "evt-1906a5f5fbf4301e",
+        "evt-4ecb34eaac099aad",
+        "evt-514e498710b4de14",
+        "evt-6fc523c06fd0d23f",
+        "evt-eb55644c4a45d2f9",
+        "evt-15a0244f444748e3",
+        "evt-a015346e31c8c567",
+        "evt-d38dff1a61fafce1",
+        "evt-46318865c544b808"
+      ],
+      "finding_ids": [],
+      "first_seen": "2026-12-03T07:05:10Z",
+      "last_seen": "2026-12-03T07:26:37Z",
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "score_breakdown": [],
+      "source_ip": "198.51.100.50",
+      "status": "OBSERVED",
+      "targets": [
+        "web-server-01"
+      ],
+      "timeline": [
+        {
+          "entry_type": "event",
+          "ref_id": "evt-606d90a45d022e6d",
+          "source_ip": "198.51.100.50",
+          "summary": "GET /static/app.js -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:05:10Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-067ec90cec8031de",
+          "source_ip": "198.51.100.50",
+          "summary": "GET /search?q=how+to+sleep+better -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:13:28Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-7ca6da505fb51d60",
+          "source_ip": "198.51.100.50",
+          "summary": "GET /search?q=union+jack+shirt -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:16:10Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-1906a5f5fbf4301e",
+          "source_ip": "198.51.100.50",
+          "summary": "GET /static/app.js -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:18:27Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-4ecb34eaac099aad",
+          "source_ip": "198.51.100.50",
+          "summary": "GET /products -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:18:34Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-514e498710b4de14",
+          "source_ip": "198.51.100.50",
+          "summary": "GET /products?id=13 -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:18:48Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-6fc523c06fd0d23f",
+          "source_ip": "198.51.100.50",
+          "summary": "GET /search?q=how+to+sleep+better -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:20:18Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-eb55644c4a45d2f9",
+          "source_ip": "198.51.100.50",
+          "summary": "GET / -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:20:40Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-15a0244f444748e3",
+          "source_ip": "198.51.100.50",
+          "summary": "GET /products -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:21:48Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-a015346e31c8c567",
+          "source_ip": "198.51.100.50",
+          "summary": "GET /blog/benchmarking-databases -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:22:55Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-d38dff1a61fafce1",
+          "source_ip": "198.51.100.50",
+          "summary": "GET /search?q=running+shoes -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:25:52Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-46318865c544b808",
+          "source_ip": "198.51.100.50",
+          "summary": "GET / -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:26:37Z"
+        }
+      ]
+    },
+    {
+      "campaign_ids": [],
+      "event_ids": [
+        "evt-438030328ad32d60",
+        "evt-ac0a6df992f53a43",
+        "evt-41bad3360b27f88e",
+        "evt-0024626c9f122708",
+        "evt-8b65c51612a27b98",
+        "evt-c868472ca6ed1bb5",
+        "evt-d12ed1bcb8206eeb",
+        "evt-873e9f8c65759099",
+        "evt-805a2920131fbc63",
+        "evt-bbb20331c8b4775b"
+      ],
+      "finding_ids": [],
+      "first_seen": "2026-12-03T07:03:19Z",
+      "last_seen": "2026-12-03T07:29:22Z",
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "score_breakdown": [],
+      "source_ip": "198.51.100.51",
+      "status": "OBSERVED",
+      "targets": [
+        "web-server-01"
+      ],
+      "timeline": [
+        {
+          "entry_type": "event",
+          "ref_id": "evt-438030328ad32d60",
+          "source_ip": "198.51.100.51",
+          "summary": "GET / -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:03:19Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-ac0a6df992f53a43",
+          "source_ip": "198.51.100.51",
+          "summary": "GET /about -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:07:24Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-41bad3360b27f88e",
+          "source_ip": "198.51.100.51",
+          "summary": "GET /contact -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:07:55Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-0024626c9f122708",
+          "source_ip": "198.51.100.51",
+          "summary": "GET /search?q=running+shoes -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:18:13Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-8b65c51612a27b98",
+          "source_ip": "198.51.100.51",
+          "summary": "GET /index.html -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:19:25Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-c868472ca6ed1bb5",
+          "source_ip": "198.51.100.51",
+          "summary": "GET /search?q=union+jack+shirt -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:20:40Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-d12ed1bcb8206eeb",
+          "source_ip": "198.51.100.51",
+          "summary": "GET /search?q=running+shoes -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:28:23Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-873e9f8c65759099",
+          "source_ip": "198.51.100.51",
+          "summary": "GET /login -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:28:26Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-805a2920131fbc63",
+          "source_ip": "198.51.100.51",
+          "summary": "GET /about -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:29:11Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-bbb20331c8b4775b",
+          "source_ip": "198.51.100.51",
+          "summary": "GET /contact -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:29:22Z"
+        }
+      ]
+    },
+    {
+      "campaign_ids": [],
+      "event_ids": [
+        "evt-1ffb456b56184720",
+        "evt-6369ef41c5205cf5",
+        "evt-6459b9421e1d830c",
+        "evt-b770d5f06aa9c8b3",
+        "evt-eb4aa414f708c7ed",
+        "evt-b9f7fec9671e96c4",
+        "evt-f57879e4a7522dad",
+        "evt-b16df9b911498f65"
+      ],
+      "finding_ids": [],
+      "first_seen": "2026-12-03T07:05:08Z",
+      "last_seen": "2026-12-03T07:26:14Z",
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "score_breakdown": [],
+      "source_ip": "198.51.100.52",
+      "status": "OBSERVED",
+      "targets": [
+        "web-server-01"
+      ],
+      "timeline": [
+        {
+          "entry_type": "event",
+          "ref_id": "evt-1ffb456b56184720",
+          "source_ip": "198.51.100.52",
+          "summary": "GET / -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:05:08Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-6369ef41c5205cf5",
+          "source_ip": "198.51.100.52",
+          "summary": "GET /static/app.js -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:09:31Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-6459b9421e1d830c",
+          "source_ip": "198.51.100.52",
+          "summary": "GET / -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:10:34Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-b770d5f06aa9c8b3",
+          "source_ip": "198.51.100.52",
+          "summary": "GET /blog/benchmarking-databases -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:11:44Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-eb4aa414f708c7ed",
+          "source_ip": "198.51.100.52",
+          "summary": "GET /search?q=union+jack+shirt -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:16:27Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-b9f7fec9671e96c4",
+          "source_ip": "198.51.100.52",
+          "summary": "GET /search?q=running+shoes -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:20:39Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-f57879e4a7522dad",
+          "source_ip": "198.51.100.52",
+          "summary": "GET /search?q=running+shoes -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:24:31Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-b16df9b911498f65",
+          "source_ip": "198.51.100.52",
+          "summary": "GET /login -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:26:14Z"
+        }
+      ]
+    },
+    {
+      "campaign_ids": [],
+      "event_ids": [
+        "evt-40c7890932746b78",
+        "evt-ccbcf6b28d4cadf8",
+        "evt-bfa39cf2cdabc0a7",
+        "evt-54d81933a5ba7587",
+        "evt-8721a180d37517d9",
+        "evt-a04ad709d67d6e93",
+        "evt-13905d52fa19d8eb",
+        "evt-21736ac193bba2da",
+        "evt-c4ea5f721b695d70"
+      ],
+      "finding_ids": [],
+      "first_seen": "2026-12-03T07:05:19Z",
+      "last_seen": "2026-12-03T07:21:58Z",
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "score_breakdown": [],
+      "source_ip": "198.51.100.53",
+      "status": "OBSERVED",
+      "targets": [
+        "web-server-01"
+      ],
+      "timeline": [
+        {
+          "entry_type": "event",
+          "ref_id": "evt-40c7890932746b78",
+          "source_ip": "198.51.100.53",
+          "summary": "GET /search?q=how+to+sleep+better -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:05:19Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-ccbcf6b28d4cadf8",
+          "source_ip": "198.51.100.53",
+          "summary": "GET /contact -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:10:42Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-bfa39cf2cdabc0a7",
+          "source_ip": "198.51.100.53",
+          "summary": "GET /static/app.css -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:12:51Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-54d81933a5ba7587",
+          "source_ip": "198.51.100.53",
+          "summary": "GET /about -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:13:55Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-8721a180d37517d9",
+          "source_ip": "198.51.100.53",
+          "summary": "GET /search?q=union+jack+shirt -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:14:43Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-a04ad709d67d6e93",
+          "source_ip": "198.51.100.53",
+          "summary": "GET /about -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:14:55Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-13905d52fa19d8eb",
+          "source_ip": "198.51.100.53",
+          "summary": "GET /contact -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:18:43Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-21736ac193bba2da",
+          "source_ip": "198.51.100.53",
+          "summary": "GET /blog/benchmarking-databases -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:21:10Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-c4ea5f721b695d70",
+          "source_ip": "198.51.100.53",
+          "summary": "GET /search?q=running+shoes -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:21:58Z"
+        }
+      ]
+    },
+    {
+      "campaign_ids": [],
+      "event_ids": [
+        "evt-b4018fa92baba569",
+        "evt-b3d8d7047e177339",
+        "evt-6fa3e97cdb49d3c9",
+        "evt-1caf54d305e78f1d",
+        "evt-a2e441db4b69c6a9",
+        "evt-3e7350d01598b15e",
+        "evt-f2224db66b93553b",
+        "evt-225fad7785f90221"
+      ],
+      "finding_ids": [],
+      "first_seen": "2026-12-03T07:04:32Z",
+      "last_seen": "2026-12-03T07:24:07Z",
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "score_breakdown": [],
+      "source_ip": "198.51.100.54",
+      "status": "OBSERVED",
+      "targets": [
+        "web-server-01"
+      ],
+      "timeline": [
+        {
+          "entry_type": "event",
+          "ref_id": "evt-b4018fa92baba569",
+          "source_ip": "198.51.100.54",
+          "summary": "GET / -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:04:32Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-b3d8d7047e177339",
+          "source_ip": "198.51.100.54",
+          "summary": "GET /search?q=union+jack+shirt -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:08:34Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-6fa3e97cdb49d3c9",
+          "source_ip": "198.51.100.54",
+          "summary": "GET /search?q=union+jack+shirt -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:12:02Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-1caf54d305e78f1d",
+          "source_ip": "198.51.100.54",
+          "summary": "GET /products -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:12:25Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-a2e441db4b69c6a9",
+          "source_ip": "198.51.100.54",
+          "summary": "GET /search?q=running+shoes -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:12:51Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-3e7350d01598b15e",
+          "source_ip": "198.51.100.54",
+          "summary": "GET / -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:20:07Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-f2224db66b93553b",
+          "source_ip": "198.51.100.54",
+          "summary": "GET /search?q=running+shoes -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:20:13Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-225fad7785f90221",
+          "source_ip": "198.51.100.54",
+          "summary": "GET /about -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:24:07Z"
+        }
+      ]
+    },
+    {
+      "campaign_ids": [],
+      "event_ids": [
+        "evt-f6147e6946248576",
+        "evt-c06531ad9ee8ce22",
+        "evt-a15e8d35f741c3c2",
+        "evt-cfac942847ec0a72",
+        "evt-4264281fc6c13035",
+        "evt-1b620fadf225a2da",
+        "evt-c1cb56281aeae157",
+        "evt-a29be52e77089333",
+        "evt-6f948d95c65e3a3c",
+        "evt-c55fafb08944f530"
+      ],
+      "finding_ids": [],
+      "first_seen": "2026-12-03T07:01:09Z",
+      "last_seen": "2026-12-03T07:27:38Z",
+      "risk_level": "LOW",
+      "risk_score": 0,
+      "score_breakdown": [],
+      "source_ip": "198.51.100.55",
+      "status": "OBSERVED",
+      "targets": [
+        "web-server-01"
+      ],
+      "timeline": [
+        {
+          "entry_type": "event",
+          "ref_id": "evt-f6147e6946248576",
+          "source_ip": "198.51.100.55",
+          "summary": "GET /static/app.js -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:01:09Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-c06531ad9ee8ce22",
+          "source_ip": "198.51.100.55",
+          "summary": "GET /contact -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:10:59Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-a15e8d35f741c3c2",
+          "source_ip": "198.51.100.55",
+          "summary": "GET /products -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:11:11Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-cfac942847ec0a72",
+          "source_ip": "198.51.100.55",
+          "summary": "GET /about -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:15:23Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-4264281fc6c13035",
+          "source_ip": "198.51.100.55",
+          "summary": "GET /products?id=18 -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:17:04Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-1b620fadf225a2da",
+          "source_ip": "198.51.100.55",
+          "summary": "GET /search?q=union+jack+shirt -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:19:25Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-c1cb56281aeae157",
+          "source_ip": "198.51.100.55",
+          "summary": "GET /index.html -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:23:49Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-a29be52e77089333",
+          "source_ip": "198.51.100.55",
+          "summary": "GET /search?q=union+jack+shirt -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:25:19Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-6f948d95c65e3a3c",
+          "source_ip": "198.51.100.55",
+          "summary": "GET /login -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:26:52Z"
+        },
+        {
+          "entry_type": "event",
+          "ref_id": "evt-c55fafb08944f530",
+          "source_ip": "198.51.100.55",
+          "summary": "GET /products -> 200",
+          "target": "web-server-01",
+          "timestamp": "2026-12-03T07:27:38Z"
+        }
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "alert_reason": "severity",
+      "finding_id": "fnd-5d41e33d991167ee",
+      "rule_id": "TL-003",
+      "severity": "HIGH",
+      "source_ip": "203.0.113.70",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:02:00Z",
+      "title": "SQL injection pattern in request"
+    },
+    {
+      "alert_reason": "severity",
+      "finding_id": "fnd-4503242a1459a98b",
+      "rule_id": "TL-002",
+      "severity": "HIGH",
+      "source_ip": "198.51.100.90",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:00Z",
+      "title": "SSH brute force"
+    },
+    {
+      "alert_reason": "severity",
+      "finding_id": "fnd-bc63f0823cc73af9",
+      "rule_id": "TL-003",
+      "severity": "HIGH",
+      "source_ip": "192.0.2.80",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:20Z",
+      "title": "SQL injection pattern in request"
+    }
+  ],
+  "campaigns": [
+    {
+      "actor_ips": [
+        "192.0.2.80",
+        "198.51.100.90",
+        "203.0.113.70"
+      ],
+      "campaign_id": "cmp-8777b2a8b5de",
+      "confidence_level": "STRONG",
+      "confidence_reason": "Weakest link needed to connect all 3 actors: 192.0.2.80 <-> 198.51.100.90 scored 70 (same_target, temporal_proximity, kill_chain_handoff). This measures the correlation evidence, not the probability that the actors are the same attacker.",
+      "confidence_score": 70,
+      "edges": [
+        {
+          "confidence_level": "STRONG",
+          "detected_at": "2026-12-03T07:08:20Z",
+          "evidence": [
+            {
+              "description": "Both findings target web-server-01.",
+              "evidence_type": "same_target",
+              "weight": 20
+            },
+            {
+              "description": "Evidence intervals are 95 s apart (limit 600 s).",
+              "evidence_type": "temporal_proximity",
+              "weight": 15
+            },
+            {
+              "description": "198.51.100.90 initial_access (TL-002, from 2026-12-03T07:05:00Z) followed by 192.0.2.80 exploitation (TL-003, from 2026-12-03T07:08:20Z).",
+              "evidence_type": "kill_chain_handoff",
+              "weight": 35
+            }
+          ],
+          "finding_id_a": "fnd-bc63f0823cc73af9",
+          "finding_id_b": "fnd-4503242a1459a98b",
+          "ip_a": "192.0.2.80",
+          "ip_b": "198.51.100.90",
+          "raw_score": 70,
+          "score": 70,
+          "target": "web-server-01"
+        },
+        {
+          "confidence_level": "STRONG",
+          "detected_at": "2026-12-03T07:08:20Z",
+          "evidence": [
+            {
+              "description": "Both findings target web-server-01.",
+              "evidence_type": "same_target",
+              "weight": 20
+            },
+            {
+              "description": "Evidence intervals are 380 s apart (limit 600 s).",
+              "evidence_type": "temporal_proximity",
+              "weight": 15
+            },
+            {
+              "description": "Identical payload signature 4b441999dc9797b3aaeed32ececa1717da7a7ac33a87728bb086b69b3dc62704 in TL-003 (192.0.2.80) and TL-003 (203.0.113.70).",
+              "evidence_type": "shared_payload_signature",
+              "weight": 40
+            }
+          ],
+          "finding_id_a": "fnd-bc63f0823cc73af9",
+          "finding_id_b": "fnd-5d41e33d991167ee",
+          "ip_a": "192.0.2.80",
+          "ip_b": "203.0.113.70",
+          "raw_score": 75,
+          "score": 75,
+          "target": "web-server-01"
+        },
+        {
+          "confidence_level": "STRONG",
+          "detected_at": "2026-12-03T07:06:00Z",
+          "evidence": [
+            {
+              "description": "Both findings target web-server-01.",
+              "evidence_type": "same_target",
+              "weight": 20
+            },
+            {
+              "description": "Evidence intervals are 220 s apart (limit 600 s).",
+              "evidence_type": "temporal_proximity",
+              "weight": 15
+            },
+            {
+              "description": "203.0.113.70 reconnaissance (TL-001, from 2026-12-03T07:00:00Z) followed by 198.51.100.90 initial_access (TL-002, from 2026-12-03T07:05:00Z).",
+              "evidence_type": "kill_chain_handoff",
+              "weight": 35
+            }
+          ],
+          "finding_id_a": "fnd-4503242a1459a98b",
+          "finding_id_b": "fnd-b0f0f68c99696e96",
+          "ip_a": "198.51.100.90",
+          "ip_b": "203.0.113.70",
+          "raw_score": 70,
+          "score": 70,
+          "target": "web-server-01"
+        }
+      ],
+      "finding_ids": [
+        "fnd-b0f0f68c99696e96",
+        "fnd-5d41e33d991167ee",
+        "fnd-4503242a1459a98b",
+        "fnd-bc63f0823cc73af9"
+      ],
+      "first_seen": "2026-12-03T07:00:00Z",
+      "formed_at": "2026-12-03T07:08:20Z",
+      "last_seen": "2026-12-03T07:09:00Z",
+      "spanning_edges": [
+        {
+          "confidence_level": "STRONG",
+          "detected_at": "2026-12-03T07:08:20Z",
+          "evidence": [
+            {
+              "description": "Both findings target web-server-01.",
+              "evidence_type": "same_target",
+              "weight": 20
+            },
+            {
+              "description": "Evidence intervals are 95 s apart (limit 600 s).",
+              "evidence_type": "temporal_proximity",
+              "weight": 15
+            },
+            {
+              "description": "198.51.100.90 initial_access (TL-002, from 2026-12-03T07:05:00Z) followed by 192.0.2.80 exploitation (TL-003, from 2026-12-03T07:08:20Z).",
+              "evidence_type": "kill_chain_handoff",
+              "weight": 35
+            }
+          ],
+          "finding_id_a": "fnd-bc63f0823cc73af9",
+          "finding_id_b": "fnd-4503242a1459a98b",
+          "ip_a": "192.0.2.80",
+          "ip_b": "198.51.100.90",
+          "raw_score": 70,
+          "score": 70,
+          "target": "web-server-01"
+        },
+        {
+          "confidence_level": "STRONG",
+          "detected_at": "2026-12-03T07:08:20Z",
+          "evidence": [
+            {
+              "description": "Both findings target web-server-01.",
+              "evidence_type": "same_target",
+              "weight": 20
+            },
+            {
+              "description": "Evidence intervals are 380 s apart (limit 600 s).",
+              "evidence_type": "temporal_proximity",
+              "weight": 15
+            },
+            {
+              "description": "Identical payload signature 4b441999dc9797b3aaeed32ececa1717da7a7ac33a87728bb086b69b3dc62704 in TL-003 (192.0.2.80) and TL-003 (203.0.113.70).",
+              "evidence_type": "shared_payload_signature",
+              "weight": 40
+            }
+          ],
+          "finding_id_a": "fnd-bc63f0823cc73af9",
+          "finding_id_b": "fnd-5d41e33d991167ee",
+          "ip_a": "192.0.2.80",
+          "ip_b": "203.0.113.70",
+          "raw_score": 75,
+          "score": 75,
+          "target": "web-server-01"
+        }
+      ],
+      "target": "web-server-01"
+    }
+  ],
+  "correlation_edges": [
+    {
+      "confidence_level": "POSSIBLE",
+      "detected_at": "2026-12-03T07:11:15Z",
+      "evidence": [
+        {
+          "description": "Both findings target web-server-01.",
+          "evidence_type": "same_target",
+          "weight": 20
+        },
+        {
+          "description": "Evidence intervals are 135 s apart (limit 600 s).",
+          "evidence_type": "temporal_proximity",
+          "weight": 15
+        }
+      ],
+      "finding_id_a": "fnd-5971f98e7f59e4fa",
+      "finding_id_b": "fnd-075c8bcb7fb0504b",
+      "ip_a": "192.0.2.80",
+      "ip_b": "192.0.2.99",
+      "raw_score": 35,
+      "score": 35,
+      "target": "web-server-01"
+    },
+    {
+      "confidence_level": "STRONG",
+      "detected_at": "2026-12-03T07:08:20Z",
+      "evidence": [
+        {
+          "description": "Both findings target web-server-01.",
+          "evidence_type": "same_target",
+          "weight": 20
+        },
+        {
+          "description": "Evidence intervals are 95 s apart (limit 600 s).",
+          "evidence_type": "temporal_proximity",
+          "weight": 15
+        },
+        {
+          "description": "198.51.100.90 initial_access (TL-002, from 2026-12-03T07:05:00Z) followed by 192.0.2.80 exploitation (TL-003, from 2026-12-03T07:08:20Z).",
+          "evidence_type": "kill_chain_handoff",
+          "weight": 35
+        }
+      ],
+      "finding_id_a": "fnd-bc63f0823cc73af9",
+      "finding_id_b": "fnd-4503242a1459a98b",
+      "ip_a": "192.0.2.80",
+      "ip_b": "198.51.100.90",
+      "raw_score": 70,
+      "score": 70,
+      "target": "web-server-01"
+    },
+    {
+      "confidence_level": "STRONG",
+      "detected_at": "2026-12-03T07:08:20Z",
+      "evidence": [
+        {
+          "description": "Both findings target web-server-01.",
+          "evidence_type": "same_target",
+          "weight": 20
+        },
+        {
+          "description": "Evidence intervals are 380 s apart (limit 600 s).",
+          "evidence_type": "temporal_proximity",
+          "weight": 15
+        },
+        {
+          "description": "Identical payload signature 4b441999dc9797b3aaeed32ececa1717da7a7ac33a87728bb086b69b3dc62704 in TL-003 (192.0.2.80) and TL-003 (203.0.113.70).",
+          "evidence_type": "shared_payload_signature",
+          "weight": 40
+        }
+      ],
+      "finding_id_a": "fnd-bc63f0823cc73af9",
+      "finding_id_b": "fnd-5d41e33d991167ee",
+      "ip_a": "192.0.2.80",
+      "ip_b": "203.0.113.70",
+      "raw_score": 75,
+      "score": 75,
+      "target": "web-server-01"
+    },
+    {
+      "confidence_level": "POSSIBLE",
+      "detected_at": "2026-12-03T07:11:15Z",
+      "evidence": [
+        {
+          "description": "Both findings target web-server-01.",
+          "evidence_type": "same_target",
+          "weight": 20
+        },
+        {
+          "description": "Evidence intervals are 270 s apart (limit 600 s).",
+          "evidence_type": "temporal_proximity",
+          "weight": 15
+        }
+      ],
+      "finding_id_a": "fnd-075c8bcb7fb0504b",
+      "finding_id_b": "fnd-4503242a1459a98b",
+      "ip_a": "192.0.2.99",
+      "ip_b": "198.51.100.90",
+      "raw_score": 35,
+      "score": 35,
+      "target": "web-server-01"
+    },
+    {
+      "confidence_level": "POSSIBLE",
+      "detected_at": "2026-12-03T07:11:15Z",
+      "evidence": [
+        {
+          "description": "Both findings target web-server-01.",
+          "evidence_type": "same_target",
+          "weight": 20
+        },
+        {
+          "description": "Evidence intervals are 555 s apart (limit 600 s).",
+          "evidence_type": "temporal_proximity",
+          "weight": 15
+        }
+      ],
+      "finding_id_a": "fnd-075c8bcb7fb0504b",
+      "finding_id_b": "fnd-5d41e33d991167ee",
+      "ip_a": "192.0.2.99",
+      "ip_b": "203.0.113.70",
+      "raw_score": 35,
+      "score": 35,
+      "target": "web-server-01"
+    },
+    {
+      "confidence_level": "STRONG",
+      "detected_at": "2026-12-03T07:06:00Z",
+      "evidence": [
+        {
+          "description": "Both findings target web-server-01.",
+          "evidence_type": "same_target",
+          "weight": 20
+        },
+        {
+          "description": "Evidence intervals are 220 s apart (limit 600 s).",
+          "evidence_type": "temporal_proximity",
+          "weight": 15
+        },
+        {
+          "description": "203.0.113.70 reconnaissance (TL-001, from 2026-12-03T07:00:00Z) followed by 198.51.100.90 initial_access (TL-002, from 2026-12-03T07:05:00Z).",
+          "evidence_type": "kill_chain_handoff",
+          "weight": 35
+        }
+      ],
+      "finding_id_a": "fnd-4503242a1459a98b",
+      "finding_id_b": "fnd-b0f0f68c99696e96",
+      "ip_a": "198.51.100.90",
+      "ip_b": "203.0.113.70",
+      "raw_score": 70,
+      "score": 70,
+      "target": "web-server-01"
+    }
+  ],
+  "events": [
+    {
+      "decoded_target": "/admin",
+      "duplicate_of": null,
+      "event_id": "evt-fde3446afc5b5325",
+      "event_type": "http_request",
+      "line_number": 1,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/admin",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "203.0.113.70 - - [03/Dec/2026:14:00:00 +0700] \"GET /admin HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+      "raw_sha256": "843f791eaa88ad3763fa8a9abf7d36b11b094b7dc0733f1a1100eae1d3b10d8c",
+      "source_file": "access.log",
+      "source_ip": "203.0.113.70",
+      "status_code": 404,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:00:00Z",
+      "user_agent": "Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)",
+      "username": null
+    },
+    {
+      "decoded_target": "/.env",
+      "duplicate_of": null,
+      "event_id": "evt-01d7dd12de64b797",
+      "event_type": "http_request",
+      "line_number": 2,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/.env",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "203.0.113.70 - - [03/Dec/2026:14:00:20 +0700] \"GET /.env HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+      "raw_sha256": "f90a777c9c80d31ce12f4d948c1ff610f55e128b23e0e92680a275c1ef53f2c9",
+      "source_file": "access.log",
+      "source_ip": "203.0.113.70",
+      "status_code": 404,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:00:20Z",
+      "user_agent": "Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)",
+      "username": null
+    },
+    {
+      "decoded_target": "/backup.zip",
+      "duplicate_of": null,
+      "event_id": "evt-debb5e34d6e0ccee",
+      "event_type": "http_request",
+      "line_number": 3,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/backup.zip",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "203.0.113.70 - - [03/Dec/2026:14:00:40 +0700] \"GET /backup.zip HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+      "raw_sha256": "0cfbbb5dd9b66fe6b012081dfbcd07ba9c9f946046964098af809d5e8f60dfd8",
+      "source_file": "access.log",
+      "source_ip": "203.0.113.70",
+      "status_code": 404,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:00:40Z",
+      "user_agent": "Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)",
+      "username": null
+    },
+    {
+      "decoded_target": "/phpmyadmin/",
+      "duplicate_of": null,
+      "event_id": "evt-3325a6f2eec94a3b",
+      "event_type": "http_request",
+      "line_number": 4,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/phpmyadmin/",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "203.0.113.70 - - [03/Dec/2026:14:01:00 +0700] \"GET /phpmyadmin/ HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+      "raw_sha256": "fae87c44818d4cdd9a876000bfa24afa244925ac97d03dead8b8c7410361804b",
+      "source_file": "access.log",
+      "source_ip": "203.0.113.70",
+      "status_code": 404,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:01:00Z",
+      "user_agent": "Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)",
+      "username": null
+    },
+    {
+      "decoded_target": "/static/app.js",
+      "duplicate_of": null,
+      "event_id": "evt-f6147e6946248576",
+      "event_type": "http_request",
+      "line_number": 5,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/static/app.js",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.55 - - [03/Dec/2026:14:01:09 +0700] \"GET /static/app.js HTTP/1.1\" 200 11126 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "2581f667e0f541f891591b017f496a6d056da46753460a5976c9bbbf322c2baf",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.55",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:01:09Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/wp-login.php",
+      "duplicate_of": null,
+      "event_id": "evt-9f17747da37725ac",
+      "event_type": "http_request",
+      "line_number": 6,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/wp-login.php",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "203.0.113.70 - - [03/Dec/2026:14:01:20 +0700] \"GET /wp-login.php HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+      "raw_sha256": "bec2f8b4be1a7461108f2199abc12b80e00ddbe1ef5819dbe35eddee8d7ac071",
+      "source_file": "access.log",
+      "source_ip": "203.0.113.70",
+      "status_code": 404,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:01:20Z",
+      "user_agent": "Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)",
+      "username": null
+    },
+    {
+      "decoded_target": "/products?id=1' OR '1'='1",
+      "duplicate_of": null,
+      "event_id": "evt-516ae76d5513a9bc",
+      "event_type": "http_request",
+      "line_number": 7,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": "4b441999dc9797b3aaeed32ececa1717da7a7ac33a87728bb086b69b3dc62704",
+      "query": "id=1%27%20OR%20%271%27%3D%271",
+      "raw_log": "203.0.113.70 - - [03/Dec/2026:14:02:00 +0700] \"GET /products?id=1%27%20OR%20%271%27%3D%271 HTTP/1.1\" 200 5120 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+      "raw_sha256": "ea1872bb67f968d1637538e6a7e58c738ccce7ebf537f52c7ebaa67bcec0b1e4",
+      "source_file": "access.log",
+      "source_ip": "203.0.113.70",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:02:00Z",
+      "user_agent": "Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)",
+      "username": null
+    },
+    {
+      "decoded_target": "/",
+      "duplicate_of": null,
+      "event_id": "evt-438030328ad32d60",
+      "event_type": "http_request",
+      "line_number": 8,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.51 - - [03/Dec/2026:14:03:19 +0700] \"GET / HTTP/1.1\" 200 17016 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "ab3b5fbcffd4ceee1b5f219c5906f625ee3a3b9e686fbf596f37f09716b4d687",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.51",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:03:19Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/",
+      "duplicate_of": null,
+      "event_id": "evt-b4018fa92baba569",
+      "event_type": "http_request",
+      "line_number": 9,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.54 - - [03/Dec/2026:14:04:32 +0700] \"GET / HTTP/1.1\" 200 16078 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "688af4e004e748453b109d217f974802864bbe23bd290e1e73f5773d102d5734",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.54",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:04:32Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-433870cd1087b541",
+      "event_type": "auth_failure",
+      "line_number": 2,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:05:00 web-server-01 sshd[8100]: Failed password for root from 198.51.100.90 port 45100 ssh2",
+      "raw_sha256": "f4398d7aceab70af8e0a93e5ba35313494b00209784390b2a73328dfb95631f2",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:00Z",
+      "user_agent": null,
+      "username": "root"
+    },
+    {
+      "decoded_target": "/",
+      "duplicate_of": null,
+      "event_id": "evt-1ffb456b56184720",
+      "event_type": "http_request",
+      "line_number": 10,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.52 - - [03/Dec/2026:14:05:08 +0700] \"GET / HTTP/1.1\" 200 14796 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "12d447f69b52900bd5f94b00e6d6bf110b5f52cb64669c58acacbf21479a59c2",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.52",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:08Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/static/app.js",
+      "duplicate_of": null,
+      "event_id": "evt-606d90a45d022e6d",
+      "event_type": "http_request",
+      "line_number": 11,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/static/app.js",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:05:10 +0700] \"GET /static/app.js HTTP/1.1\" 200 1296 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "85f3d366c16f9dd7b06a1f1a4da2b29f4e16ab32089fbf6b9664889db7e130bb",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:10Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-5d19bace22174df9",
+      "event_type": "auth_invalid_user",
+      "line_number": 3,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:05:15 web-server-01 sshd[8101]: Invalid user admin from 198.51.100.90 port 45101",
+      "raw_sha256": "4dee7f98aab91d9b5bb7e590a67ffb65fcff7febb29378e33abeea5d0300a341",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:15Z",
+      "user_agent": null,
+      "username": "admin"
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-9a1f5f813d428bf4",
+      "event_type": "auth_failure",
+      "line_number": 4,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:05:15 web-server-01 sshd[8101]: Failed password for invalid user admin from 198.51.100.90 port 45101 ssh2",
+      "raw_sha256": "b287dc488d17391c55471e672899aa499bdf458cac22f8ac1e07db2196029fbb",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:15Z",
+      "user_agent": null,
+      "username": "admin"
+    },
+    {
+      "decoded_target": "/search?q=how to sleep better",
+      "duplicate_of": null,
+      "event_id": "evt-40c7890932746b78",
+      "event_type": "http_request",
+      "line_number": 12,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "f8c9e34d4137bf2ecc3800752248df686e86f3f1ccda0f0e769d311c4e1f09af",
+      "query": "q=how+to+sleep+better",
+      "raw_log": "198.51.100.53 - - [03/Dec/2026:14:05:19 +0700] \"GET /search?q=how+to+sleep+better HTTP/1.1\" 200 11935 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "80c00c81daf25d821e193aec77f9182d7b1ce11f570e3ef5ce2af3097cb45a54",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.53",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:19Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-43fa1f9ee03d34e8",
+      "event_type": "auth_invalid_user",
+      "line_number": 5,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:05:30 web-server-01 sshd[8102]: Invalid user test from 198.51.100.90 port 45102",
+      "raw_sha256": "076ce70c04bbcfd5b70d220299eadee6d74de81cfcd718ddc9aaad1c874d7b4e",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:30Z",
+      "user_agent": null,
+      "username": "test"
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-a3c8036a4bc67eb4",
+      "event_type": "auth_failure",
+      "line_number": 6,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:05:30 web-server-01 sshd[8102]: Failed password for invalid user test from 198.51.100.90 port 45102 ssh2",
+      "raw_sha256": "bf208244f16f9aa063256d89bff40fc3216dbc0369a6cee97fa181791099aba1",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:30Z",
+      "user_agent": null,
+      "username": "test"
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-71424fe34718e458",
+      "event_type": "auth_failure",
+      "line_number": 8,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:05:45 web-server-01 sshd[8103]: Failed password for invalid user oracle from 198.51.100.90 port 45103 ssh2",
+      "raw_sha256": "6982dadbecfdc942cc68f09106330c4ad973bf54230b6fd98e34e4ee997e026b",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:45Z",
+      "user_agent": null,
+      "username": "oracle"
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-ab7b7028366a0ca9",
+      "event_type": "auth_invalid_user",
+      "line_number": 7,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:05:45 web-server-01 sshd[8103]: Invalid user oracle from 198.51.100.90 port 45103",
+      "raw_sha256": "be99c309f8b632a37b8d9169390657e647561be5e8cd79f54ac2bd5526b5173e",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:45Z",
+      "user_agent": null,
+      "username": "oracle"
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-24e6762d621c5012",
+      "event_type": "auth_invalid_user",
+      "line_number": 9,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:06:00 web-server-01 sshd[8104]: Invalid user ubuntu from 198.51.100.90 port 45104",
+      "raw_sha256": "5df2bc4f6a5f5eed216180e798c30af5a5eb9e904540535d74371e5a00ca05d2",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:00Z",
+      "user_agent": null,
+      "username": "ubuntu"
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-9bf5bdad08940a2e",
+      "event_type": "auth_failure",
+      "line_number": 10,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:06:00 web-server-01 sshd[8104]: Failed password for invalid user ubuntu from 198.51.100.90 port 45104 ssh2",
+      "raw_sha256": "1959b2f4e102b30127d24c33b76e24000f66bb1b44a1c44f2403d94b8b0ac002",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:00Z",
+      "user_agent": null,
+      "username": "ubuntu"
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-8af7886c186151ea",
+      "event_type": "auth_failure",
+      "line_number": 12,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:06:15 web-server-01 sshd[8105]: Failed password for invalid user guest from 198.51.100.90 port 45105 ssh2",
+      "raw_sha256": "3b191f9747911ac9b358247abc790e5e43aa4bbefb58e9641ef3190a89cc1034",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:15Z",
+      "user_agent": null,
+      "username": "guest"
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-8cb64226d4eb8dbc",
+      "event_type": "auth_invalid_user",
+      "line_number": 11,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:06:15 web-server-01 sshd[8105]: Invalid user guest from 198.51.100.90 port 45105",
+      "raw_sha256": "ded148a153a608a0211726d301633d890d9dbbfb5cc17b5acb40c8d2c2c87482",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:15Z",
+      "user_agent": null,
+      "username": "guest"
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-0d38f2422e231ae2",
+      "event_type": "auth_failure",
+      "line_number": 13,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:06:30 web-server-01 sshd[8106]: Failed password for webadmin from 198.51.100.90 port 45106 ssh2",
+      "raw_sha256": "f7c9a16fe55d54b86584d624b60ff8751b3f0900eedcd0e6af1be310c6cf5e46",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:30Z",
+      "user_agent": null,
+      "username": "webadmin"
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-46f5140c216f7d5a",
+      "event_type": "auth_failure",
+      "line_number": 14,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:06:45 web-server-01 sshd[8107]: Failed password for webadmin from 198.51.100.90 port 45107 ssh2",
+      "raw_sha256": "71e33a1ce94c17521527cc0356cce031e5c3dc15b14ee57ee80003a3ba50c8b4",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:45Z",
+      "user_agent": null,
+      "username": "webadmin"
+    },
+    {
+      "decoded_target": null,
+      "duplicate_of": null,
+      "event_id": "evt-5c0f680adc0a72b9",
+      "event_type": "auth_success",
+      "line_number": 15,
+      "log_source": "auth",
+      "method": null,
+      "path": null,
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "Dec  3 14:07:00 web-server-01 sshd[8108]: Accepted password for webadmin from 198.51.100.90 port 45108 ssh2",
+      "raw_sha256": "563ba60afb4273c185d52392cad88f42f0f465cb86468c25a1a761d10b1f9eb0",
+      "source_file": "auth.log",
+      "source_ip": "198.51.100.90",
+      "status_code": null,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:07:00Z",
+      "user_agent": null,
+      "username": "webadmin"
+    },
+    {
+      "decoded_target": "/about",
+      "duplicate_of": null,
+      "event_id": "evt-ac0a6df992f53a43",
+      "event_type": "http_request",
+      "line_number": 13,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/about",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.51 - - [03/Dec/2026:14:07:24 +0700] \"GET /about HTTP/1.1\" 200 21334 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "1377873c378e12632d122b9e7dcb04f465017278b496a70c93529fff602ab3c9",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.51",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:07:24Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/contact",
+      "duplicate_of": null,
+      "event_id": "evt-41bad3360b27f88e",
+      "event_type": "http_request",
+      "line_number": 14,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/contact",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.51 - - [03/Dec/2026:14:07:55 +0700] \"GET /contact HTTP/1.1\" 200 9964 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "5d4b3a319258185740dd0e57d6f656813068ee4f484cd89a6dbbef4b1064ae3a",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.51",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:07:55Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/products?id=1",
+      "duplicate_of": null,
+      "event_id": "evt-fd2ddb4bc737c624",
+      "event_type": "http_request",
+      "line_number": 15,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": "d9fc91d45c096b5e27dc6304d8015dc5cb0a959cd078ca25fafcf2333087728e",
+      "query": "id=1",
+      "raw_log": "192.0.2.80 - - [03/Dec/2026:14:08:00 +0700] \"GET /products?id=1 HTTP/1.1\" 200 5609 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\"",
+      "raw_sha256": "5acc0743c4b499047241815aa5eb9611485305373c56cc52080eee19e48876bf",
+      "source_file": "access.log",
+      "source_ip": "192.0.2.80",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:00Z",
+      "user_agent": "sqlmap/1.8.11#stable (https://sqlmap.org)",
+      "username": null
+    },
+    {
+      "decoded_target": "/products?id=1' OR '1'='1",
+      "duplicate_of": null,
+      "event_id": "evt-bc6ca0b8599a30cd",
+      "event_type": "http_request",
+      "line_number": 16,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": "4b441999dc9797b3aaeed32ececa1717da7a7ac33a87728bb086b69b3dc62704",
+      "query": "id=1%27%20OR%20%271%27%3D%271",
+      "raw_log": "192.0.2.80 - - [03/Dec/2026:14:08:20 +0700] \"GET /products?id=1%27%20OR%20%271%27%3D%271 HTTP/1.1\" 200 2403 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\"",
+      "raw_sha256": "8e5596aa525e227c96031cdd1dc0dc5ab505b3eaf3afb4eeac1b385adda7947b",
+      "source_file": "access.log",
+      "source_ip": "192.0.2.80",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:20Z",
+      "user_agent": "sqlmap/1.8.11#stable (https://sqlmap.org)",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=union jack shirt",
+      "duplicate_of": null,
+      "event_id": "evt-b3d8d7047e177339",
+      "event_type": "http_request",
+      "line_number": 17,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "f8112cdb2df47ab0ea7f5806c370199b2fc3487abb15553a800ebacdd2b0683e",
+      "query": "q=union+jack+shirt",
+      "raw_log": "198.51.100.54 - - [03/Dec/2026:14:08:34 +0700] \"GET /search?q=union+jack+shirt HTTP/1.1\" 200 10585 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "17c97e0c6c5a619155dbfae576d620430fa8a3f3234cccbb74b6443e22f9ebc2",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.54",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:34Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/products?id=1 UNION SELECT username,password FROM users--",
+      "duplicate_of": null,
+      "event_id": "evt-f16bbaf4f02b01e4",
+      "event_type": "http_request",
+      "line_number": 18,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": "360e18e4549a5e08d7487b8eac6aba889372767cfcb1873bb20d11df4b7babf7",
+      "query": "id=1%20UNION%20SELECT%20username,password%20FROM%20users--",
+      "raw_log": "192.0.2.80 - - [03/Dec/2026:14:08:40 +0700] \"GET /products?id=1%20UNION%20SELECT%20username,password%20FROM%20users-- HTTP/1.1\" 200 3182 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\"",
+      "raw_sha256": "7ac0bf9381ec0f4d96bfb6a91b931677031b28c2228ab1331c850828e429639f",
+      "source_file": "access.log",
+      "source_ip": "192.0.2.80",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:40Z",
+      "user_agent": "sqlmap/1.8.11#stable (https://sqlmap.org)",
+      "username": null
+    },
+    {
+      "decoded_target": "/products?id=1 AND SLEEP(5)",
+      "duplicate_of": null,
+      "event_id": "evt-be003d4d2ba9d98e",
+      "event_type": "http_request",
+      "line_number": 19,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": "b7ce449497a12dff47c54bf98532199bc616bfddc5b48f3c009256ecc7b787d3",
+      "query": "id=1%20AND%20SLEEP(5)",
+      "raw_log": "192.0.2.80 - - [03/Dec/2026:14:09:00 +0700] \"GET /products?id=1%20AND%20SLEEP(5) HTTP/1.1\" 200 3686 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\"",
+      "raw_sha256": "ac055577ab121f778fa35266177f76a2674a6e2fed80ba0b19500060e74bdebc",
+      "source_file": "access.log",
+      "source_ip": "192.0.2.80",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:09:00Z",
+      "user_agent": "sqlmap/1.8.11#stable (https://sqlmap.org)",
+      "username": null
+    },
+    {
+      "decoded_target": "/static/app.js",
+      "duplicate_of": null,
+      "event_id": "evt-6369ef41c5205cf5",
+      "event_type": "http_request",
+      "line_number": 20,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/static/app.js",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.52 - - [03/Dec/2026:14:09:31 +0700] \"GET /static/app.js HTTP/1.1\" 200 1980 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "dc81e6cdc39e455faa058ac70c770558c7f03eab2174b30463b4800a3074c88a",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.52",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:09:31Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/",
+      "duplicate_of": null,
+      "event_id": "evt-6459b9421e1d830c",
+      "event_type": "http_request",
+      "line_number": 21,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.52 - - [03/Dec/2026:14:10:34 +0700] \"GET / HTTP/1.1\" 200 4342 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "d6f7597997b65b1266539f94bfe416851fdce46ed28b6c6f91d59322aee4fb12",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.52",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:10:34Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/contact",
+      "duplicate_of": null,
+      "event_id": "evt-ccbcf6b28d4cadf8",
+      "event_type": "http_request",
+      "line_number": 22,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/contact",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.53 - - [03/Dec/2026:14:10:42 +0700] \"GET /contact HTTP/1.1\" 200 13179 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "8242cacc3ac5d80347334a01e3b6a776bf405ceeccd052af460a9d6e9e9822a9",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.53",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:10:42Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/contact",
+      "duplicate_of": null,
+      "event_id": "evt-c06531ad9ee8ce22",
+      "event_type": "http_request",
+      "line_number": 23,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/contact",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.55 - - [03/Dec/2026:14:10:59 +0700] \"GET /contact HTTP/1.1\" 200 15166 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "25c0eb21814dcc4ff78f8944bcbc0a2a10cbc925550e779dd59ee19100c0f8a2",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.55",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:10:59Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/",
+      "duplicate_of": null,
+      "event_id": "evt-3e1e5f0cac051d28",
+      "event_type": "http_request",
+      "line_number": 24,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "192.0.2.99 - - [03/Dec/2026:14:11:00 +0700] \"GET / HTTP/1.1\" 200 230 \"-\" \"Mozilla/5.0 zgrab/0.x\"",
+      "raw_sha256": "f27b1e871db2e865856317ac832a58b452e5f50dd898d81ce1ad0a0c6aaed9f1",
+      "source_file": "access.log",
+      "source_ip": "192.0.2.99",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:00Z",
+      "user_agent": "Mozilla/5.0 zgrab/0.x",
+      "username": null
+    },
+    {
+      "decoded_target": "/products",
+      "duplicate_of": null,
+      "event_id": "evt-a15e8d35f741c3c2",
+      "event_type": "http_request",
+      "line_number": 25,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.55 - - [03/Dec/2026:14:11:11 +0700] \"GET /products HTTP/1.1\" 200 22084 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "bb9c1719cc2fd604575d36556347d0a3999ab961adb216c3bf6a8390ce725272",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.55",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:11Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/.env",
+      "duplicate_of": null,
+      "event_id": "evt-fbfe88639e5f60ea",
+      "event_type": "http_request",
+      "line_number": 26,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/.env",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "192.0.2.99 - - [03/Dec/2026:14:11:15 +0700] \"GET /.env HTTP/1.1\" 404 230 \"-\" \"Mozilla/5.0 zgrab/0.x\"",
+      "raw_sha256": "c2fa3f691fd3f0a8da707f77f8b16f6e22aa7ecf832df389c08f9eea5a1bb593",
+      "source_file": "access.log",
+      "source_ip": "192.0.2.99",
+      "status_code": 404,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:15Z",
+      "user_agent": "Mozilla/5.0 zgrab/0.x",
+      "username": null
+    },
+    {
+      "decoded_target": "/admin",
+      "duplicate_of": null,
+      "event_id": "evt-3e67d7b43e20c821",
+      "event_type": "http_request",
+      "line_number": 27,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/admin",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "192.0.2.99 - - [03/Dec/2026:14:11:30 +0700] \"GET /admin HTTP/1.1\" 404 230 \"-\" \"Mozilla/5.0 zgrab/0.x\"",
+      "raw_sha256": "e4ff27894e8a4ba0fc26ac155c41822bde65b302ffcac864f2af47259b9d485a",
+      "source_file": "access.log",
+      "source_ip": "192.0.2.99",
+      "status_code": 404,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:30Z",
+      "user_agent": "Mozilla/5.0 zgrab/0.x",
+      "username": null
+    },
+    {
+      "decoded_target": "/blog/benchmarking-databases",
+      "duplicate_of": null,
+      "event_id": "evt-b770d5f06aa9c8b3",
+      "event_type": "http_request",
+      "line_number": 28,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/blog/benchmarking-databases",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.52 - - [03/Dec/2026:14:11:44 +0700] \"GET /blog/benchmarking-databases HTTP/1.1\" 200 14250 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "dc578ec4757a4df03ba4a99d8bd5c20aa2e2edb43cec2def2d21e48f85a51e21",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.52",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:44Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/robots.txt",
+      "duplicate_of": null,
+      "event_id": "evt-bbe32e9f503e7fe1",
+      "event_type": "http_request",
+      "line_number": 29,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/robots.txt",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "192.0.2.99 - - [03/Dec/2026:14:11:45 +0700] \"GET /robots.txt HTTP/1.1\" 200 230 \"-\" \"Mozilla/5.0 zgrab/0.x\"",
+      "raw_sha256": "3d0a147f9259c07ef756113fa65433306f4a5cca367bb754792a07c2ac9f160a",
+      "source_file": "access.log",
+      "source_ip": "192.0.2.99",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:45Z",
+      "user_agent": "Mozilla/5.0 zgrab/0.x",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=union jack shirt",
+      "duplicate_of": null,
+      "event_id": "evt-6fa3e97cdb49d3c9",
+      "event_type": "http_request",
+      "line_number": 30,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "f8112cdb2df47ab0ea7f5806c370199b2fc3487abb15553a800ebacdd2b0683e",
+      "query": "q=union+jack+shirt",
+      "raw_log": "198.51.100.54 - - [03/Dec/2026:14:12:02 +0700] \"GET /search?q=union+jack+shirt HTTP/1.1\" 200 20751 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "2d23f457554742cb89771c9ccd98e4b9ffcb6c920ea7e1b8d68affbaae32cc03",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.54",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:12:02Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/products",
+      "duplicate_of": null,
+      "event_id": "evt-1caf54d305e78f1d",
+      "event_type": "http_request",
+      "line_number": 31,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.54 - - [03/Dec/2026:14:12:25 +0700] \"GET /products HTTP/1.1\" 200 12896 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "db51441731199ebf6dc5a174e9187d52fb74712b2e406df5ce7c92bb41b7db9e",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.54",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:12:25Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=running shoes",
+      "duplicate_of": null,
+      "event_id": "evt-a2e441db4b69c6a9",
+      "event_type": "http_request",
+      "line_number": 33,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "af1f9d847e1fcbddefd990fd7d292aff1290b48ae405bb93a92446f2f6a9c074",
+      "query": "q=running+shoes",
+      "raw_log": "198.51.100.54 - - [03/Dec/2026:14:12:51 +0700] \"GET /search?q=running+shoes HTTP/1.1\" 200 21515 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "75cf63ad2a3a40553f79d2f0c1e036d4c6677058271df0a7f2127ea60fe51bf8",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.54",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:12:51Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/static/app.css",
+      "duplicate_of": null,
+      "event_id": "evt-bfa39cf2cdabc0a7",
+      "event_type": "http_request",
+      "line_number": 32,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/static/app.css",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.53 - - [03/Dec/2026:14:12:51 +0700] \"GET /static/app.css HTTP/1.1\" 200 13454 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "64f9a5cb5f1356e8ce09f48c541fc16df43229abb314dc0b920bc7c17c88252a",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.53",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:12:51Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=how to sleep better",
+      "duplicate_of": null,
+      "event_id": "evt-067ec90cec8031de",
+      "event_type": "http_request",
+      "line_number": 34,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "f8c9e34d4137bf2ecc3800752248df686e86f3f1ccda0f0e769d311c4e1f09af",
+      "query": "q=how+to+sleep+better",
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:13:28 +0700] \"GET /search?q=how+to+sleep+better HTTP/1.1\" 200 15369 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "28fb60ff57299ea027c6a0d9c0a688bc80993664539508a4edf8848f8ebf6184",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:13:28Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/about",
+      "duplicate_of": null,
+      "event_id": "evt-54d81933a5ba7587",
+      "event_type": "http_request",
+      "line_number": 35,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/about",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.53 - - [03/Dec/2026:14:13:55 +0700] \"GET /about HTTP/1.1\" 200 9430 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "9cd2b4637ea982d52e19badc42546b187057a77bb21bd28bcb45244a45d8e76e",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.53",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:13:55Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=union jack shirt",
+      "duplicate_of": null,
+      "event_id": "evt-8721a180d37517d9",
+      "event_type": "http_request",
+      "line_number": 36,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "f8112cdb2df47ab0ea7f5806c370199b2fc3487abb15553a800ebacdd2b0683e",
+      "query": "q=union+jack+shirt",
+      "raw_log": "198.51.100.53 - - [03/Dec/2026:14:14:43 +0700] \"GET /search?q=union+jack+shirt HTTP/1.1\" 200 10666 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "18bc7eb5d4f290ecf883a9254fb023a8c62caaf0f66567c2964e998547e49c69",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.53",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:14:43Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/about",
+      "duplicate_of": null,
+      "event_id": "evt-a04ad709d67d6e93",
+      "event_type": "http_request",
+      "line_number": 37,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/about",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.53 - - [03/Dec/2026:14:14:55 +0700] \"GET /about HTTP/1.1\" 200 10728 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "af2deecbe26e4ad0b02d9fe91ddb7a0074cabf4643ac3f3f26a4c592056d2b6a",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.53",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:14:55Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/about",
+      "duplicate_of": null,
+      "event_id": "evt-cfac942847ec0a72",
+      "event_type": "http_request",
+      "line_number": 38,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/about",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.55 - - [03/Dec/2026:14:15:23 +0700] \"GET /about HTTP/1.1\" 200 4762 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "01d4f75b1bf82a34051c93938670e208fd005f00672f1cc4d08f02ad11d90511",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.55",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:15:23Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=union jack shirt",
+      "duplicate_of": null,
+      "event_id": "evt-7ca6da505fb51d60",
+      "event_type": "http_request",
+      "line_number": 39,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "f8112cdb2df47ab0ea7f5806c370199b2fc3487abb15553a800ebacdd2b0683e",
+      "query": "q=union+jack+shirt",
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:16:10 +0700] \"GET /search?q=union+jack+shirt HTTP/1.1\" 200 2947 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "46a71489445150d74320ab8c8ec840a670b1a49b44e583d660374d75683f3d0d",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:16:10Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=union jack shirt",
+      "duplicate_of": null,
+      "event_id": "evt-eb4aa414f708c7ed",
+      "event_type": "http_request",
+      "line_number": 40,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "f8112cdb2df47ab0ea7f5806c370199b2fc3487abb15553a800ebacdd2b0683e",
+      "query": "q=union+jack+shirt",
+      "raw_log": "198.51.100.52 - - [03/Dec/2026:14:16:27 +0700] \"GET /search?q=union+jack+shirt HTTP/1.1\" 200 3700 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "f082cda5d6398882d10b34334762e336ca0acfc83c77ff7d30278aa41358ceae",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.52",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:16:27Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/products?id=18",
+      "duplicate_of": null,
+      "event_id": "evt-4264281fc6c13035",
+      "event_type": "http_request",
+      "line_number": 41,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": "9c9db12894f2911d172e44938ef2ad78a73e6946a4d65cb2e00c84ce84a55000",
+      "query": "id=18",
+      "raw_log": "198.51.100.55 - - [03/Dec/2026:14:17:04 +0700] \"GET /products?id=18 HTTP/1.1\" 200 8621 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "7c25616fc8251d06cf86033ad14744c4e2cde285337e65a478b8d9acc52be852",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.55",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:17:04Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=running shoes",
+      "duplicate_of": null,
+      "event_id": "evt-0024626c9f122708",
+      "event_type": "http_request",
+      "line_number": 42,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "af1f9d847e1fcbddefd990fd7d292aff1290b48ae405bb93a92446f2f6a9c074",
+      "query": "q=running+shoes",
+      "raw_log": "198.51.100.51 - - [03/Dec/2026:14:18:13 +0700] \"GET /search?q=running+shoes HTTP/1.1\" 200 19944 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "9473299ee22cbebbf1c8b9c402cfb5750beaaddadca4460c060301453198ea97",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.51",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:18:13Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/static/app.js",
+      "duplicate_of": null,
+      "event_id": "evt-1906a5f5fbf4301e",
+      "event_type": "http_request",
+      "line_number": 43,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/static/app.js",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:18:27 +0700] \"GET /static/app.js HTTP/1.1\" 200 13813 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "465649ba37b4375729ea2cd55af769318c5cbe04399bde3aa30c1622818514c3",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:18:27Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/products",
+      "duplicate_of": null,
+      "event_id": "evt-4ecb34eaac099aad",
+      "event_type": "http_request",
+      "line_number": 44,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:18:34 +0700] \"GET /products HTTP/1.1\" 200 20589 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "4e62bf2e371310cffe865ccc4f340486088e9e273668ab84c24e16ccfda1faf6",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:18:34Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/contact",
+      "duplicate_of": null,
+      "event_id": "evt-13905d52fa19d8eb",
+      "event_type": "http_request",
+      "line_number": 45,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/contact",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.53 - - [03/Dec/2026:14:18:43 +0700] \"GET /contact HTTP/1.1\" 200 14405 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "b11b9352a25d45f9b23adbd25ff96d8509038729a9ab45f5c610a2e2e36a3966",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.53",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:18:43Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/products?id=13",
+      "duplicate_of": null,
+      "event_id": "evt-514e498710b4de14",
+      "event_type": "http_request",
+      "line_number": 46,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": "705406d14488c3acc715d296ceaf92670180622a7b3474fdc82c850c4470a1aa",
+      "query": "id=13",
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:18:48 +0700] \"GET /products?id=13 HTTP/1.1\" 200 16209 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "156a0f11dcab69df74620487e8c342a1747e70f09602e0f556ba99ec9f99628e",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:18:48Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=union jack shirt",
+      "duplicate_of": null,
+      "event_id": "evt-1b620fadf225a2da",
+      "event_type": "http_request",
+      "line_number": 48,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "f8112cdb2df47ab0ea7f5806c370199b2fc3487abb15553a800ebacdd2b0683e",
+      "query": "q=union+jack+shirt",
+      "raw_log": "198.51.100.55 - - [03/Dec/2026:14:19:25 +0700] \"GET /search?q=union+jack+shirt HTTP/1.1\" 200 10958 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "6ec42d56c9eb71771d108cdeda35d48fb8e47b11b7f7e17dcc998584bcf357ac",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.55",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:19:25Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/index.html",
+      "duplicate_of": null,
+      "event_id": "evt-8b65c51612a27b98",
+      "event_type": "http_request",
+      "line_number": 47,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/index.html",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.51 - - [03/Dec/2026:14:19:25 +0700] \"GET /index.html HTTP/1.1\" 200 21541 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "b0d69e4326c103cd01212b4265036d021472a0b1ca02807caf25cf14bf8df144",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.51",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:19:25Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/",
+      "duplicate_of": null,
+      "event_id": "evt-3e7350d01598b15e",
+      "event_type": "http_request",
+      "line_number": 49,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.54 - - [03/Dec/2026:14:20:07 +0700] \"GET / HTTP/1.1\" 200 12896 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "5430b6b049eb6982eb960b72b8d8475d63f2b3a4325c260e8b679d64e1a127fc",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.54",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:07Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=running shoes",
+      "duplicate_of": null,
+      "event_id": "evt-f2224db66b93553b",
+      "event_type": "http_request",
+      "line_number": 50,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "af1f9d847e1fcbddefd990fd7d292aff1290b48ae405bb93a92446f2f6a9c074",
+      "query": "q=running+shoes",
+      "raw_log": "198.51.100.54 - - [03/Dec/2026:14:20:13 +0700] \"GET /search?q=running+shoes HTTP/1.1\" 200 6613 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "ee85c03ffc563e005e90f85cc25843a74bac3fcf19a2a0dc056b1556017a603d",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.54",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:13Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=how to sleep better",
+      "duplicate_of": null,
+      "event_id": "evt-6fc523c06fd0d23f",
+      "event_type": "http_request",
+      "line_number": 51,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "f8c9e34d4137bf2ecc3800752248df686e86f3f1ccda0f0e769d311c4e1f09af",
+      "query": "q=how+to+sleep+better",
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:20:18 +0700] \"GET /search?q=how+to+sleep+better HTTP/1.1\" 200 14789 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "901ff97172c7e3ac58e24f909ad225176d11bf67c28351178f4939154ba8d3ca",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:18Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=running shoes",
+      "duplicate_of": null,
+      "event_id": "evt-b9f7fec9671e96c4",
+      "event_type": "http_request",
+      "line_number": 52,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "af1f9d847e1fcbddefd990fd7d292aff1290b48ae405bb93a92446f2f6a9c074",
+      "query": "q=running+shoes",
+      "raw_log": "198.51.100.52 - - [03/Dec/2026:14:20:39 +0700] \"GET /search?q=running+shoes HTTP/1.1\" 200 13179 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "c1cf3c0b93a7433cd0b6a839efc7a1d64b6b9f653f2e09d0f6630a67a68afc67",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.52",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:39Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=union jack shirt",
+      "duplicate_of": null,
+      "event_id": "evt-c868472ca6ed1bb5",
+      "event_type": "http_request",
+      "line_number": 54,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "f8112cdb2df47ab0ea7f5806c370199b2fc3487abb15553a800ebacdd2b0683e",
+      "query": "q=union+jack+shirt",
+      "raw_log": "198.51.100.51 - - [03/Dec/2026:14:20:40 +0700] \"GET /search?q=union+jack+shirt HTTP/1.1\" 200 23692 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "da7b556dbb3eb577134a817749cbde68d765169d2d71e60b6b2028cf75f0eb9f",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.51",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:40Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/",
+      "duplicate_of": null,
+      "event_id": "evt-eb55644c4a45d2f9",
+      "event_type": "http_request",
+      "line_number": 53,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:20:40 +0700] \"GET / HTTP/1.1\" 200 9298 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "cfbcb67f4b06fb7d42d40882301dd49f6c3eaec893d95b7d9219ad114ff7b03b",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:40Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/blog/benchmarking-databases",
+      "duplicate_of": null,
+      "event_id": "evt-21736ac193bba2da",
+      "event_type": "http_request",
+      "line_number": 55,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/blog/benchmarking-databases",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.53 - - [03/Dec/2026:14:21:10 +0700] \"GET /blog/benchmarking-databases HTTP/1.1\" 200 9689 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "873c3895fae801b763e5bd1c12c91a2e138694252cdc869672ecf861e925a61c",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.53",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:21:10Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/products",
+      "duplicate_of": null,
+      "event_id": "evt-15a0244f444748e3",
+      "event_type": "http_request",
+      "line_number": 56,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:21:48 +0700] \"GET /products HTTP/1.1\" 200 21603 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "635f2aa1a4fbbe2b956957bac9ee24542ca4959143d76f2584c23f41637dac27",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:21:48Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=running shoes",
+      "duplicate_of": null,
+      "event_id": "evt-c4ea5f721b695d70",
+      "event_type": "http_request",
+      "line_number": 57,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "af1f9d847e1fcbddefd990fd7d292aff1290b48ae405bb93a92446f2f6a9c074",
+      "query": "q=running+shoes",
+      "raw_log": "198.51.100.53 - - [03/Dec/2026:14:21:58 +0700] \"GET /search?q=running+shoes HTTP/1.1\" 200 4161 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "65200e34d8caef083b248cdffcb06a5b33d3c6562f6655c8010ba874370927c1",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.53",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:21:58Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/blog/benchmarking-databases",
+      "duplicate_of": null,
+      "event_id": "evt-a015346e31c8c567",
+      "event_type": "http_request",
+      "line_number": 58,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/blog/benchmarking-databases",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:22:55 +0700] \"GET /blog/benchmarking-databases HTTP/1.1\" 200 6023 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "8abfceb465438bf440acb6c7c42dfa808ae91db17cd05e212d28b50112b4962b",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:22:55Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/index.html",
+      "duplicate_of": null,
+      "event_id": "evt-c1cb56281aeae157",
+      "event_type": "http_request",
+      "line_number": 59,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/index.html",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.55 - - [03/Dec/2026:14:23:49 +0700] \"GET /index.html HTTP/1.1\" 200 20484 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "06285aa5e8c52fb91617041d8b652abd4be961b989b14bd43f6f4d1d4a0460c2",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.55",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:23:49Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/about",
+      "duplicate_of": null,
+      "event_id": "evt-225fad7785f90221",
+      "event_type": "http_request",
+      "line_number": 60,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/about",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.54 - - [03/Dec/2026:14:24:07 +0700] \"GET /about HTTP/1.1\" 200 1526 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "7dac01814c4e46e34e8b0eb016d1b9759695079678b2476ec66d9f8fc99f3401",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.54",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:24:07Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=running shoes",
+      "duplicate_of": null,
+      "event_id": "evt-f57879e4a7522dad",
+      "event_type": "http_request",
+      "line_number": 61,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "af1f9d847e1fcbddefd990fd7d292aff1290b48ae405bb93a92446f2f6a9c074",
+      "query": "q=running+shoes",
+      "raw_log": "198.51.100.52 - - [03/Dec/2026:14:24:31 +0700] \"GET /search?q=running+shoes HTTP/1.1\" 200 18850 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "0093babb5d63fa6e655cafde8424e4524796c3100c2eccc6bec1da4b956573b2",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.52",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:24:31Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=union jack shirt",
+      "duplicate_of": null,
+      "event_id": "evt-a29be52e77089333",
+      "event_type": "http_request",
+      "line_number": 62,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "f8112cdb2df47ab0ea7f5806c370199b2fc3487abb15553a800ebacdd2b0683e",
+      "query": "q=union+jack+shirt",
+      "raw_log": "198.51.100.55 - - [03/Dec/2026:14:25:19 +0700] \"GET /search?q=union+jack+shirt HTTP/1.1\" 200 19425 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "1c3fc1ad699c3c5c9e4d77210449e0fc6b6da94efac03e76e0db14b97017a434",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.55",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:25:19Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=running shoes",
+      "duplicate_of": null,
+      "event_id": "evt-d38dff1a61fafce1",
+      "event_type": "http_request",
+      "line_number": 63,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "af1f9d847e1fcbddefd990fd7d292aff1290b48ae405bb93a92446f2f6a9c074",
+      "query": "q=running+shoes",
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:25:52 +0700] \"GET /search?q=running+shoes HTTP/1.1\" 200 10671 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "2402d80dcc91fa5b31f94885fc03766a10758de68cabbe50febc9177d929f321",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:25:52Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/login",
+      "duplicate_of": null,
+      "event_id": "evt-b16df9b911498f65",
+      "event_type": "http_request",
+      "line_number": 64,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/login",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.52 - - [03/Dec/2026:14:26:14 +0700] \"GET /login HTTP/1.1\" 200 2248 \"-\" \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36\"",
+      "raw_sha256": "f86271adcca36c1c64f4ccec4181eb1eb1360a87a6d89a224af8b4f1e2434cb6",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.52",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:26:14Z",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "username": null
+    },
+    {
+      "decoded_target": "/",
+      "duplicate_of": null,
+      "event_id": "evt-46318865c544b808",
+      "event_type": "http_request",
+      "line_number": 65,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.50 - - [03/Dec/2026:14:26:37 +0700] \"GET / HTTP/1.1\" 200 16291 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "5351dbf0677f83bbe8491e7c903e7f857b8ee0895b950d16c88e8e92a2d1caf9",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.50",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:26:37Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/login",
+      "duplicate_of": null,
+      "event_id": "evt-6f948d95c65e3a3c",
+      "event_type": "http_request",
+      "line_number": 66,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/login",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.55 - - [03/Dec/2026:14:26:52 +0700] \"GET /login HTTP/1.1\" 200 1682 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "617d4aafddc898b267e9780b89618f6bbc543c8dbd8b81e7461e82ccc21e7af3",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.55",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:26:52Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/products",
+      "duplicate_of": null,
+      "event_id": "evt-c55fafb08944f530",
+      "event_type": "http_request",
+      "line_number": 67,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/products",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.55 - - [03/Dec/2026:14:27:38 +0700] \"GET /products HTTP/1.1\" 200 11833 \"-\" \"Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0\"",
+      "raw_sha256": "02b10efdd0bc5640e6e0bed983371de011f305fd225e585dcb14834c63047dd1",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.55",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:27:38Z",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:133.0) Gecko/20100101 Firefox/133.0",
+      "username": null
+    },
+    {
+      "decoded_target": "/search?q=running shoes",
+      "duplicate_of": null,
+      "event_id": "evt-d12ed1bcb8206eeb",
+      "event_type": "http_request",
+      "line_number": 68,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/search",
+      "payload_signature": "af1f9d847e1fcbddefd990fd7d292aff1290b48ae405bb93a92446f2f6a9c074",
+      "query": "q=running+shoes",
+      "raw_log": "198.51.100.51 - - [03/Dec/2026:14:28:23 +0700] \"GET /search?q=running+shoes HTTP/1.1\" 200 10137 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "f2297ba7a65661a7a167fc9acac1c733e24030c09049d94ee72a775d3aa8fce1",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.51",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:28:23Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/login",
+      "duplicate_of": null,
+      "event_id": "evt-873e9f8c65759099",
+      "event_type": "http_request",
+      "line_number": 69,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/login",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.51 - - [03/Dec/2026:14:28:26 +0700] \"GET /login HTTP/1.1\" 200 12298 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "784cbd097bcf4b0382f59de59de53506b65487fa1a13a6f80342037470bb43b6",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.51",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:28:26Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/about",
+      "duplicate_of": null,
+      "event_id": "evt-805a2920131fbc63",
+      "event_type": "http_request",
+      "line_number": 70,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/about",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.51 - - [03/Dec/2026:14:29:11 +0700] \"GET /about HTTP/1.1\" 200 17421 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "e4a60b0ce48a92ab334319f092fbb4705e7231a55240756cae2f2518757f6671",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.51",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:29:11Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    },
+    {
+      "decoded_target": "/contact",
+      "duplicate_of": null,
+      "event_id": "evt-bbb20331c8b4775b",
+      "event_type": "http_request",
+      "line_number": 71,
+      "log_source": "nginx",
+      "method": "GET",
+      "path": "/contact",
+      "payload_signature": null,
+      "query": null,
+      "raw_log": "198.51.100.51 - - [03/Dec/2026:14:29:22 +0700] \"GET /contact HTTP/1.1\" 200 19541 \"-\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15\"",
+      "raw_sha256": "aca074be5b7907d18db9f67213e82d9b989038832eb98b28030738e9426fc2a1",
+      "source_file": "access.log",
+      "source_ip": "198.51.100.51",
+      "status_code": 200,
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:29:22Z",
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15",
+      "username": null
+    }
+  ],
+  "findings": [
+    {
+      "alert_reason": null,
+      "attack_stage": "reconnaissance",
+      "detection_reason": "5 events from 203.0.113.70 matched TL-001 (decoded_target startswith '/.env'; decoded_target startswith '/admin'; decoded_target startswith '/backup'; decoded_target startswith '/phpmyadmin'; decoded_target startswith '/wp-login') within one 300 s deduplication window starting 2026-12-03T07:00:00Z.",
+      "event_ids": [
+        "evt-fde3446afc5b5325",
+        "evt-01d7dd12de64b797",
+        "evt-debb5e34d6e0ccee",
+        "evt-3325a6f2eec94a3b",
+        "evt-9f17747da37725ac"
+      ],
+      "evidence": [
+        {
+          "duplicate_of": null,
+          "event_id": "evt-fde3446afc5b5325",
+          "line_number": 1,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:00:00 +0700] \"GET /admin HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "843f791eaa88ad3763fa8a9abf7d36b11b094b7dc0733f1a1100eae1d3b10d8c",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:00:00Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-01d7dd12de64b797",
+          "line_number": 2,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:00:20 +0700] \"GET /.env HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "f90a777c9c80d31ce12f4d948c1ff610f55e128b23e0e92680a275c1ef53f2c9",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:00:20Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-debb5e34d6e0ccee",
+          "line_number": 3,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:00:40 +0700] \"GET /backup.zip HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "0cfbbb5dd9b66fe6b012081dfbcd07ba9c9f946046964098af809d5e8f60dfd8",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:00:40Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-3325a6f2eec94a3b",
+          "line_number": 4,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:01:00 +0700] \"GET /phpmyadmin/ HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "fae87c44818d4cdd9a876000bfa24afa244925ac97d03dead8b8c7410361804b",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:01:00Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-9f17747da37725ac",
+          "line_number": 6,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:01:20 +0700] \"GET /wp-login.php HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "bec2f8b4be1a7461108f2199abc12b80e00ddbe1ef5819dbe35eddee8d7ac071",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:01:20Z"
+        }
+      ],
+      "finding_id": "fnd-b0f0f68c99696e96",
+      "first_seen": "2026-12-03T07:00:00Z",
+      "last_seen": "2026-12-03T07:01:20Z",
+      "log_source": "nginx",
+      "matched_conditions": [
+        "decoded_target startswith '/.env'",
+        "decoded_target startswith '/admin'",
+        "decoded_target startswith '/backup'",
+        "decoded_target startswith '/phpmyadmin'",
+        "decoded_target startswith '/wp-login'"
+      ],
+      "matched_rule_yaml": "id: TL-001\ntitle: Sensitive endpoint reconnaissance\nseverity: LOW\nrisk_points: 5\nlog_source: nginx\nmitre_tactic: TA0043          # Reconnaissance\nmitre_technique: T1595        # Active Scanning\nmitre_note: null\nattack_stage: reconnaissance\n\ndescription: >-\n  An HTTP request for a path that commonly exposes an administration panel,\n  backups or secrets.\n\nrationale: >-\n  Scanners and attackers probe well-known sensitive paths before choosing how\n  to attack. A request for one of them, whatever the response code, shows the\n  client is looking for an entry point.\n\nlimitations: >-\n  Checks path prefixes only, after percent-decoding (so /%61dmin is caught).\n  Paths outside the list and evasions such as //admin or /./admin are not\n  covered. One request is weak evidence, so the rule is LOW severity, and\n  repeated requests in one deduplication window add score only once.\n\nfalse_positives:\n  - Administrators opening /admin on a site that really has an admin panel.\n  - Unrelated paths sharing a prefix, such as /administrator-guide or /backups-faq.\n  - Uptime or security monitoring run by the site owner.\n\ndetection:\n  condition: any\n  matchers:\n    - field: decoded_target\n      operator: startswith\n      values:\n        - /admin\n        - /backup\n        - /wp-login\n        - /phpmyadmin\n        - /.env\n",
+      "mitre_note": null,
+      "mitre_tactic": "TA0043",
+      "mitre_technique": "T1595",
+      "payload_signatures": [],
+      "risk_points": 5,
+      "rule_id": "TL-001",
+      "rule_sha256": "6e7d420031aa977b47bacf489847f754a1e0ca30d6e35402c619939059f446e5",
+      "score_contribution": 5,
+      "severity": "LOW",
+      "source_ip": "203.0.113.70",
+      "status": "OBSERVED",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:00:00Z",
+      "title": "Sensitive endpoint reconnaissance"
+    },
+    {
+      "alert_reason": null,
+      "attack_stage": null,
+      "detection_reason": "6 events from 203.0.113.70 matched TL-004 (user_agent contains 'nikto') within one 300 s deduplication window starting 2026-12-03T07:00:00Z.",
+      "event_ids": [
+        "evt-fde3446afc5b5325",
+        "evt-01d7dd12de64b797",
+        "evt-debb5e34d6e0ccee",
+        "evt-3325a6f2eec94a3b",
+        "evt-9f17747da37725ac",
+        "evt-516ae76d5513a9bc"
+      ],
+      "evidence": [
+        {
+          "duplicate_of": null,
+          "event_id": "evt-fde3446afc5b5325",
+          "line_number": 1,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:00:00 +0700] \"GET /admin HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "843f791eaa88ad3763fa8a9abf7d36b11b094b7dc0733f1a1100eae1d3b10d8c",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:00:00Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-01d7dd12de64b797",
+          "line_number": 2,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:00:20 +0700] \"GET /.env HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "f90a777c9c80d31ce12f4d948c1ff610f55e128b23e0e92680a275c1ef53f2c9",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:00:20Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-debb5e34d6e0ccee",
+          "line_number": 3,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:00:40 +0700] \"GET /backup.zip HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "0cfbbb5dd9b66fe6b012081dfbcd07ba9c9f946046964098af809d5e8f60dfd8",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:00:40Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-3325a6f2eec94a3b",
+          "line_number": 4,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:01:00 +0700] \"GET /phpmyadmin/ HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "fae87c44818d4cdd9a876000bfa24afa244925ac97d03dead8b8c7410361804b",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:01:00Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-9f17747da37725ac",
+          "line_number": 6,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:01:20 +0700] \"GET /wp-login.php HTTP/1.1\" 404 162 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "bec2f8b4be1a7461108f2199abc12b80e00ddbe1ef5819dbe35eddee8d7ac071",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:01:20Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-516ae76d5513a9bc",
+          "line_number": 7,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:02:00 +0700] \"GET /products?id=1%27%20OR%20%271%27%3D%271 HTTP/1.1\" 200 5120 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "ea1872bb67f968d1637538e6a7e58c738ccce7ebf537f52c7ebaa67bcec0b1e4",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:02:00Z"
+        }
+      ],
+      "finding_id": "fnd-ff4806ddc21c89b7",
+      "first_seen": "2026-12-03T07:00:00Z",
+      "last_seen": "2026-12-03T07:02:00Z",
+      "log_source": "nginx",
+      "matched_conditions": [
+        "user_agent contains 'nikto'"
+      ],
+      "matched_rule_yaml": "id: TL-004\ntitle: Offensive tool User-Agent\nseverity: MEDIUM\nrisk_points: 10\nlog_source: nginx\nmitre_tactic: null\nmitre_technique: null\nmitre_note: >-\n  A User-Agent identifies tooling, not a technique: most listed tools are\n  scanners, while sqlmap is exploitation tooling. No ATT&CK technique is\n  assigned from the User-Agent alone; the technique comes from findings such\n  as TL-001 or TL-003 on the same requests. attack_stage is null so that a\n  User-Agent alone can never create a kill-chain handoff between actors.\nattack_stage: null\n\ndescription: >-\n  The User-Agent header names a well-known scanning or exploitation tool.\n\nrationale: >-\n  Many offensive tools announce themselves in their default User-Agent. A\n  match shows that automated, attack-oriented tooling is pointed at the server.\n\nlimitations: >-\n  The client chooses its User-Agent, so any tool can change or randomise it,\n  and the absence of a match proves nothing. Only the seven listed tool names\n  are checked, as case-insensitive substrings.\n\nfalse_positives:\n  - Authorised vulnerability scans or penetration tests.\n  - The site owner's own monitoring or asset inventory using nmap or masscan.\n  - Unrelated User-Agents that happen to contain one of the names.\n\ndetection:\n  condition: any\n  matchers:\n    - field: user_agent\n      operator: contains\n      values: [sqlmap, nikto, nmap, masscan, zgrab, gobuster, dirbuster]\n",
+      "mitre_note": "A User-Agent identifies tooling, not a technique: most listed tools are scanners, while sqlmap is exploitation tooling. No ATT&CK technique is assigned from the User-Agent alone; the technique comes from findings such as TL-001 or TL-003 on the same requests. attack_stage is null so that a User-Agent alone can never create a kill-chain handoff between actors.",
+      "mitre_tactic": null,
+      "mitre_technique": null,
+      "payload_signatures": [],
+      "risk_points": 10,
+      "rule_id": "TL-004",
+      "rule_sha256": "485cc8248798606c43c35a52e3b7781977131e25a487d3645c84eb455a93e3d7",
+      "score_contribution": 10,
+      "severity": "MEDIUM",
+      "source_ip": "203.0.113.70",
+      "status": "OBSERVED",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:00:00Z",
+      "title": "Offensive tool User-Agent"
+    },
+    {
+      "alert_reason": "severity",
+      "attack_stage": "exploitation",
+      "detection_reason": "1 event from 203.0.113.70 matched TL-003 (decoded_target regex '\\bor\\s+['\"]?1['\"]?\\s*=\\s*['\"]?1\\b') within one 300 s deduplication window starting 2026-12-03T07:02:00Z.",
+      "event_ids": [
+        "evt-516ae76d5513a9bc"
+      ],
+      "evidence": [
+        {
+          "duplicate_of": null,
+          "event_id": "evt-516ae76d5513a9bc",
+          "line_number": 7,
+          "raw_log": "203.0.113.70 - - [03/Dec/2026:14:02:00 +0700] \"GET /products?id=1%27%20OR%20%271%27%3D%271 HTTP/1.1\" 200 5120 \"-\" \"Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)\"",
+          "raw_sha256": "ea1872bb67f968d1637538e6a7e58c738ccce7ebf537f52c7ebaa67bcec0b1e4",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:02:00Z"
+        }
+      ],
+      "finding_id": "fnd-5d41e33d991167ee",
+      "first_seen": "2026-12-03T07:02:00Z",
+      "last_seen": "2026-12-03T07:02:00Z",
+      "log_source": "nginx",
+      "matched_conditions": [
+        "decoded_target regex '\\bor\\s+['\"]?1['\"]?\\s*=\\s*['\"]?1\\b'"
+      ],
+      "matched_rule_yaml": "id: TL-003\ntitle: SQL injection pattern in request\nseverity: HIGH\nrisk_points: 30\nlog_source: nginx\nmitre_tactic: TA0001          # Initial Access\nmitre_technique: T1190        # Exploit Public-Facing Application\nmitre_note: null\nattack_stage: exploitation\npayload_evidence: true          # its matches are about the payload, so identical payloads link actors (D9)\n\ndescription: >-\n  The decoded request path or query contains a common SQL injection pattern.\n\nrationale: >-\n  UNION-based data extraction, boolean tautologies, time delays and schema\n  enumeration are the building blocks of most SQL injection attempts and of\n  tools such as sqlmap. They rarely appear in legitimate URLs.\n\nlimitations: >-\n  Inspects the URL only (after up to two rounds of percent-decoding), not\n  request bodies, headers or cookies, so injection sent in a POST body is\n  invisible in an access log. Comment-split keywords (UNION/**/SELECT),\n  CHAR() encoding, other tautologies (OR 2=2, OR TRUE) and database-specific\n  syntax can evade these patterns. A match shows an attempt, not a successful\n  exploitation.\n\nfalse_positives:\n  - Sites where users legitimately type SQL into a search box, such as a database tutorial.\n  - Security scanners run by the site owner.\n\ndetection:\n  condition: any\n  matchers:\n    - field: decoded_target\n      operator: regex\n      values:\n        - '\\bunion\\s+(?:all\\s+)?select\\b'                 # UNION SELECT data extraction\n        - '\\bor\\s+[''\"]?1[''\"]?\\s*=\\s*[''\"]?1\\b'          # OR 1=1 / OR '1'='1' tautology\n        - '\\b(?:pg_)?sleep\\s*\\(\\s*\\d'                     # SLEEP(5) / pg_sleep(5) time delay\n        - '\\bbenchmark\\s*\\(\\s*\\d'                         # BENCHMARK(n, ...) time delay\n        - '\\binformation_schema\\b'                        # schema enumeration\n",
+      "mitre_note": null,
+      "mitre_tactic": "TA0001",
+      "mitre_technique": "T1190",
+      "payload_signatures": [
+        "4b441999dc9797b3aaeed32ececa1717da7a7ac33a87728bb086b69b3dc62704"
+      ],
+      "risk_points": 30,
+      "rule_id": "TL-003",
+      "rule_sha256": "f6d7b3dad5f754ba79063ba953bcfe4b72ae3c814f3448bcba9890e70ba6f686",
+      "score_contribution": 30,
+      "severity": "HIGH",
+      "source_ip": "203.0.113.70",
+      "status": "ALERT",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:02:00Z",
+      "title": "SQL injection pattern in request"
+    },
+    {
+      "alert_reason": "severity",
+      "attack_stage": "initial_access",
+      "detection_reason": "5 events matching TL-002 (event_type equals 'auth_failure') from 198.51.100.90 within 60 s reached the threshold of 5 in 300 s at 2026-12-03T07:06:00Z. 8 events attached as evidence in the 300 s deduplication window.",
+      "event_ids": [
+        "evt-433870cd1087b541",
+        "evt-9a1f5f813d428bf4",
+        "evt-a3c8036a4bc67eb4",
+        "evt-71424fe34718e458",
+        "evt-9bf5bdad08940a2e",
+        "evt-8af7886c186151ea",
+        "evt-0d38f2422e231ae2",
+        "evt-46f5140c216f7d5a"
+      ],
+      "evidence": [
+        {
+          "duplicate_of": null,
+          "event_id": "evt-433870cd1087b541",
+          "line_number": 2,
+          "raw_log": "Dec  3 14:05:00 web-server-01 sshd[8100]: Failed password for root from 198.51.100.90 port 45100 ssh2",
+          "raw_sha256": "f4398d7aceab70af8e0a93e5ba35313494b00209784390b2a73328dfb95631f2",
+          "source_file": "auth.log",
+          "timestamp": "2026-12-03T07:05:00Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-9a1f5f813d428bf4",
+          "line_number": 4,
+          "raw_log": "Dec  3 14:05:15 web-server-01 sshd[8101]: Failed password for invalid user admin from 198.51.100.90 port 45101 ssh2",
+          "raw_sha256": "b287dc488d17391c55471e672899aa499bdf458cac22f8ac1e07db2196029fbb",
+          "source_file": "auth.log",
+          "timestamp": "2026-12-03T07:05:15Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-a3c8036a4bc67eb4",
+          "line_number": 6,
+          "raw_log": "Dec  3 14:05:30 web-server-01 sshd[8102]: Failed password for invalid user test from 198.51.100.90 port 45102 ssh2",
+          "raw_sha256": "bf208244f16f9aa063256d89bff40fc3216dbc0369a6cee97fa181791099aba1",
+          "source_file": "auth.log",
+          "timestamp": "2026-12-03T07:05:30Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-71424fe34718e458",
+          "line_number": 8,
+          "raw_log": "Dec  3 14:05:45 web-server-01 sshd[8103]: Failed password for invalid user oracle from 198.51.100.90 port 45103 ssh2",
+          "raw_sha256": "6982dadbecfdc942cc68f09106330c4ad973bf54230b6fd98e34e4ee997e026b",
+          "source_file": "auth.log",
+          "timestamp": "2026-12-03T07:05:45Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-9bf5bdad08940a2e",
+          "line_number": 10,
+          "raw_log": "Dec  3 14:06:00 web-server-01 sshd[8104]: Failed password for invalid user ubuntu from 198.51.100.90 port 45104 ssh2",
+          "raw_sha256": "1959b2f4e102b30127d24c33b76e24000f66bb1b44a1c44f2403d94b8b0ac002",
+          "source_file": "auth.log",
+          "timestamp": "2026-12-03T07:06:00Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-8af7886c186151ea",
+          "line_number": 12,
+          "raw_log": "Dec  3 14:06:15 web-server-01 sshd[8105]: Failed password for invalid user guest from 198.51.100.90 port 45105 ssh2",
+          "raw_sha256": "3b191f9747911ac9b358247abc790e5e43aa4bbefb58e9641ef3190a89cc1034",
+          "source_file": "auth.log",
+          "timestamp": "2026-12-03T07:06:15Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-0d38f2422e231ae2",
+          "line_number": 13,
+          "raw_log": "Dec  3 14:06:30 web-server-01 sshd[8106]: Failed password for webadmin from 198.51.100.90 port 45106 ssh2",
+          "raw_sha256": "f7c9a16fe55d54b86584d624b60ff8751b3f0900eedcd0e6af1be310c6cf5e46",
+          "source_file": "auth.log",
+          "timestamp": "2026-12-03T07:06:30Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-46f5140c216f7d5a",
+          "line_number": 14,
+          "raw_log": "Dec  3 14:06:45 web-server-01 sshd[8107]: Failed password for webadmin from 198.51.100.90 port 45107 ssh2",
+          "raw_sha256": "71e33a1ce94c17521527cc0356cce031e5c3dc15b14ee57ee80003a3ba50c8b4",
+          "source_file": "auth.log",
+          "timestamp": "2026-12-03T07:06:45Z"
+        }
+      ],
+      "finding_id": "fnd-4503242a1459a98b",
+      "first_seen": "2026-12-03T07:05:00Z",
+      "last_seen": "2026-12-03T07:06:45Z",
+      "log_source": "auth",
+      "matched_conditions": [
+        "event_type equals 'auth_failure'"
+      ],
+      "matched_rule_yaml": "id: TL-002\ntitle: SSH brute force\nseverity: HIGH\nrisk_points: 15\nlog_source: auth\nmitre_tactic: TA0006          # Credential Access\nmitre_technique: T1110        # Brute Force\nmitre_note: >-\n  The ATT&CK tactic of brute force is Credential Access. attack_stage is\n  initial_access because ThreatLens's kill chain places password guessing at\n  the step where an attacker tries to get onto the host.\nattack_stage: initial_access\n\ndescription: >-\n  Five or more failed SSH password attempts from one source IP within\n  300 seconds.\n\nrationale: >-\n  A person rarely mistypes a password five times in five minutes. Bursts of\n  failures from one address are the typical signature of password-guessing\n  tools such as Hydra and of credential-stuffing bots.\n\nlimitations: >-\n  Counts \"Failed password\" lines only; \"Invalid user\" lines are a separate\n  event type, so one attempt is never counted twice. Guessing slower than\n  5 attempts per 300 seconds (low and slow) is not detected; scenario 2 shows\n  this blind spot. Guessing spread over many IPs, each below the threshold, is\n  missed too. Public-key and other authentication failures are not counted.\n  Duplicate log lines are kept as evidence but never counted.\n\nfalse_positives:\n  - A user or script retrying in a loop with a wrong saved password.\n  - Many users behind one NAT address mistyping passwords at the same time.\n  - Authorised penetration tests or password audits.\n\ndetection:\n  condition: any\n  matchers:\n    - field: event_type\n      operator: equals\n      values: [auth_failure]\n\naggregation:\n  group_by: source_ip\n  count: 5\n  timeframe_seconds: 300\n",
+      "mitre_note": "The ATT&CK tactic of brute force is Credential Access. attack_stage is initial_access because ThreatLens's kill chain places password guessing at the step where an attacker tries to get onto the host.",
+      "mitre_tactic": "TA0006",
+      "mitre_technique": "T1110",
+      "payload_signatures": [],
+      "risk_points": 15,
+      "rule_id": "TL-002",
+      "rule_sha256": "a970470026922665350b2dbcc9b55a10ee5d2b8836974974212763c3dd46c0ae",
+      "score_contribution": 15,
+      "severity": "HIGH",
+      "source_ip": "198.51.100.90",
+      "status": "ALERT",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:00Z",
+      "title": "SSH brute force"
+    },
+    {
+      "alert_reason": null,
+      "attack_stage": null,
+      "detection_reason": "4 events from 192.0.2.80 matched TL-004 (user_agent contains 'sqlmap') within one 300 s deduplication window starting 2026-12-03T07:08:00Z.",
+      "event_ids": [
+        "evt-fd2ddb4bc737c624",
+        "evt-bc6ca0b8599a30cd",
+        "evt-f16bbaf4f02b01e4",
+        "evt-be003d4d2ba9d98e"
+      ],
+      "evidence": [
+        {
+          "duplicate_of": null,
+          "event_id": "evt-fd2ddb4bc737c624",
+          "line_number": 15,
+          "raw_log": "192.0.2.80 - - [03/Dec/2026:14:08:00 +0700] \"GET /products?id=1 HTTP/1.1\" 200 5609 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\"",
+          "raw_sha256": "5acc0743c4b499047241815aa5eb9611485305373c56cc52080eee19e48876bf",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:08:00Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-bc6ca0b8599a30cd",
+          "line_number": 16,
+          "raw_log": "192.0.2.80 - - [03/Dec/2026:14:08:20 +0700] \"GET /products?id=1%27%20OR%20%271%27%3D%271 HTTP/1.1\" 200 2403 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\"",
+          "raw_sha256": "8e5596aa525e227c96031cdd1dc0dc5ab505b3eaf3afb4eeac1b385adda7947b",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:08:20Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-f16bbaf4f02b01e4",
+          "line_number": 18,
+          "raw_log": "192.0.2.80 - - [03/Dec/2026:14:08:40 +0700] \"GET /products?id=1%20UNION%20SELECT%20username,password%20FROM%20users-- HTTP/1.1\" 200 3182 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\"",
+          "raw_sha256": "7ac0bf9381ec0f4d96bfb6a91b931677031b28c2228ab1331c850828e429639f",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:08:40Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-be003d4d2ba9d98e",
+          "line_number": 19,
+          "raw_log": "192.0.2.80 - - [03/Dec/2026:14:09:00 +0700] \"GET /products?id=1%20AND%20SLEEP(5) HTTP/1.1\" 200 3686 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\"",
+          "raw_sha256": "ac055577ab121f778fa35266177f76a2674a6e2fed80ba0b19500060e74bdebc",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:09:00Z"
+        }
+      ],
+      "finding_id": "fnd-5971f98e7f59e4fa",
+      "first_seen": "2026-12-03T07:08:00Z",
+      "last_seen": "2026-12-03T07:09:00Z",
+      "log_source": "nginx",
+      "matched_conditions": [
+        "user_agent contains 'sqlmap'"
+      ],
+      "matched_rule_yaml": "id: TL-004\ntitle: Offensive tool User-Agent\nseverity: MEDIUM\nrisk_points: 10\nlog_source: nginx\nmitre_tactic: null\nmitre_technique: null\nmitre_note: >-\n  A User-Agent identifies tooling, not a technique: most listed tools are\n  scanners, while sqlmap is exploitation tooling. No ATT&CK technique is\n  assigned from the User-Agent alone; the technique comes from findings such\n  as TL-001 or TL-003 on the same requests. attack_stage is null so that a\n  User-Agent alone can never create a kill-chain handoff between actors.\nattack_stage: null\n\ndescription: >-\n  The User-Agent header names a well-known scanning or exploitation tool.\n\nrationale: >-\n  Many offensive tools announce themselves in their default User-Agent. A\n  match shows that automated, attack-oriented tooling is pointed at the server.\n\nlimitations: >-\n  The client chooses its User-Agent, so any tool can change or randomise it,\n  and the absence of a match proves nothing. Only the seven listed tool names\n  are checked, as case-insensitive substrings.\n\nfalse_positives:\n  - Authorised vulnerability scans or penetration tests.\n  - The site owner's own monitoring or asset inventory using nmap or masscan.\n  - Unrelated User-Agents that happen to contain one of the names.\n\ndetection:\n  condition: any\n  matchers:\n    - field: user_agent\n      operator: contains\n      values: [sqlmap, nikto, nmap, masscan, zgrab, gobuster, dirbuster]\n",
+      "mitre_note": "A User-Agent identifies tooling, not a technique: most listed tools are scanners, while sqlmap is exploitation tooling. No ATT&CK technique is assigned from the User-Agent alone; the technique comes from findings such as TL-001 or TL-003 on the same requests. attack_stage is null so that a User-Agent alone can never create a kill-chain handoff between actors.",
+      "mitre_tactic": null,
+      "mitre_technique": null,
+      "payload_signatures": [],
+      "risk_points": 10,
+      "rule_id": "TL-004",
+      "rule_sha256": "485cc8248798606c43c35a52e3b7781977131e25a487d3645c84eb455a93e3d7",
+      "score_contribution": 10,
+      "severity": "MEDIUM",
+      "source_ip": "192.0.2.80",
+      "status": "OBSERVED",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:00Z",
+      "title": "Offensive tool User-Agent"
+    },
+    {
+      "alert_reason": "severity",
+      "attack_stage": "exploitation",
+      "detection_reason": "3 events from 192.0.2.80 matched TL-003 (decoded_target regex '\\b(?:pg_)?sleep\\s*\\(\\s*\\d'; decoded_target regex '\\bor\\s+['\"]?1['\"]?\\s*=\\s*['\"]?1\\b'; decoded_target regex '\\bunion\\s+(?:all\\s+)?select\\b') within one 300 s deduplication window starting 2026-12-03T07:08:20Z.",
+      "event_ids": [
+        "evt-bc6ca0b8599a30cd",
+        "evt-f16bbaf4f02b01e4",
+        "evt-be003d4d2ba9d98e"
+      ],
+      "evidence": [
+        {
+          "duplicate_of": null,
+          "event_id": "evt-bc6ca0b8599a30cd",
+          "line_number": 16,
+          "raw_log": "192.0.2.80 - - [03/Dec/2026:14:08:20 +0700] \"GET /products?id=1%27%20OR%20%271%27%3D%271 HTTP/1.1\" 200 2403 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\"",
+          "raw_sha256": "8e5596aa525e227c96031cdd1dc0dc5ab505b3eaf3afb4eeac1b385adda7947b",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:08:20Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-f16bbaf4f02b01e4",
+          "line_number": 18,
+          "raw_log": "192.0.2.80 - - [03/Dec/2026:14:08:40 +0700] \"GET /products?id=1%20UNION%20SELECT%20username,password%20FROM%20users-- HTTP/1.1\" 200 3182 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\"",
+          "raw_sha256": "7ac0bf9381ec0f4d96bfb6a91b931677031b28c2228ab1331c850828e429639f",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:08:40Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-be003d4d2ba9d98e",
+          "line_number": 19,
+          "raw_log": "192.0.2.80 - - [03/Dec/2026:14:09:00 +0700] \"GET /products?id=1%20AND%20SLEEP(5) HTTP/1.1\" 200 3686 \"-\" \"sqlmap/1.8.11#stable (https://sqlmap.org)\"",
+          "raw_sha256": "ac055577ab121f778fa35266177f76a2674a6e2fed80ba0b19500060e74bdebc",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:09:00Z"
+        }
+      ],
+      "finding_id": "fnd-bc63f0823cc73af9",
+      "first_seen": "2026-12-03T07:08:20Z",
+      "last_seen": "2026-12-03T07:09:00Z",
+      "log_source": "nginx",
+      "matched_conditions": [
+        "decoded_target regex '\\b(?:pg_)?sleep\\s*\\(\\s*\\d'",
+        "decoded_target regex '\\bor\\s+['\"]?1['\"]?\\s*=\\s*['\"]?1\\b'",
+        "decoded_target regex '\\bunion\\s+(?:all\\s+)?select\\b'"
+      ],
+      "matched_rule_yaml": "id: TL-003\ntitle: SQL injection pattern in request\nseverity: HIGH\nrisk_points: 30\nlog_source: nginx\nmitre_tactic: TA0001          # Initial Access\nmitre_technique: T1190        # Exploit Public-Facing Application\nmitre_note: null\nattack_stage: exploitation\npayload_evidence: true          # its matches are about the payload, so identical payloads link actors (D9)\n\ndescription: >-\n  The decoded request path or query contains a common SQL injection pattern.\n\nrationale: >-\n  UNION-based data extraction, boolean tautologies, time delays and schema\n  enumeration are the building blocks of most SQL injection attempts and of\n  tools such as sqlmap. They rarely appear in legitimate URLs.\n\nlimitations: >-\n  Inspects the URL only (after up to two rounds of percent-decoding), not\n  request bodies, headers or cookies, so injection sent in a POST body is\n  invisible in an access log. Comment-split keywords (UNION/**/SELECT),\n  CHAR() encoding, other tautologies (OR 2=2, OR TRUE) and database-specific\n  syntax can evade these patterns. A match shows an attempt, not a successful\n  exploitation.\n\nfalse_positives:\n  - Sites where users legitimately type SQL into a search box, such as a database tutorial.\n  - Security scanners run by the site owner.\n\ndetection:\n  condition: any\n  matchers:\n    - field: decoded_target\n      operator: regex\n      values:\n        - '\\bunion\\s+(?:all\\s+)?select\\b'                 # UNION SELECT data extraction\n        - '\\bor\\s+[''\"]?1[''\"]?\\s*=\\s*[''\"]?1\\b'          # OR 1=1 / OR '1'='1' tautology\n        - '\\b(?:pg_)?sleep\\s*\\(\\s*\\d'                     # SLEEP(5) / pg_sleep(5) time delay\n        - '\\bbenchmark\\s*\\(\\s*\\d'                         # BENCHMARK(n, ...) time delay\n        - '\\binformation_schema\\b'                        # schema enumeration\n",
+      "mitre_note": null,
+      "mitre_tactic": "TA0001",
+      "mitre_technique": "T1190",
+      "payload_signatures": [
+        "360e18e4549a5e08d7487b8eac6aba889372767cfcb1873bb20d11df4b7babf7",
+        "4b441999dc9797b3aaeed32ececa1717da7a7ac33a87728bb086b69b3dc62704",
+        "b7ce449497a12dff47c54bf98532199bc616bfddc5b48f3c009256ecc7b787d3"
+      ],
+      "risk_points": 30,
+      "rule_id": "TL-003",
+      "rule_sha256": "f6d7b3dad5f754ba79063ba953bcfe4b72ae3c814f3448bcba9890e70ba6f686",
+      "score_contribution": 30,
+      "severity": "HIGH",
+      "source_ip": "192.0.2.80",
+      "status": "ALERT",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:20Z",
+      "title": "SQL injection pattern in request"
+    },
+    {
+      "alert_reason": null,
+      "attack_stage": null,
+      "detection_reason": "4 events from 192.0.2.99 matched TL-004 (user_agent contains 'zgrab') within one 300 s deduplication window starting 2026-12-03T07:11:00Z.",
+      "event_ids": [
+        "evt-3e1e5f0cac051d28",
+        "evt-fbfe88639e5f60ea",
+        "evt-3e67d7b43e20c821",
+        "evt-bbe32e9f503e7fe1"
+      ],
+      "evidence": [
+        {
+          "duplicate_of": null,
+          "event_id": "evt-3e1e5f0cac051d28",
+          "line_number": 24,
+          "raw_log": "192.0.2.99 - - [03/Dec/2026:14:11:00 +0700] \"GET / HTTP/1.1\" 200 230 \"-\" \"Mozilla/5.0 zgrab/0.x\"",
+          "raw_sha256": "f27b1e871db2e865856317ac832a58b452e5f50dd898d81ce1ad0a0c6aaed9f1",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:11:00Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-fbfe88639e5f60ea",
+          "line_number": 26,
+          "raw_log": "192.0.2.99 - - [03/Dec/2026:14:11:15 +0700] \"GET /.env HTTP/1.1\" 404 230 \"-\" \"Mozilla/5.0 zgrab/0.x\"",
+          "raw_sha256": "c2fa3f691fd3f0a8da707f77f8b16f6e22aa7ecf832df389c08f9eea5a1bb593",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:11:15Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-3e67d7b43e20c821",
+          "line_number": 27,
+          "raw_log": "192.0.2.99 - - [03/Dec/2026:14:11:30 +0700] \"GET /admin HTTP/1.1\" 404 230 \"-\" \"Mozilla/5.0 zgrab/0.x\"",
+          "raw_sha256": "e4ff27894e8a4ba0fc26ac155c41822bde65b302ffcac864f2af47259b9d485a",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:11:30Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-bbe32e9f503e7fe1",
+          "line_number": 29,
+          "raw_log": "192.0.2.99 - - [03/Dec/2026:14:11:45 +0700] \"GET /robots.txt HTTP/1.1\" 200 230 \"-\" \"Mozilla/5.0 zgrab/0.x\"",
+          "raw_sha256": "3d0a147f9259c07ef756113fa65433306f4a5cca367bb754792a07c2ac9f160a",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:11:45Z"
+        }
+      ],
+      "finding_id": "fnd-8fe1bb58805308c7",
+      "first_seen": "2026-12-03T07:11:00Z",
+      "last_seen": "2026-12-03T07:11:45Z",
+      "log_source": "nginx",
+      "matched_conditions": [
+        "user_agent contains 'zgrab'"
+      ],
+      "matched_rule_yaml": "id: TL-004\ntitle: Offensive tool User-Agent\nseverity: MEDIUM\nrisk_points: 10\nlog_source: nginx\nmitre_tactic: null\nmitre_technique: null\nmitre_note: >-\n  A User-Agent identifies tooling, not a technique: most listed tools are\n  scanners, while sqlmap is exploitation tooling. No ATT&CK technique is\n  assigned from the User-Agent alone; the technique comes from findings such\n  as TL-001 or TL-003 on the same requests. attack_stage is null so that a\n  User-Agent alone can never create a kill-chain handoff between actors.\nattack_stage: null\n\ndescription: >-\n  The User-Agent header names a well-known scanning or exploitation tool.\n\nrationale: >-\n  Many offensive tools announce themselves in their default User-Agent. A\n  match shows that automated, attack-oriented tooling is pointed at the server.\n\nlimitations: >-\n  The client chooses its User-Agent, so any tool can change or randomise it,\n  and the absence of a match proves nothing. Only the seven listed tool names\n  are checked, as case-insensitive substrings.\n\nfalse_positives:\n  - Authorised vulnerability scans or penetration tests.\n  - The site owner's own monitoring or asset inventory using nmap or masscan.\n  - Unrelated User-Agents that happen to contain one of the names.\n\ndetection:\n  condition: any\n  matchers:\n    - field: user_agent\n      operator: contains\n      values: [sqlmap, nikto, nmap, masscan, zgrab, gobuster, dirbuster]\n",
+      "mitre_note": "A User-Agent identifies tooling, not a technique: most listed tools are scanners, while sqlmap is exploitation tooling. No ATT&CK technique is assigned from the User-Agent alone; the technique comes from findings such as TL-001 or TL-003 on the same requests. attack_stage is null so that a User-Agent alone can never create a kill-chain handoff between actors.",
+      "mitre_tactic": null,
+      "mitre_technique": null,
+      "payload_signatures": [],
+      "risk_points": 10,
+      "rule_id": "TL-004",
+      "rule_sha256": "485cc8248798606c43c35a52e3b7781977131e25a487d3645c84eb455a93e3d7",
+      "score_contribution": 10,
+      "severity": "MEDIUM",
+      "source_ip": "192.0.2.99",
+      "status": "OBSERVED",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:00Z",
+      "title": "Offensive tool User-Agent"
+    },
+    {
+      "alert_reason": null,
+      "attack_stage": "reconnaissance",
+      "detection_reason": "2 events from 192.0.2.99 matched TL-001 (decoded_target startswith '/.env'; decoded_target startswith '/admin') within one 300 s deduplication window starting 2026-12-03T07:11:15Z.",
+      "event_ids": [
+        "evt-fbfe88639e5f60ea",
+        "evt-3e67d7b43e20c821"
+      ],
+      "evidence": [
+        {
+          "duplicate_of": null,
+          "event_id": "evt-fbfe88639e5f60ea",
+          "line_number": 26,
+          "raw_log": "192.0.2.99 - - [03/Dec/2026:14:11:15 +0700] \"GET /.env HTTP/1.1\" 404 230 \"-\" \"Mozilla/5.0 zgrab/0.x\"",
+          "raw_sha256": "c2fa3f691fd3f0a8da707f77f8b16f6e22aa7ecf832df389c08f9eea5a1bb593",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:11:15Z"
+        },
+        {
+          "duplicate_of": null,
+          "event_id": "evt-3e67d7b43e20c821",
+          "line_number": 27,
+          "raw_log": "192.0.2.99 - - [03/Dec/2026:14:11:30 +0700] \"GET /admin HTTP/1.1\" 404 230 \"-\" \"Mozilla/5.0 zgrab/0.x\"",
+          "raw_sha256": "e4ff27894e8a4ba0fc26ac155c41822bde65b302ffcac864f2af47259b9d485a",
+          "source_file": "access.log",
+          "timestamp": "2026-12-03T07:11:30Z"
+        }
+      ],
+      "finding_id": "fnd-075c8bcb7fb0504b",
+      "first_seen": "2026-12-03T07:11:15Z",
+      "last_seen": "2026-12-03T07:11:30Z",
+      "log_source": "nginx",
+      "matched_conditions": [
+        "decoded_target startswith '/.env'",
+        "decoded_target startswith '/admin'"
+      ],
+      "matched_rule_yaml": "id: TL-001\ntitle: Sensitive endpoint reconnaissance\nseverity: LOW\nrisk_points: 5\nlog_source: nginx\nmitre_tactic: TA0043          # Reconnaissance\nmitre_technique: T1595        # Active Scanning\nmitre_note: null\nattack_stage: reconnaissance\n\ndescription: >-\n  An HTTP request for a path that commonly exposes an administration panel,\n  backups or secrets.\n\nrationale: >-\n  Scanners and attackers probe well-known sensitive paths before choosing how\n  to attack. A request for one of them, whatever the response code, shows the\n  client is looking for an entry point.\n\nlimitations: >-\n  Checks path prefixes only, after percent-decoding (so /%61dmin is caught).\n  Paths outside the list and evasions such as //admin or /./admin are not\n  covered. One request is weak evidence, so the rule is LOW severity, and\n  repeated requests in one deduplication window add score only once.\n\nfalse_positives:\n  - Administrators opening /admin on a site that really has an admin panel.\n  - Unrelated paths sharing a prefix, such as /administrator-guide or /backups-faq.\n  - Uptime or security monitoring run by the site owner.\n\ndetection:\n  condition: any\n  matchers:\n    - field: decoded_target\n      operator: startswith\n      values:\n        - /admin\n        - /backup\n        - /wp-login\n        - /phpmyadmin\n        - /.env\n",
+      "mitre_note": null,
+      "mitre_tactic": "TA0043",
+      "mitre_technique": "T1595",
+      "payload_signatures": [],
+      "risk_points": 5,
+      "rule_id": "TL-001",
+      "rule_sha256": "6e7d420031aa977b47bacf489847f754a1e0ca30d6e35402c619939059f446e5",
+      "score_contribution": 5,
+      "severity": "LOW",
+      "source_ip": "192.0.2.99",
+      "status": "OBSERVED",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:15Z",
+      "title": "Sensitive endpoint reconnaissance"
+    }
+  ],
+  "metadata": {
+    "configuration": {
+      "correlation": {
+        "campaign_threshold": 60,
+        "confidence_levels": {
+          "HIGH": 80,
+          "POSSIBLE": 30,
+          "STRONG": 60,
+          "WEAK": 0
+        },
+        "kill_chain_order": [
+          "reconnaissance",
+          "initial_access",
+          "exploitation"
+        ],
+        "weights": {
+          "kill_chain_handoff": 35,
+          "same_target": 20,
+          "shared_payload_signature": 40,
+          "temporal_proximity": 15
+        },
+        "window_seconds": 600
+      },
+      "dedup": {
+        "max_windows_per_rule": 3,
+        "window_seconds": 300
+      },
+      "risk": {
+        "alert_escalation_score": 60,
+        "alert_severities": [
+          "CRITICAL",
+          "HIGH"
+        ],
+        "levels": {
+          "CRITICAL": 60,
+          "HIGH": 40,
+          "LOW": 0,
+          "MEDIUM": 20
+        }
+      }
+    },
+    "engine_version": "0.1.0",
+    "generated_at": "2026-12-01T00:00:00Z",
+    "project": "ThreatLens",
+    "rules": [
+      {
+        "risk_points": 5,
+        "rule_id": "TL-001",
+        "severity": "LOW",
+        "source_file": "reconnaissance.yaml",
+        "source_sha256": "6e7d420031aa977b47bacf489847f754a1e0ca30d6e35402c619939059f446e5",
+        "title": "Sensitive endpoint reconnaissance"
+      },
+      {
+        "risk_points": 15,
+        "rule_id": "TL-002",
+        "severity": "HIGH",
+        "source_file": "brute_force.yaml",
+        "source_sha256": "a970470026922665350b2dbcc9b55a10ee5d2b8836974974212763c3dd46c0ae",
+        "title": "SSH brute force"
+      },
+      {
+        "risk_points": 30,
+        "rule_id": "TL-003",
+        "severity": "HIGH",
+        "source_file": "sql_injection.yaml",
+        "source_sha256": "f6d7b3dad5f754ba79063ba953bcfe4b72ae3c814f3448bcba9890e70ba6f686",
+        "title": "SQL injection pattern in request"
+      },
+      {
+        "risk_points": 10,
+        "rule_id": "TL-004",
+        "severity": "MEDIUM",
+        "source_file": "suspicious_user_agent.yaml",
+        "source_sha256": "485cc8248798606c43c35a52e3b7781977131e25a487d3645c84eb455a93e3d7",
+        "title": "Offensive tool User-Agent"
+      }
+    ],
+    "ruleset_version": "rs-ff069d434810",
+    "scenario": {
+      "description": "Thirty minutes on web-server-01. Three IPs act like one team: one scans and tests an SQL injection probe, one brute-forces SSH and logs in, and one exploits the injection with the identical probe. An unrelated scanner arrives a few minutes later. Expected result: one STRONG campaign of the three IPs, with the scanner left out.",
+      "scenario_id": "scenario_3_coordinated_attack",
+      "title": "Coordinated attack"
+    },
+    "schema_version": "1.0",
+    "timestamp_timezone": "UTC"
+  },
+  "parse_errors": [],
+  "skipped_lines": [
+    {
+      "line_number": 1,
+      "reason": "unsupported_message",
+      "source_file": "auth.log"
+    },
+    {
+      "line_number": 16,
+      "reason": "unsupported_message",
+      "source_file": "auth.log"
+    }
+  ],
+  "summary": {
+    "matched_events": 22,
+    "total_actors": 10,
+    "total_alerts": 3,
+    "total_campaigns": 1,
+    "total_correlation_edges": 6,
+    "total_events": 85,
+    "total_findings": 8,
+    "total_parse_errors": 0,
+    "total_skipped_lines": 2
+  },
+  "timeline": [
+    {
+      "entry_type": "event",
+      "ref_id": "evt-fde3446afc5b5325",
+      "source_ip": "203.0.113.70",
+      "summary": "GET /admin -> 404",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:00:00Z"
+    },
+    {
+      "entry_type": "finding",
+      "ref_id": "fnd-b0f0f68c99696e96",
+      "source_ip": "203.0.113.70",
+      "summary": "TL-001 Sensitive endpoint reconnaissance (LOW, OBSERVED)",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:00:00Z"
+    },
+    {
+      "entry_type": "finding",
+      "ref_id": "fnd-ff4806ddc21c89b7",
+      "source_ip": "203.0.113.70",
+      "summary": "TL-004 Offensive tool User-Agent (MEDIUM, OBSERVED)",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:00:00Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-01d7dd12de64b797",
+      "source_ip": "203.0.113.70",
+      "summary": "GET /.env -> 404",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:00:20Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-debb5e34d6e0ccee",
+      "source_ip": "203.0.113.70",
+      "summary": "GET /backup.zip -> 404",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:00:40Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-3325a6f2eec94a3b",
+      "source_ip": "203.0.113.70",
+      "summary": "GET /phpmyadmin/ -> 404",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:01:00Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-f6147e6946248576",
+      "source_ip": "198.51.100.55",
+      "summary": "GET /static/app.js -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:01:09Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-9f17747da37725ac",
+      "source_ip": "203.0.113.70",
+      "summary": "GET /wp-login.php -> 404",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:01:20Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-516ae76d5513a9bc",
+      "source_ip": "203.0.113.70",
+      "summary": "GET /products?id=1%27%20OR%20%271%27%3D%271 -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:02:00Z"
+    },
+    {
+      "entry_type": "finding",
+      "ref_id": "fnd-5d41e33d991167ee",
+      "source_ip": "203.0.113.70",
+      "summary": "TL-003 SQL injection pattern in request (HIGH, ALERT)",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:02:00Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-438030328ad32d60",
+      "source_ip": "198.51.100.51",
+      "summary": "GET / -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:03:19Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-b4018fa92baba569",
+      "source_ip": "198.51.100.54",
+      "summary": "GET / -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:04:32Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-433870cd1087b541",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_failure for user root",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:00Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-1ffb456b56184720",
+      "source_ip": "198.51.100.52",
+      "summary": "GET / -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:08Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-606d90a45d022e6d",
+      "source_ip": "198.51.100.50",
+      "summary": "GET /static/app.js -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:10Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-5d19bace22174df9",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_invalid_user for user admin",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:15Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-9a1f5f813d428bf4",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_failure for user admin",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:15Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-40c7890932746b78",
+      "source_ip": "198.51.100.53",
+      "summary": "GET /search?q=how+to+sleep+better -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:19Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-43fa1f9ee03d34e8",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_invalid_user for user test",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:30Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-a3c8036a4bc67eb4",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_failure for user test",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:30Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-71424fe34718e458",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_failure for user oracle",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:45Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-ab7b7028366a0ca9",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_invalid_user for user oracle",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:05:45Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-24e6762d621c5012",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_invalid_user for user ubuntu",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:00Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-9bf5bdad08940a2e",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_failure for user ubuntu",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:00Z"
+    },
+    {
+      "entry_type": "finding",
+      "ref_id": "fnd-4503242a1459a98b",
+      "source_ip": "198.51.100.90",
+      "summary": "TL-002 SSH brute force (HIGH, ALERT)",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:00Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-8af7886c186151ea",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_failure for user guest",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:15Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-8cb64226d4eb8dbc",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_invalid_user for user guest",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:15Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-0d38f2422e231ae2",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_failure for user webadmin",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:30Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-46f5140c216f7d5a",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_failure for user webadmin",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:06:45Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-5c0f680adc0a72b9",
+      "source_ip": "198.51.100.90",
+      "summary": "auth_success for user webadmin",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:07:00Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-ac0a6df992f53a43",
+      "source_ip": "198.51.100.51",
+      "summary": "GET /about -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:07:24Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-41bad3360b27f88e",
+      "source_ip": "198.51.100.51",
+      "summary": "GET /contact -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:07:55Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-fd2ddb4bc737c624",
+      "source_ip": "192.0.2.80",
+      "summary": "GET /products?id=1 -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:00Z"
+    },
+    {
+      "entry_type": "finding",
+      "ref_id": "fnd-5971f98e7f59e4fa",
+      "source_ip": "192.0.2.80",
+      "summary": "TL-004 Offensive tool User-Agent (MEDIUM, OBSERVED)",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:00Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-bc6ca0b8599a30cd",
+      "source_ip": "192.0.2.80",
+      "summary": "GET /products?id=1%27%20OR%20%271%27%3D%271 -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:20Z"
+    },
+    {
+      "entry_type": "finding",
+      "ref_id": "fnd-bc63f0823cc73af9",
+      "source_ip": "192.0.2.80",
+      "summary": "TL-003 SQL injection pattern in request (HIGH, ALERT)",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:20Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-b3d8d7047e177339",
+      "source_ip": "198.51.100.54",
+      "summary": "GET /search?q=union+jack+shirt -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:34Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-f16bbaf4f02b01e4",
+      "source_ip": "192.0.2.80",
+      "summary": "GET /products?id=1%20UNION%20SELECT%20username,password%20FROM%20users-- -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:08:40Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-be003d4d2ba9d98e",
+      "source_ip": "192.0.2.80",
+      "summary": "GET /products?id=1%20AND%20SLEEP(5) -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:09:00Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-6369ef41c5205cf5",
+      "source_ip": "198.51.100.52",
+      "summary": "GET /static/app.js -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:09:31Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-6459b9421e1d830c",
+      "source_ip": "198.51.100.52",
+      "summary": "GET / -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:10:34Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-ccbcf6b28d4cadf8",
+      "source_ip": "198.51.100.53",
+      "summary": "GET /contact -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:10:42Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-c06531ad9ee8ce22",
+      "source_ip": "198.51.100.55",
+      "summary": "GET /contact -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:10:59Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-3e1e5f0cac051d28",
+      "source_ip": "192.0.2.99",
+      "summary": "GET / -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:00Z"
+    },
+    {
+      "entry_type": "finding",
+      "ref_id": "fnd-8fe1bb58805308c7",
+      "source_ip": "192.0.2.99",
+      "summary": "TL-004 Offensive tool User-Agent (MEDIUM, OBSERVED)",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:00Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-a15e8d35f741c3c2",
+      "source_ip": "198.51.100.55",
+      "summary": "GET /products -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:11Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-fbfe88639e5f60ea",
+      "source_ip": "192.0.2.99",
+      "summary": "GET /.env -> 404",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:15Z"
+    },
+    {
+      "entry_type": "finding",
+      "ref_id": "fnd-075c8bcb7fb0504b",
+      "source_ip": "192.0.2.99",
+      "summary": "TL-001 Sensitive endpoint reconnaissance (LOW, OBSERVED)",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:15Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-3e67d7b43e20c821",
+      "source_ip": "192.0.2.99",
+      "summary": "GET /admin -> 404",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:30Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-b770d5f06aa9c8b3",
+      "source_ip": "198.51.100.52",
+      "summary": "GET /blog/benchmarking-databases -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:44Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-bbe32e9f503e7fe1",
+      "source_ip": "192.0.2.99",
+      "summary": "GET /robots.txt -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:11:45Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-6fa3e97cdb49d3c9",
+      "source_ip": "198.51.100.54",
+      "summary": "GET /search?q=union+jack+shirt -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:12:02Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-1caf54d305e78f1d",
+      "source_ip": "198.51.100.54",
+      "summary": "GET /products -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:12:25Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-a2e441db4b69c6a9",
+      "source_ip": "198.51.100.54",
+      "summary": "GET /search?q=running+shoes -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:12:51Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-bfa39cf2cdabc0a7",
+      "source_ip": "198.51.100.53",
+      "summary": "GET /static/app.css -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:12:51Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-067ec90cec8031de",
+      "source_ip": "198.51.100.50",
+      "summary": "GET /search?q=how+to+sleep+better -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:13:28Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-54d81933a5ba7587",
+      "source_ip": "198.51.100.53",
+      "summary": "GET /about -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:13:55Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-8721a180d37517d9",
+      "source_ip": "198.51.100.53",
+      "summary": "GET /search?q=union+jack+shirt -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:14:43Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-a04ad709d67d6e93",
+      "source_ip": "198.51.100.53",
+      "summary": "GET /about -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:14:55Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-cfac942847ec0a72",
+      "source_ip": "198.51.100.55",
+      "summary": "GET /about -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:15:23Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-7ca6da505fb51d60",
+      "source_ip": "198.51.100.50",
+      "summary": "GET /search?q=union+jack+shirt -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:16:10Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-eb4aa414f708c7ed",
+      "source_ip": "198.51.100.52",
+      "summary": "GET /search?q=union+jack+shirt -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:16:27Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-4264281fc6c13035",
+      "source_ip": "198.51.100.55",
+      "summary": "GET /products?id=18 -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:17:04Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-0024626c9f122708",
+      "source_ip": "198.51.100.51",
+      "summary": "GET /search?q=running+shoes -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:18:13Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-1906a5f5fbf4301e",
+      "source_ip": "198.51.100.50",
+      "summary": "GET /static/app.js -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:18:27Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-4ecb34eaac099aad",
+      "source_ip": "198.51.100.50",
+      "summary": "GET /products -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:18:34Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-13905d52fa19d8eb",
+      "source_ip": "198.51.100.53",
+      "summary": "GET /contact -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:18:43Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-514e498710b4de14",
+      "source_ip": "198.51.100.50",
+      "summary": "GET /products?id=13 -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:18:48Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-1b620fadf225a2da",
+      "source_ip": "198.51.100.55",
+      "summary": "GET /search?q=union+jack+shirt -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:19:25Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-8b65c51612a27b98",
+      "source_ip": "198.51.100.51",
+      "summary": "GET /index.html -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:19:25Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-3e7350d01598b15e",
+      "source_ip": "198.51.100.54",
+      "summary": "GET / -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:07Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-f2224db66b93553b",
+      "source_ip": "198.51.100.54",
+      "summary": "GET /search?q=running+shoes -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:13Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-6fc523c06fd0d23f",
+      "source_ip": "198.51.100.50",
+      "summary": "GET /search?q=how+to+sleep+better -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:18Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-b9f7fec9671e96c4",
+      "source_ip": "198.51.100.52",
+      "summary": "GET /search?q=running+shoes -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:39Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-c868472ca6ed1bb5",
+      "source_ip": "198.51.100.51",
+      "summary": "GET /search?q=union+jack+shirt -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:40Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-eb55644c4a45d2f9",
+      "source_ip": "198.51.100.50",
+      "summary": "GET / -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:20:40Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-21736ac193bba2da",
+      "source_ip": "198.51.100.53",
+      "summary": "GET /blog/benchmarking-databases -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:21:10Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-15a0244f444748e3",
+      "source_ip": "198.51.100.50",
+      "summary": "GET /products -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:21:48Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-c4ea5f721b695d70",
+      "source_ip": "198.51.100.53",
+      "summary": "GET /search?q=running+shoes -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:21:58Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-a015346e31c8c567",
+      "source_ip": "198.51.100.50",
+      "summary": "GET /blog/benchmarking-databases -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:22:55Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-c1cb56281aeae157",
+      "source_ip": "198.51.100.55",
+      "summary": "GET /index.html -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:23:49Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-225fad7785f90221",
+      "source_ip": "198.51.100.54",
+      "summary": "GET /about -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:24:07Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-f57879e4a7522dad",
+      "source_ip": "198.51.100.52",
+      "summary": "GET /search?q=running+shoes -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:24:31Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-a29be52e77089333",
+      "source_ip": "198.51.100.55",
+      "summary": "GET /search?q=union+jack+shirt -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:25:19Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-d38dff1a61fafce1",
+      "source_ip": "198.51.100.50",
+      "summary": "GET /search?q=running+shoes -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:25:52Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-b16df9b911498f65",
+      "source_ip": "198.51.100.52",
+      "summary": "GET /login -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:26:14Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-46318865c544b808",
+      "source_ip": "198.51.100.50",
+      "summary": "GET / -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:26:37Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-6f948d95c65e3a3c",
+      "source_ip": "198.51.100.55",
+      "summary": "GET /login -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:26:52Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-c55fafb08944f530",
+      "source_ip": "198.51.100.55",
+      "summary": "GET /products -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:27:38Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-d12ed1bcb8206eeb",
+      "source_ip": "198.51.100.51",
+      "summary": "GET /search?q=running+shoes -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:28:23Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-873e9f8c65759099",
+      "source_ip": "198.51.100.51",
+      "summary": "GET /login -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:28:26Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-805a2920131fbc63",
+      "source_ip": "198.51.100.51",
+      "summary": "GET /about -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:29:11Z"
+    },
+    {
+      "entry_type": "event",
+      "ref_id": "evt-bbb20331c8b4775b",
+      "source_ip": "198.51.100.51",
+      "summary": "GET /contact -> 200",
+      "target": "web-server-01",
+      "timestamp": "2026-12-03T07:29:22Z"
+    }
+  ]
+}
