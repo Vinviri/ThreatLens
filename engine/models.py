@@ -8,9 +8,11 @@ Every component exchanges data through the types defined here:
   line that is out of scope (for example a CRON entry in auth.log).
 - ``DetectionRule`` (with ``Matcher`` and ``Aggregation``) is one validated YAML rule;
   ``RuleSet`` is all loaded rules plus their version.
+- ``Finding`` is one rule firing for one actor against one target in one deduplication
+  window, with ``EvidenceItem``s that point back to the exact raw log lines.
 
-Finding, Actor and Campaign models are added in later sessions together with the
-code that creates them.
+Actor and Campaign models are added in later sessions together with the code that
+creates them.
 """
 
 from __future__ import annotations
@@ -238,3 +240,56 @@ class RuleSet:
 
     rules: tuple[DetectionRule, ...]
     version: str
+
+
+@dataclass(frozen=True, slots=True)
+class EvidenceItem:
+    """One raw log line supporting a finding, copied unchanged from its event."""
+
+    event_id: str
+    timestamp: datetime
+    source_file: str
+    line_number: int
+    raw_log: str
+    raw_sha256: str
+    duplicate_of: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class Finding:
+    """One rule firing for one actor (source IP) against one target in one deduplication window.
+
+    ``timestamp`` is the detection time: the first matching event, or for threshold
+    rules the event that crossed the threshold. ``first_seen`` and ``last_seen`` span
+    all evidence. ``matched_rule_yaml`` and ``rule_sha256`` snapshot the rule as it was
+    when the finding was made.
+
+    ``score_contribution``, ``status`` and ``alert_reason`` are ``None`` when the
+    detector creates the finding; the risk engine fills them in.
+    """
+
+    finding_id: str
+    rule_id: str
+    title: str
+    severity: Severity
+    risk_points: int
+    source_ip: str
+    target: str
+    log_source: LogSource
+    mitre_tactic: str | None
+    mitre_technique: str | None
+    mitre_note: str | None
+    attack_stage: str | None
+    timestamp: datetime
+    first_seen: datetime
+    last_seen: datetime
+    event_ids: tuple[str, ...]
+    evidence: tuple[EvidenceItem, ...]
+    payload_signatures: tuple[str, ...]
+    matched_conditions: tuple[str, ...]
+    detection_reason: str
+    matched_rule_yaml: str
+    rule_sha256: str
+    score_contribution: int | None = None
+    status: Status | None = None
+    alert_reason: str | None = None

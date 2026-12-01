@@ -201,13 +201,28 @@ aggregation:             # optional
 
 ### 6.4 Findings, deduplication, risk and alerts
 
-**Finding granularity.** One finding per (`source_ip`, `rule_id`, deduplication window). Every matching event in that window is attached as evidence. The brief's example (20 recon requests) gives **1 finding with 20 `event_ids`** and 5 points.
+**Matching** (`detector.match_event`):
+
+- A rule applies only to events of its `log_source`.
+- The field value is read from the event. `null` never matches. Other values are compared as text: `status_code` 404 becomes `"404"`, and enums give their value.
+- Comparison is case-insensitive (`casefold`) unless `case_sensitive: true`. `regex` uses `search`.
+- A matcher matches on its first matching value. `any` needs at least one matcher to match; `all` needs every matcher.
+- Each match is recorded as a readable condition string such as `user_agent contains 'nikto'`. A finding lists the distinct conditions of its evidence in `matched_conditions`.
+
+**Finding granularity.** One finding per (`source_ip`, `rule_id`, `target`, deduplication window). Every matching event in that window is attached as evidence. The brief's example (20 recon requests) gives **1 finding with 20 `event_ids`** and 5 points.
+
+- **Target in the key.** The brief's deduplication rule speaks of the same IP and rule. The target is added because campaign correlation (§6.5) needs exactly one target per finding. An IP running the same rule against two hosts in one window therefore gives two findings: broader activity, still bounded by the cap in §6.4. All v1 scenarios have a single target, so this does not change their expected results.
+- **`finding_id`** = `fnd-` + the first 16 hex characters of SHA-256 over `rule_id`, `source_ip`, `target` and the first evidence `event_id`.
+- **`detection_reason`** is a readable sentence: the number of events, the actor, the rule, the matched conditions and the window. For threshold rules it also gives the count and time span that crossed the threshold, and any duplicates attached but not counted.
+- **`payload_signatures`** holds the distinct non-null signatures of the evidence events, used by correlation.
+- **`matched_event_ids`** (and `summary.matched_events`) are the events used as evidence in at least one finding. Events that matched a threshold rule but never reached the threshold are not counted as matched.
+- The detector leaves `score_contribution`, `status` and `alert_reason` as `null`; the risk engine fills them in.
 
 **Windows (non-aggregated rules).** Matching events for an (IP, rule) pair are sorted by (`timestamp`, `event_id`). The first event opens a window. Events with `t − t_open < dedup.window_seconds` (300) join it. The next event outside the window opens a new one.
 
 **Aggregated rules (TL-002).**
 
-- Qualifying non-duplicate events per `group_by` value are scanned in order with a sliding `timeframe_seconds` window.
+- Qualifying non-duplicate events per `group_by` value (and target) are scanned in order with a sliding `timeframe_seconds` window. The window is inclusive: five failures spanning exactly 300 s trigger; spanning 301 s they do not. Duplicates inside the sliding window are kept as evidence but not counted.
 - When the count reaches `count`, a finding opens. Its detection `timestamp` is the event that crossed the threshold, and its evidence is the events in the sliding window.
 - Further qualifying events within 300 s of the finding's opening join it as evidence.
 - After that window closes, the counter restarts from events after the close.
