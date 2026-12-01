@@ -231,12 +231,24 @@ def _build_finding(rule: DetectionRule, window: _Window, source_ip: str, target:
             )
             for event in events
         ),
-        payload_signatures=tuple(sorted({e.payload_signature for e in events if e.payload_signature})),
+        payload_signatures=_payload_signatures(rule, events),
         matched_conditions=conditions,
         detection_reason=_detection_reason(rule, window, source_ip, events, conditions, window_seconds),
         matched_rule_yaml=rule.source_text,
         rule_sha256=rule.source_sha256,
     )
+
+
+def _payload_signatures(rule: DetectionRule, events: list[NormalizedEvent]) -> tuple[str, ...]:
+    """Distinct payload signatures of the evidence, for rules marked ``payload_evidence`` only.
+
+    A reconnaissance hit on ``/admin?lang=en`` says nothing about the payload, so its
+    query must not become correlation evidence (decision D9). Events keep their own
+    signature either way.
+    """
+    if not rule.payload_evidence:
+        return ()
+    return tuple(sorted({event.payload_signature for event in events if event.payload_signature}))
 
 
 def _detection_reason(

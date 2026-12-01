@@ -236,6 +236,22 @@ def test_detector_risk_and_correlation_together():
     campaign = result.campaigns[0]
     assert campaign.actor_ips == (A, B, C)
     assert (campaign.confidence_score, campaign.confidence_level) == (70, ConfidenceLevel.STRONG)
-    assert _edge(result, A, C).score == 100
+    # A-C: A's SQLi probe and C's SQLi share the payload (75); A's recon -> C would only be 70.
+    assert _edge(result, A, C).score == 75
+    assert [item.evidence_type for item in _edge(result, A, C).evidence] == [
+        Ev.SAME_TARGET, Ev.TEMPORAL_PROXIMITY, Ev.SHARED_PAYLOAD_SIGNATURE,
+    ]
     actor_d = next(actor for actor in result.actors if actor.source_ip == D)
     assert actor_d.campaign_ids == ()
+
+
+def test_shared_trivial_query_does_not_link_actors():
+    # Phase 1 review item F1: two unrelated scanners that both request /admin?lang=en
+    # used to become a 75-point STRONG campaign through the recon findings' signatures.
+    events = [http_event(seconds=0, ip=A, path="/admin", query="lang=en"),
+              http_event(seconds=240, ip=B, path="/admin", query="lang=en")]
+    detection = detect(events, load_rules(DEFAULT_RULES_DIR, CONFIG), CONFIG.dedup)
+    risk = assess_risk(events, detection.findings, CONFIG.risk, CONFIG.dedup)
+    result = correlate(risk.findings, risk.actors, CONFIG.correlation)
+    assert _edge(result, A, B).score == 35
+    assert result.campaigns == ()

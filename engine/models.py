@@ -232,6 +232,8 @@ class DetectionRule:
 
     ``source_text`` is the rule file exactly as loaded and ``source_sha256`` its hash:
     together they are the rule snapshot attached to every finding the rule produces.
+    ``payload_evidence`` marks rules whose matches are about the payload itself (TL-003);
+    only their findings carry payload signatures into campaign correlation (decision D9).
     """
 
     rule_id: str
@@ -253,6 +255,7 @@ class DetectionRule:
     source_file: str
     source_text: str
     source_sha256: str
+    payload_evidence: bool = False
 
 
 @dataclass(frozen=True, slots=True)

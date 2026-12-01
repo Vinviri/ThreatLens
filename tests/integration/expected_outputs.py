@@ -67,7 +67,13 @@ def project(result: AnalysisResult, actor_ips: Iterable[str]) -> dict[str, Any]:
                 "actor_ips": list(campaign.actor_ips),
                 "confidence_score": campaign.confidence_score,
                 "confidence_level": campaign.confidence_level.value,
-                "edges": [{"ip_a": e.ip_a, "ip_b": e.ip_b, "score": e.score} for e in campaign.edges],
+                "formed_at": format_utc(campaign.formed_at),
+                "edges": [
+                    {"ip_a": e.ip_a, "ip_b": e.ip_b, "score": e.score,
+                     "evidence": [item.evidence_type.value for item in e.evidence]}
+                    for e in campaign.edges
+                ],
+                "spanning_edges": [[e.ip_a, e.ip_b] for e in campaign.spanning_edges],
             }
             for campaign in correlation.campaigns
         ],

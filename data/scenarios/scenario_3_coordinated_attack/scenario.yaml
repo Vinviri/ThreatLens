@@ -1,0 +1,13 @@
+scenario_id: scenario_3_coordinated_attack
+title: Coordinated attack
+description: >-
+  Thirty minutes on web-server-01. Three IPs act like one team: one scans and tests
+  an SQL injection probe, one brute-forces SSH and logs in, and one exploits the
+  injection with the identical probe. An unrelated scanner arrives a few minutes
+  later. Expected result: one STRONG campaign of the three IPs, with the scanner
+  left out.
+year: 2026
+timezone: Asia/Jakarta
+sources:
+  - {file: access.log, log_source: nginx, target: web-server-01}
+  - {file: auth.log, log_source: auth, target: web-server-01}

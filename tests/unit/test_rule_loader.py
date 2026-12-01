@@ -282,3 +282,31 @@ def test_nested_quantifiers_rejected(pattern):
 def test_backreference_rejected():
     with pytest.raises(ValueError, match="backreference"):
         check_regex_safety(r"(a)\1")
+
+
+# --------------------------------------------------------------------------- payload evidence (decision D9)
+
+
+def test_only_tl003_provides_payload_evidence():
+    by_id = {rule.rule_id: rule for rule in load_rules(DEFAULT_RULES_DIR, CONFIG).rules}
+    assert {rule_id: rule.payload_evidence for rule_id, rule in by_id.items()} == {
+        "TL-001": False, "TL-002": False, "TL-003": True, "TL-004": False,
+    }
+
+
+def test_payload_evidence_defaults_to_false_and_can_be_set(tmp_path):
+    assert load_rules(_rules_dir(tmp_path / "a", {"test.yaml": BASE_RULE}), CONFIG).rules[0].payload_evidence is False
+    flagged = load_rules(_rules_dir(tmp_path / "b", {"test.yaml": BASE_RULE + "payload_evidence: true\n"}), CONFIG)
+    assert flagged.rules[0].payload_evidence is True
+
+
+def test_payload_evidence_must_be_boolean(tmp_path):
+    with pytest.raises(RuleValidationError, match="payload_evidence"):
+        load_rules(_rules_dir(tmp_path, {"test.yaml": BASE_RULE + "payload_evidence: 'yes'\n"}), CONFIG)
+
+
+def test_payload_evidence_only_for_nginx_rules(tmp_path):
+    text = (BASE_RULE.replace("log_source: nginx", "log_source: auth").replace("field: path", "field: username")
+            + "payload_evidence: true\n")
+    with pytest.raises(RuleValidationError, match="payload_evidence"):
+        load_rules(_rules_dir(tmp_path, {"test.yaml": text}), CONFIG)

@@ -1,7 +1,7 @@
 # ThreatLens v1.0 — Design
 
 - **Date:** 2026-12-01
-- **Status:** Approved by the project owner on 2026-12-01: decisions D1–D8 and Section 6. Two follow-ups (TL-004 `mitre_tactic`/`attack_stage` are `null`; duplicates do not count toward aggregation) were confirmed the same day.
+- **Status:** Approved by the project owner on 2026-12-01: decisions D1–D9 and Section 6 (D9 added in Phase 2). Two follow-ups (TL-004 `mitre_tactic`/`attack_stage` are `null`; duplicates do not count toward aggregation) were confirmed the same day.
 - **Source brief:** [`docs/PROJECT_BRIEF.md`](../PROJECT_BRIEF.md). This document does not replace the brief. Where it differs, Section 4 states the change and the reason. Where the brief is silent, Section 5 states the decision taken.
 
 ---
@@ -63,6 +63,7 @@ Each change below was proposed with its reason and approved by the project owner
 | D6 | §7 | Rule fields listed | Additional rule fields: `mitre_note`, `description`, `rationale`, `limitations`, `false_positives`, and optional `aggregation` | §7 requires each rule to document why it exists, its limits and its false positives. Keeping that next to the detection logic stops the two drifting apart. `docs/DETECTION_RULES.md` summarises it. |
 | D7 | §11 | `parse_errors` only | Adds `skipped_lines` and `summary.total_skipped_lines` | A real `auth.log` is mostly lines from other programs (CRON, systemd) or unsupported sshd messages. Those lines are valid, just out of scope; counting them as parse errors would hide real errors. |
 | D8 | §5 | Directory structure | Adds `engine/config.py`, `engine/yaml_utils.py`, `config/threatlens.yaml`, `scripts/generate_scenarios.py`, `docs/PROJECT_BRIEF.md`, `docs/design/` | All thresholds must be configurable (§4A, coding standards). `config.py` loads both the engine settings and each `scenario.yaml` (`load_scenario`), because both are configuration and share the same strict validation helpers. `yaml_utils.py` is the one strict YAML loader shared by config, scenario and rule loading: `safe_load` semantics plus rejection of duplicate keys, which PyYAML otherwise resolves silently by keeping the last value. §13 asks for a generator but gives no location; it is not part of the engine, so it goes under `scripts/`. |
+| D9 | §4B, §7 | Shared payload signature: identical payloads link actors | Only findings of rules marked `payload_evidence: true` (TL-003) carry payload signatures into correlation; the rule field is optional, boolean, nginx-only. Approved 2026-12-01 (Phase 2, option A). | Phase 1 review item F1: two unrelated scanners that both requested `/admin?lang=en` became a 75-point STRONG campaign, because TL-001 carried the signature of every query in its evidence. A reconnaissance hit says nothing about a payload. Events keep `payload_signature` for investigation. |
 
 ## 6. Decisions where the brief is silent
 
@@ -82,7 +83,7 @@ Every source line becomes one `NormalizedEvent` (brief §6) with these additiona
 
 - **`event_id`** = `evt-` + the first 16 hex characters of SHA-256 over `scenario_id`, `source_file`, `line_number` and the raw line. It is stable across runs, and two identical lines still get distinct IDs; `raw_sha256` shows that they are duplicates.
 - **Duplicates** are kept as events and as evidence, but they are **not counted** toward aggregation thresholds, so a log line delivered twice cannot manufacture a brute force (follow-up confirmed 2026-12-01).
-- **`payload_signature`** = SHA-256 of the decoded query string, lowercased, for HTTP requests that have a query; `null` otherwise. It is used only for events that belong to findings (§6.5), so ordinary shared queries such as `?page=1` cannot link actors.
+- **`payload_signature`** = SHA-256 of the decoded query string, lowercased, for HTTP requests that have a query; `null` otherwise. Every such event keeps it for investigation, but correlation only sees the signatures carried by findings of `payload_evidence` rules (D9). Ordinary shared queries such as `?page=1` or `?lang=en` therefore cannot link actors.
 - `raw_log` is never modified. The dashboard renders it as text, never as HTML.
 
 ### 6.2 Parsers (strict)
@@ -153,6 +154,7 @@ mitre_tactic: TA0043     # or null with mitre_note
 mitre_technique: T1595
 mitre_note: null
 attack_stage: reconnaissance   # a value from correlation.kill_chain_order, or null
+payload_evidence: false        # optional; true only for rules whose matches are about the payload (D9)
 description: ...
 rationale: ...
 limitations: ...
@@ -214,7 +216,7 @@ aggregation:             # optional
 - **Target in the key.** The brief's deduplication rule speaks of the same IP and rule. The target is added because campaign correlation (§6.5) needs exactly one target per finding. An IP running the same rule against two hosts in one window therefore gives two findings: broader activity, still bounded by the cap in §6.4. All v1 scenarios have a single target, so this does not change their expected results.
 - **`finding_id`** = `fnd-` + the first 16 hex characters of SHA-256 over `rule_id`, `source_ip`, `target` and the first evidence `event_id`.
 - **`detection_reason`** is a readable sentence: the number of events, the actor, the rule, the matched conditions and the window. For threshold rules it also gives the count and time span that crossed the threshold, and any duplicates attached but not counted.
-- **`payload_signatures`** holds the distinct non-null signatures of the evidence events, used by correlation.
+- **`payload_signatures`** holds the distinct non-null signatures of the evidence events if the rule has `payload_evidence: true` (only TL-003), and is empty otherwise (D9). Correlation uses it.
 - **`matched_event_ids`** (and `summary.matched_events`) are the events used as evidence in at least one finding. Events that matched a threshold rule but never reached the threshold are not counted as matched.
 - The detector leaves `score_contribution`, `status` and `alert_reason` as `null`; the risk engine fills them in.
 
@@ -270,7 +272,7 @@ When both apply, `alert_reason` is `severity`, because that finding would be an 
   - **Gate:** the time gap between their evidence intervals (`[first_seen, last_seen]`; 0 if they overlap) must be ≤ `correlation.window_seconds` (600). Only events attached to the findings are used, never the actor's other activity.
   - Passing the gate earns **same target 20** + **temporal proximity 15**.
   - **Kill-chain handoff 35:** both findings have a non-null `attack_stage`, the earlier-starting finding has a strictly earlier stage in `kill_chain_order` (reconnaissance → initial_access → exploitation), and it starts no later than the other. The direction (A → B) is recorded.
-  - **Shared payload signature 40:** the findings' evidence events share at least one identical non-null `payload_signature`.
+  - **Shared payload signature 40:** both findings carry (via `payload_evidence` rules, D9) at least one identical payload signature.
   - The pair score is the sum, capped at 100.
 - **Edge.** Edge(A, B) = the highest pair score over their finding pairs. Ties are broken by the higher uncapped sum, then by (`finding_id` of A, `finding_id` of B). Target and time alone reach at most 35, below the threshold of 60, as required.
   - **Fields:**
@@ -296,15 +298,17 @@ When both apply, `alert_reason` is `severity`, because that finding would be an 
 - Level lookup for both risk and confidence tables is one function, `config.classify_level`.
 - **Cost.** Pairs are compared per target: O(actors² × findings per actor²). This is fine for the scenario sizes. Large inputs are a Phase 4 performance item.
 
-**Expected result for Scenario 3** (three actors, one target, within 600 s):
+**Worked example** (Scenario 3, §6.10: A recon then SQLi probe, B SSH brute force, C SQLi with the same probe):
 
-| Edge | Evidence | Score |
-|---|---|---|
-| A(recon) ↔ B(brute force) | target + time + handoff | 70 |
-| B ↔ C(SQLi) | target + time + handoff | 70 |
-| A ↔ C | target + time + handoff + shared payload | 110 → 100 |
+| Edge | Best finding pair | Evidence | Score |
+|---|---|---|---|
+| A ↔ B | A TL-001 (recon) → B TL-002 | target + time + handoff | 70 |
+| A ↔ C | A TL-003 ↔ C TL-003 (same probe) | target + time + shared payload (same stage, so no handoff) | 75 |
+| B ↔ C | B TL-002 → C TL-003 | target + time + handoff | 70 |
 
-The maximum spanning tree is {A–C 100, one 70 edge}, so confidence = **70, STRONG**.
+The maximum spanning tree is {C–A 75, C–B 70}, so confidence = **70, STRONG**.
+
+Before D9, A's recon finding also carried the probe's signature, which gave A–C 110 → 100. The confidence was 70 either way, because the weakest necessary link decides it.
 
 ### 6.6 Configuration (`config/threatlens.yaml`)
 
@@ -436,6 +440,24 @@ Seed 2026; 2026-12-02 01:00–02:00 Asia/Jakarta; target `web-server-01`. This i
 
 The score breakdown shows how the attacker escalated: TL-001 5, TL-004 10, TL-002 30.
 
+### 6.10 Scenario 3 — Coordinated attack
+
+Seed 3; 2026-12-03 14:00–14:30 Asia/Jakarta; target `web-server-01`. The attack times are exact, the expected values were derived by hand (Phase 2 plan, session P2-2), and the engine matched them on the first run.
+
+| Actor | Activity | Findings | Score |
+|---|---|---|---|
+| A 203.0.113.70 | Nikto on 5 sensitive paths, then the probe `' OR '1'='1` | TL-001 (5), TL-004 (6), TL-003 (1, payload X) | 45 HIGH, ALERT |
+| B 198.51.100.90 | SSH brute force every 15 s (8 attempts), then `Accepted password for webadmin` | TL-002 (8) | 15 LOW, ALERT |
+| C 192.0.2.80 | sqlmap: baseline, the **same** probe, UNION SELECT, SLEEP(5) | TL-004 (4), TL-003 (3) | 40 HIGH, ALERT |
+| S 192.0.2.99 | Unrelated zgrab scan a few minutes later | TL-004 (4), TL-001 (2) | 15 LOW, OBSERVED |
+
+**Result:**
+
+- 85 events and 8 findings, 3 of them alerts;
+- **1 campaign** {192.0.2.80, 198.51.100.90, 203.0.113.70}, confidence **70, STRONG**, formed at 07:08:20Z, when C's TL-003 fired;
+- S has three 35-point POSSIBLE edges and stays out of the campaign: it started after the others, so there is no handoff, and it has no payload evidence;
+- B's successful login is visible on its timeline but raises no finding. Success after failures has no rule in v1 (limitation, §7).
+
 **Expected-output files.** Starting in Phase 2, each scenario's expected results are written by hand in `tests/fixtures/expected/<scenario_id>.yaml`: findings, the actors that matter for the story, and campaigns. `tests/integration/test_expected_outputs.py` checks that the generator reproduces the committed data and that the engine's results equal the file.
 
 ## 7. Known limitations (to appear in README)
@@ -445,7 +467,8 @@ The score breakdown shows how the attacker escalated: TL-001 5, TL-004 10, TL-00
 - **IP-based actors.** Shared or NATed IPs merge different people; rotating IPs split one attacker.
 - **Strict parsing drops some evidence.** Malformed request lines, often sent by scanners, are parse errors in v1.
 - **Pattern-based detection.** Obfuscated SQL injection and slow brute force can evade the four rules.
-- **Shared trivial queries.** A finding carries the payload signature of *every* query string in its evidence. Two actors whose recon requests happen to share a trivial query (for example `?lang=en` on `/admin`) would gain the 40-point payload evidence. The v1 scenarios contain no such case. A Phase 2 false-positive test will decide whether signatures should be limited to payload-bearing rules.
+- **Payload evidence only from TL-003 (D9).** Identical tooling in reconnaissance (for example the same scanner probe sent by two bots) does not count as shared payload evidence. This is intentional: it trades some recall for avoiding the trivial-query false positive found in the Phase 1 review.
+- **Success after failures is not detected.** A brute force followed by `Accepted password` (Scenario 3, actor B) is visible on the timeline, but no v1 rule raises a finding for the successful login (T1078).
 - **Output size.** Every event appears in `events`, in its actor's timeline and in the global timeline, so the JSON grows by about 1.5 KB per log line. The Phase 1 review measured 110,000 lines → 166 MB. That is fine for the scenarios (under 1 MB), but a Phase 4 performance item before larger inputs.
 - **Synthetic data only**, generated for this project.
 

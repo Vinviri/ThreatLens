@@ -14,7 +14,7 @@ from engine.rule_loader import DEFAULT_RULES_DIR
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIOS_DIR = ROOT / "data" / "scenarios"
 GENERATOR = ROOT / "scripts" / "generate_scenarios.py"
-SCENARIO_IDS = ["scenario_1_botnet_noise", "scenario_2_low_and_slow"]
+SCENARIO_IDS = ["scenario_1_botnet_noise", "scenario_2_low_and_slow", "scenario_3_coordinated_attack"]
 SCENARIO_FILES = ("access.log", "auth.log", "scenario.yaml")
 
 

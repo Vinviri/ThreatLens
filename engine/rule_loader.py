@@ -58,7 +58,7 @@ _REQUIRED_RULE_KEYS = {
     "id", "title", "severity", "risk_points", "log_source", "mitre_tactic", "mitre_technique",
     "mitre_note", "attack_stage", "description", "rationale", "limitations", "false_positives", "detection",
 }
-_OPTIONAL_RULE_KEYS = {"aggregation"}
+_OPTIONAL_RULE_KEYS = {"aggregation", "payload_evidence"}
 
 _REPEAT_OPS = (_regex_parser.MAX_REPEAT, _regex_parser.MIN_REPEAT, _regex_parser.POSSESSIVE_REPEAT)
 _BACKREFERENCE_OPS = (_regex_parser.GROUPREF, _regex_parser.GROUPREF_EXISTS)
@@ -154,6 +154,12 @@ def _parse_rule(data: object, source_file: str, text: str, source_sha256: str, c
     condition, matchers = _parse_detection(root["detection"], log_source, config.limits.max_rule_pattern_length)
     aggregation = None if root.get("aggregation") is None else _parse_aggregation(root["aggregation"])
 
+    payload_evidence = root.get("payload_evidence", False)
+    if not isinstance(payload_evidence, bool):
+        raise _FieldError("payload_evidence must be true or false")
+    if payload_evidence and log_source is not LogSource.NGINX:
+        raise _FieldError("payload_evidence is only meaningful for nginx rules (auth events have no payload)")
+
     return DetectionRule(
         rule_id=_matching(root["id"], "id", _RULE_ID_PATTERN, "a rule ID like TL-001"),
         title=_text(root["title"], "title", _MAX_TITLE_LENGTH),
@@ -174,6 +180,7 @@ def _parse_rule(data: object, source_file: str, text: str, source_sha256: str, c
         source_file=source_file,
         source_text=text,
         source_sha256=source_sha256,
+        payload_evidence=payload_evidence,
     )
 
 

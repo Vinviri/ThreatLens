@@ -111,11 +111,21 @@ def test_benign_events_produce_no_findings():
     assert result.matched_event_ids == ()
 
 
-def test_payload_signatures_collected():
+def test_payload_signatures_collected_for_payload_evidence_rules():
+    payload_rule = make_rule([matcher("decoded_target", Op.STARTSWITH, ["/admin"])], rule_id="TL-903",
+                             payload_evidence=True)
     events = [http_event(seconds=0, path="/admin", query="q=1%27"), http_event(seconds=1, path="/admin", query="q=1%27"),
               http_event(seconds=2, path="/admin")]
-    finding = _detect(events, RECON).findings[0]
+    finding = _detect(events, payload_rule).findings[0]
     assert finding.payload_signatures == (sha256_hex(b"q=1'"),)
+
+
+def test_payload_signatures_ignored_for_other_rules():
+    # Decision D9: a recon rule must not turn incidental query strings into correlation evidence.
+    events = [http_event(seconds=0, path="/admin", query="lang=en")]
+    finding = _detect(events, RECON).findings[0]
+    assert events[0].payload_signature is not None  # the event keeps it for investigation
+    assert finding.payload_signatures == ()
 
 
 def test_finding_id_format_and_stability():

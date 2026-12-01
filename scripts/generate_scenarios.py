@@ -196,17 +196,17 @@ NIKTO_AGENT = "Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)"
 
 
 def add_ssh_guesses(files: ScenarioFiles, ip: str, first: datetime, users: list[str], interval: int,
-                    pid_base: int, port_base: int) -> None:
+                    pid_base: int, port_base: int, existing_users: tuple[str, ...] = ("root",)) -> None:
     """Failed SSH password attempts at exact intervals.
 
-    Like real sshd, a guess for a user that does not exist (anything but root here)
+    Like real sshd, a guess for a user that does not exist (not in ``existing_users``)
     first logs ``Invalid user``, then ``Failed password for invalid user`` in the same second.
     """
     for attempt, user in enumerate(users):
         moment = first + timedelta(seconds=attempt * interval)
         pid, port = pid_base + attempt, port_base + attempt
-        if user == "root":
-            files.add_auth(moment, syslog_line(moment, "sshd", pid, f"Failed password for root from {ip} port {port} ssh2"))
+        if user in existing_users:
+            files.add_auth(moment, syslog_line(moment, "sshd", pid, f"Failed password for {user} from {ip} port {port} ssh2"))
         else:
             files.add_auth(moment, syslog_line(moment, "sshd", pid, f"Invalid user {user} from {ip} port {port}"))
             files.add_auth(moment, syslog_line(
@@ -261,11 +261,91 @@ def build_scenario_2() -> ScenarioFiles:
     return files
 
 
+# --------------------------------------------------------------------------- scenario 3
+
+
+SCENARIO_3_YAML = """\
+scenario_id: scenario_3_coordinated_attack
+title: Coordinated attack
+description: >-
+  Thirty minutes on web-server-01. Three IPs act like one team: one scans and tests
+  an SQL injection probe, one brute-forces SSH and logs in, and one exploits the
+  injection with the identical probe. An unrelated scanner arrives a few minutes
+  later. Expected result: one STRONG campaign of the three IPs, with the scanner
+  left out.
+year: 2026
+timezone: Asia/Jakarta
+sources:
+  - {file: access.log, log_source: nginx, target: web-server-01}
+  - {file: auth.log, log_source: auth, target: web-server-01}
+"""
+
+SQLMAP_AGENT = "sqlmap/1.8.11#stable (https://sqlmap.org)"
+ZGRAB_AGENT = "Mozilla/5.0 zgrab/0.x"
+# The payload both the reconnaissance actor and the exploitation actor send: ' OR '1'='1
+SHARED_PROBE = "/products?id=1%27%20OR%20%271%27%3D%271"
+
+
+def build_scenario_3() -> ScenarioFiles:
+    """Coordinated attack: recon, initial access and exploitation by three IPs, plus an unrelated scanner."""
+    rng = random.Random(3)
+    start = datetime(2026, 12, 3, 14, 0, 0, tzinfo=LOCAL_TZ)
+    files = ScenarioFiles("scenario_3_coordinated_attack", SCENARIO_3_YAML)
+
+    # Afternoon visitors.
+    for index in range(6):
+        ip = f"198.51.100.{50 + index}"
+        agent = rng.choice(BROWSER_AGENTS)
+        for _ in range(rng.randint(8, 14)):
+            moment = start + timedelta(seconds=rng.randint(0, 1799))
+            path = rng.choice(BENIGN_PAGES).format(n=rng.randint(1, 40))
+            files.add_access(moment, nginx_line(ip, moment, get(path), 200, rng.randint(800, 24000), agent))
+    for offset in (0, 900):
+        moment = start + timedelta(seconds=offset)
+        files.add_auth(moment, syslog_line(moment, "CRON", 8000 + offset // 100,
+                                           "pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)"))
+
+    # A, reconnaissance (exact times): Nikto on sensitive paths, then the SQL injection probe.
+    recon_ip = "203.0.113.70"
+    for offset, path in ((0, "/admin"), (20, "/.env"), (40, "/backup.zip"), (60, "/phpmyadmin/"), (80, "/wp-login.php")):
+        moment = start + timedelta(seconds=offset)
+        files.add_access(moment, nginx_line(recon_ip, moment, get(path), 404, 162, NIKTO_AGENT))
+    probe = start + timedelta(seconds=120)
+    files.add_access(probe, nginx_line(recon_ip, probe, get(SHARED_PROBE), 200, 5120, NIKTO_AGENT))
+
+    # B, initial access: SSH brute force every 15 s, then a successful login.
+    access_ip = "198.51.100.90"
+    add_ssh_guesses(files, access_ip, start + timedelta(seconds=300),
+                    ["root", "admin", "test", "oracle", "ubuntu", "guest", "webadmin", "webadmin"], 15, 8100, 45100,
+                    existing_users=("root", "webadmin"))
+    login = start + timedelta(seconds=420)
+    files.add_auth(login, syslog_line(login, "sshd", 8108, f"Accepted password for webadmin from {access_ip} port 45108 ssh2"))
+
+    # C, exploitation with sqlmap: baseline, the identical probe, then UNION and time-based payloads.
+    exploit_ip = "192.0.2.80"
+    for offset, path in (
+        (480, "/products?id=1"),
+        (500, SHARED_PROBE),
+        (520, "/products?id=1%20UNION%20SELECT%20username,password%20FROM%20users--"),
+        (540, "/products?id=1%20AND%20SLEEP(5)"),
+    ):
+        moment = start + timedelta(seconds=offset)
+        files.add_access(moment, nginx_line(exploit_ip, moment, get(path), 200, rng.randint(900, 6000), SQLMAP_AGENT))
+
+    # S, an unrelated scanner a few minutes later.
+    for offset, path in ((660, "/"), (675, "/.env"), (690, "/admin"), (705, "/robots.txt")):
+        moment = start + timedelta(seconds=offset)
+        status = 200 if path in ("/", "/robots.txt") else 404
+        files.add_access(moment, nginx_line("192.0.2.99", moment, get(path), status, 230, ZGRAB_AGENT))
+    return files
+
+
 # --------------------------------------------------------------------------- writing
 
 SCENARIOS = {
     "scenario_1_botnet_noise": build_scenario_1,
     "scenario_2_low_and_slow": build_scenario_2,
+    "scenario_3_coordinated_attack": build_scenario_3,
 }
 
 

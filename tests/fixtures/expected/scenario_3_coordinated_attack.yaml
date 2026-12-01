@@ -1,0 +1,52 @@
+# Expected results for Scenario 3 (coordinated attack), derived by hand from the design
+# in docs/design/2026-12-01-phase2-plan.md (session P2-2). Local time is Asia/Jakarta
+# (UTC+7): 14:00 local = 07:00 UTC.
+#
+# A 203.0.113.70  recon with Nikto 14:00-14:01:20, SQLi probe (payload X) at 14:02:00
+# B 198.51.100.90 SSH brute force from 14:05:00 (TL-002 at the 5th failure, 14:06:00),
+#                 then a successful login at 14:07:00 (visible, not a rule)
+# C 192.0.2.80    sqlmap from 14:08:00, repeats payload X at 14:08:20, then UNION and SLEEP
+# S 192.0.2.99    unrelated zgrab scan at 14:11, after the others: no handoff, no payload
+#
+# Edges: A-B 70 (recon -> initial access), A-C 75 (shared payload X, same stage),
+#        B-C 70 (initial access -> exploitation), S-* 35 (POSSIBLE, not grouped).
+# Spanning tree C-A 75 + C-B 70  ->  confidence 70 STRONG, formed when C's TL-003 fired.
+
+summary:
+  total_findings: 8
+  total_alerts: 3
+  total_campaigns: 1
+  total_parse_errors: 0
+
+findings:
+  - {rule_id: TL-001, source_ip: 203.0.113.70, timestamp: "2026-12-03T07:00:00Z", events: 5, score_contribution: 5, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-004, source_ip: 203.0.113.70, timestamp: "2026-12-03T07:00:00Z", events: 6, score_contribution: 10, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-003, source_ip: 203.0.113.70, timestamp: "2026-12-03T07:02:00Z", events: 1, score_contribution: 30, status: ALERT, alert_reason: severity}
+  - {rule_id: TL-002, source_ip: 198.51.100.90, timestamp: "2026-12-03T07:06:00Z", events: 8, score_contribution: 15, status: ALERT, alert_reason: severity}
+  - {rule_id: TL-004, source_ip: 192.0.2.80, timestamp: "2026-12-03T07:08:00Z", events: 4, score_contribution: 10, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-003, source_ip: 192.0.2.80, timestamp: "2026-12-03T07:08:20Z", events: 3, score_contribution: 30, status: ALERT, alert_reason: severity}
+  - {rule_id: TL-004, source_ip: 192.0.2.99, timestamp: "2026-12-03T07:11:00Z", events: 4, score_contribution: 10, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-001, source_ip: 192.0.2.99, timestamp: "2026-12-03T07:11:15Z", events: 2, score_contribution: 5, status: OBSERVED, alert_reason: null}
+
+actors:
+  203.0.113.70: {risk_score: 45, risk_level: HIGH, status: ALERT, findings: 3, event_counts: {http_request: 6}}
+  198.51.100.90:
+    risk_score: 15
+    risk_level: LOW
+    status: ALERT
+    findings: 1
+    event_counts: {auth_failure: 8, auth_invalid_user: 5, auth_success: 1}
+  192.0.2.80: {risk_score: 40, risk_level: HIGH, status: ALERT, findings: 2, event_counts: {http_request: 4}}
+  192.0.2.99: {risk_score: 15, risk_level: LOW, status: OBSERVED, findings: 2, event_counts: {http_request: 4}}
+
+campaigns:
+  - target: web-server-01
+    actor_ips: [192.0.2.80, 198.51.100.90, 203.0.113.70]
+    confidence_score: 70
+    confidence_level: STRONG
+    formed_at: "2026-12-03T07:08:20Z"
+    edges:
+      - {ip_a: 192.0.2.80, ip_b: 198.51.100.90, score: 70, evidence: [same_target, temporal_proximity, kill_chain_handoff]}
+      - {ip_a: 192.0.2.80, ip_b: 203.0.113.70, score: 75, evidence: [same_target, temporal_proximity, shared_payload_signature]}
+      - {ip_a: 198.51.100.90, ip_b: 203.0.113.70, score: 70, evidence: [same_target, temporal_proximity, kill_chain_handoff]}
+    spanning_edges: [[192.0.2.80, 198.51.100.90], [192.0.2.80, 203.0.113.70]]

@@ -104,6 +104,7 @@ def make_rule(
     matchers: list[Matcher], rule_id: str = "TL-901", condition: MatchCondition = MatchCondition.ANY,
     log_source: LogSource = LogSource.NGINX, aggregation: Aggregation | None = None,
     severity: Severity = Severity.LOW, risk_points: int = 5, attack_stage: str | None = "reconnaissance",
+    payload_evidence: bool = False,
 ) -> DetectionRule:
     text = f"id: {rule_id}\n# synthetic rule for tests\n"
     return DetectionRule(
@@ -112,6 +113,7 @@ def make_rule(
         attack_stage=attack_stage, description="d", rationale="r", limitations="l", false_positives=("f",),
         condition=condition, matchers=tuple(matchers), aggregation=aggregation,
         source_file=f"{rule_id}.yaml", source_text=text, source_sha256=sha256_hex(text.encode("utf-8")),
+        payload_evidence=payload_evidence,
     )
 
 
