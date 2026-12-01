@@ -17,12 +17,11 @@ for an analyst; it is not a probability that anything was compromised.
 
 from __future__ import annotations
 
-import ipaddress
 from dataclasses import dataclass, replace
 from datetime import datetime
 from typing import Sequence
 
-from engine.config import DedupConfig, RiskConfig
+from engine.config import DedupConfig, RiskConfig, classify_level
 from engine.models import (
     Actor,
     EventType,
@@ -34,6 +33,7 @@ from engine.models import (
     Status,
     TimelineEntry,
     TimelineEntryType,
+    ip_sort_key,
 )
 
 ALERT_REASON_SEVERITY = "severity"
@@ -53,15 +53,8 @@ class RiskAssessment:
 
 
 def classify_risk(score: int, levels: tuple[tuple[RiskLevel, int], ...]) -> RiskLevel:
-    """Return the highest level whose minimum score is at most ``score``.
-
-    ``levels`` is sorted by minimum score and starts at 0 (guaranteed by the config loader).
-    """
-    level = levels[0][0]
-    for candidate, minimum in levels:
-        if score >= minimum:
-            level = candidate
-    return level
+    """Return the risk level for ``score`` (the highest level whose minimum is at most ``score``)."""
+    return classify_level(score, levels)
 
 
 def assess_risk(
@@ -120,7 +113,7 @@ def _build_actors(
         _build_actor(ip, events_by_ip.get(ip, []), findings_by_ip.get(ip, []), actor_scores.get(ip, 0), risk)
         for ip in events_by_ip.keys() | findings_by_ip.keys()
     ]
-    actors.sort(key=lambda actor: (-actor.risk_score, _ip_sort_key(actor.source_ip)))
+    actors.sort(key=lambda actor: (-actor.risk_score, ip_sort_key(actor.source_ip)))
     return tuple(actors)
 
 
@@ -192,9 +185,3 @@ def _event_summary(event: NormalizedEvent) -> str:
 def _finding_summary(finding: Finding) -> str:
     status = finding.status.value if finding.status is not None else "UNSCORED"
     return f"{finding.rule_id} {finding.title} ({finding.severity.value}, {status})"
-
-
-def _ip_sort_key(ip: str) -> tuple[int, int]:
-    """Sort IPs numerically, IPv4 before IPv6."""
-    address = ipaddress.ip_address(ip)
-    return address.version, int(address)

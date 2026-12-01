@@ -272,11 +272,29 @@ When both apply, `alert_reason` is `severity`, because that finding would be an 
   - **Kill-chain handoff 35:** both findings have a non-null `attack_stage`, the earlier-starting finding has a strictly earlier stage in `kill_chain_order` (reconnaissance → initial_access → exploitation), and it starts no later than the other. The direction (A → B) is recorded.
   - **Shared payload signature 40:** the findings' evidence events share at least one identical non-null `payload_signature`.
   - The pair score is the sum, capped at 100.
-- **Edge.** Edge(A, B) = the highest pair score over their finding pairs. Ties are broken by (`finding_id` of A, `finding_id` of B). The edge stores the evidence items of that pair. Target and time alone reach at most 35, below the threshold of 60, as required.
+- **Edge.** Edge(A, B) = the highest pair score over their finding pairs. Ties are broken by the higher uncapped sum, then by (`finding_id` of A, `finding_id` of B). Target and time alone reach at most 35, below the threshold of 60, as required.
+  - **Fields:**
+    - `ip_a` and `ip_b` (numeric order), `target`, and the two finding IDs;
+    - `score` (capped) and `raw_score` (the plain sum, for example 110);
+    - `confidence_level`, from the same table as campaigns;
+    - `detected_at`, when both findings existed;
+    - the evidence items, each with its weight and a readable description. The handoff description states its direction, and the payload description quotes the full signature.
+  - **All gated edges are output**, including WEAK and POSSIBLE ones below the threshold, so an analyst can see why actors were *not* grouped (for example the botnet scenario's 35-point edges).
 - **Grouping.** Keep edges with score ≥ `correlation.campaign_threshold` (60). Each connected component with ≥ 2 actors is a campaign.
 - **Confidence.** The weakest edge needed to keep all members connected, i.e. the minimum edge on the component's maximum spanning tree. It is not a sum of edges. Levels are configurable: WEAK ≥ 0, POSSIBLE ≥ 30, STRONG ≥ 60, HIGH ≥ 80. Confidence describes the correlation evidence, never the probability that the actors are the same.
 - **`formed_at`.** The latest detection time among the spanning-tree edges' finding pairs. Replay shows the campaign only from then on (brief §15.6).
 - **`campaign_id`.** `cmp-` + the first 12 hex characters of SHA-256 over the target and the sorted member IPs.
+- **Campaign fields.**
+  - `actor_ips` (numeric order);
+  - `finding_ids`: the findings used by the campaign's edges, in chronological order;
+  - `confidence_score` and `confidence_level`;
+  - `confidence_reason`: names the weakest necessary link and its evidence types, and states that confidence is not a probability;
+  - `edges` (all strong edges among the members) and `spanning_edges` (the tree that sets the confidence);
+  - `first_seen` and `last_seen` over those findings, and `formed_at`.
+- **Spanning tree.** Kruskal over strong edges sorted by (−score, `ip_a`, `ip_b`), so equal-score ties are deterministic.
+- **Order.** Campaigns are sorted by (`formed_at`, `campaign_id`). Actors receive their sorted `campaign_ids`.
+- Level lookup for both risk and confidence tables is one function, `config.classify_level`.
+- **Cost.** Pairs are compared per target: O(actors² × findings per actor²). This is fine for the scenario sizes. Large inputs are a Phase 4 performance item.
 
 **Expected result for Scenario 3** (three actors, one target, within 600 s):
 

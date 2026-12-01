@@ -127,6 +127,19 @@ class ScenarioConfig:
     directory: Path
 
 
+def classify_level(score: int, levels: tuple[tuple[_LevelEnum, int], ...]) -> _LevelEnum:
+    """Return the highest level in a validated level table whose minimum is at most ``score``.
+
+    Works for both ``risk.levels`` and ``correlation.confidence_levels``: the loader
+    guarantees the table is sorted by minimum score and starts at 0.
+    """
+    level = levels[0][0]
+    for candidate, minimum in levels:
+        if score >= minimum:
+            level = candidate
+    return level
+
+
 def load_config(path: Path = DEFAULT_CONFIG_PATH) -> ThreatLensConfig:
     """Load and validate the engine configuration from ``path``."""
     data = _read_yaml_file(path)

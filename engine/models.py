@@ -12,8 +12,8 @@ Every component exchanges data through the types defined here:
   window, with ``EvidenceItem``s that point back to the exact raw log lines.
 - ``Actor`` is everything one source IP did: its events, findings, risk score and a
   chronological ``TimelineEntry`` list.
-
-The Campaign model is added in a later session together with the code that creates it.
+- ``CorrelationEdge`` is the best evidence linking two actors on one target, and
+  ``Campaign`` is a group of actors linked by edges that reach the campaign threshold.
 """
 
 from __future__ import annotations
@@ -97,6 +97,12 @@ def make_event_id(scenario_id: str, source_file: str, line_number: int, raw_line
     prefix = _FIELD_SEPARATOR.join((scenario_id, source_file, str(line_number), ""))
     digest = sha256_hex(prefix.encode("utf-8") + raw_line)
     return _EVENT_ID_PREFIX + digest[:_EVENT_ID_HEX_LENGTH]
+
+
+def ip_sort_key(ip: str) -> tuple[int, int]:
+    """Sort key that orders IP addresses numerically, IPv4 before IPv6 (192.0.2.9 < 192.0.2.10)."""
+    address = ipaddress.ip_address(ip)
+    return address.version, int(address)
 
 
 @dataclass(frozen=True, slots=True)
@@ -346,3 +352,66 @@ class Actor:
     last_seen: datetime
     targets: tuple[str, ...]
     score_breakdown: tuple[ScoreItem, ...]
+
+
+class CorrelationEvidenceType(StrEnum):
+    """Kinds of evidence that link two actors."""
+
+    SAME_TARGET = "same_target"
+    TEMPORAL_PROXIMITY = "temporal_proximity"
+    KILL_CHAIN_HANDOFF = "kill_chain_handoff"
+    SHARED_PAYLOAD_SIGNATURE = "shared_payload_signature"
+
+
+@dataclass(frozen=True, slots=True)
+class CorrelationEvidence:
+    """One piece of correlation evidence, the points it adds and a readable explanation."""
+
+    evidence_type: CorrelationEvidenceType
+    weight: int
+    description: str
+
+
+@dataclass(frozen=True, slots=True)
+class CorrelationEdge:
+    """The strongest evidence linking two actors on one target.
+
+    ``ip_a`` sorts before ``ip_b`` numerically, and ``finding_id_a`` belongs to ``ip_a``.
+    ``raw_score`` is the plain sum of the evidence weights; ``score`` is capped at 100.
+    ``detected_at`` is when both findings of the pair had been detected.
+    """
+
+    ip_a: str
+    ip_b: str
+    target: str
+    finding_id_a: str
+    finding_id_b: str
+    score: int
+    raw_score: int
+    confidence_level: ConfidenceLevel
+    evidence: tuple[CorrelationEvidence, ...]
+    detected_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class Campaign:
+    """Actors on one target linked by edges at or above the campaign threshold.
+
+    ``confidence_score`` is the weakest edge needed to keep all members connected (the
+    minimum of the maximum spanning tree). It measures the correlation evidence, not the
+    probability that the actors are the same attacker. ``formed_at`` is when the last
+    edge of that spanning tree became available.
+    """
+
+    campaign_id: str
+    target: str
+    actor_ips: tuple[str, ...]
+    finding_ids: tuple[str, ...]
+    confidence_score: int
+    confidence_level: ConfidenceLevel
+    confidence_reason: str
+    edges: tuple[CorrelationEdge, ...]
+    spanning_edges: tuple[CorrelationEdge, ...]
+    first_seen: datetime
+    last_seen: datetime
+    formed_at: datetime
