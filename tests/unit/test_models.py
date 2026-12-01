@@ -99,3 +99,14 @@ def test_event_is_immutable():
 def test_enums_serialize_as_strings():
     assert str(LogSource.NGINX) == "nginx"
     assert EventType.AUTH_FAILURE == "auth_failure"
+
+
+def test_format_utc():
+    from engine.models import format_utc
+
+    assert format_utc(datetime(2026, 12, 1, 2, 0, 0, tzinfo=UTC)) == "2026-12-01T02:00:00Z"
+    assert format_utc(datetime(2026, 12, 1, 2, 0, 0, 250000, tzinfo=UTC)) == "2026-12-01T02:00:00.250000Z"
+    with pytest.raises(ValueError, match="not in UTC"):
+        format_utc(datetime(2026, 12, 1, 2, 0, 0))
+    with pytest.raises(ValueError, match="not in UTC"):
+        format_utc(datetime(2026, 12, 1, 9, 0, 0, tzinfo=timezone(timedelta(hours=7))))

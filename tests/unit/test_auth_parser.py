@@ -115,6 +115,7 @@ def test_out_of_scope_lines_are_skipped(text):
     ("Dec  1 09:00:00 web-server-01 sshd[1]: Failed password for root from 999.1.1.1 port 1 ssh2", "invalid_ip"),
     ("Dec  1 09:00:00 web-server-01 sshd[1]: Invalid user admin from not-an-ip", "invalid_ip"),
     ("Dec  1 09:00:00 web-server-01 sshd[1]: Failed password for invalid user  from 192.0.2.10 port 1 ssh2", "invalid_auth_message"),
+    ("Dec  1 09:00:00 web-server-01 sshd[1]: Failed password for invalid user admin test from 192.0.2.10 port 1 ssh2", "invalid_auth_message"),
     ("Dec  1 09:00:00 web-server-01 sshd[1]: Failed password for root from 192.0.2.10 port 70000 ssh2", "invalid_auth_message"),
     ("Dec  1 09:00:00 web-server-01 sshd[1]: Failed password for root from 192.0.2.10", "invalid_auth_message"),
     ("Dec  1 09:00:00 web-server-01 sshd[1]: Accepted keyboard-interactive/pam for root from 192.0.2.10 port 1 ssh2", "invalid_auth_message"),

@@ -87,12 +87,13 @@ _SSHD_ACCEPTED = re.compile(
     r"Accepted (?:password|publickey) for (?P<user>\S+) from (?P<ip>\S+) port (?P<port>\d{1,5}) ssh2(?:: \S.*)?"
 )
 _SSHD_INVALID_USER = re.compile(r"Invalid user (?P<user>\S+) from (?P<ip>\S+)(?: port (?P<port>\d{1,5}))?")
-# (prefix, full pattern, event type): a message starting with the prefix must match the
-# pattern exactly, otherwise it is a parse error rather than a silently skipped line.
+# (leading words, full pattern, event type): a message that starts with these words (or is
+# exactly them, when cut short) must match the pattern exactly, otherwise it is a parse
+# error rather than a silently skipped line.
 _SSHD_MESSAGES = (
-    ("Failed password for ", _SSHD_FAILED, EventType.AUTH_FAILURE),
-    ("Accepted ", _SSHD_ACCEPTED, EventType.AUTH_SUCCESS),
-    ("Invalid user ", _SSHD_INVALID_USER, EventType.AUTH_INVALID_USER),
+    ("Failed password", _SSHD_FAILED, EventType.AUTH_FAILURE),
+    ("Accepted", _SSHD_ACCEPTED, EventType.AUTH_SUCCESS),
+    ("Invalid user", _SSHD_INVALID_USER, EventType.AUTH_INVALID_USER),
 )
 _MIN_PORT, _MAX_PORT = 1, 65535
 
@@ -330,8 +331,8 @@ class AuthLogParser:
             return SkippedLine(self._context.source_file, line_number, "unsupported_message")
 
         message = header["message"]
-        for prefix, pattern, event_type in _SSHD_MESSAGES:
-            if message.startswith(prefix):
+        for leading_words, pattern, event_type in _SSHD_MESSAGES:
+            if message == leading_words or message.startswith(leading_words + " "):
                 return self._build_event(message, pattern, event_type, timestamp, text, raw, line_number)
         return SkippedLine(self._context.source_file, line_number, "unsupported_message")
 

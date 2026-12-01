@@ -29,3 +29,13 @@ def test_python_object_tag_rejected():
 def test_syntax_error_wrapped_with_source_name():
     with pytest.raises(YamlLoadError, match="broken.yaml"):
         load_yaml_strict("a: [1, 2", "broken.yaml")
+
+
+def test_merge_keys_still_work():
+    loaded = load_yaml_strict("base: &b {x: 1}\nchild:\n  <<: *b\n  y: 2\n", "inline")
+    assert loaded["child"] == {"x": 1, "y": 2}
+
+
+def test_unhashable_key_rejected():
+    with pytest.raises(YamlLoadError, match="unhashable key"):
+        load_yaml_strict("? [a, b]\n: 1\n", "inline")

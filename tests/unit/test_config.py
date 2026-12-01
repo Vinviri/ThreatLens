@@ -163,3 +163,34 @@ def test_missing_file_raises_config_error(tmp_path):
 def test_top_level_must_be_mapping(tmp_path):
     with pytest.raises(ConfigError, match="mapping"):
         load_config(_write(tmp_path, "- just\n- a list\n"))
+
+
+# --------------------------------------------------------------------------- remaining validation branches (Phase 2 coverage review)
+
+
+@pytest.mark.parametrize(("old", "new", "message"), [
+    ("campaign_threshold: 60", "campaign_threshold: 101", "at most 100"),
+    ("same_target: 20", "same_target: -5", r"correlation\.weights\.same_target must be a non-negative"),
+    ("levels: {LOW: 0, MEDIUM: 20, HIGH: 40, CRITICAL: 60}", "levels: {LOW: 0, HIGH: 40, CRITICAL: 60}", "missing level 'MEDIUM'"),
+    ("STRONG: 60, HIGH: 80", "STRONG: 60, HIGH: 120", "must not exceed 100"),
+    ("alert_severities: [HIGH, CRITICAL]", "alert_severities: HIGH", "must be a list"),
+    ("alert_severities: [HIGH, CRITICAL]", "alert_severities: [HIGH, HIGH]", "duplicates"),
+    ("kill_chain_order: [reconnaissance, initial_access, exploitation]", "kill_chain_order: []", "non-empty list"),
+])
+def test_rejects_remaining_invalid_values(tmp_path, old, new, message):
+    with pytest.raises(ConfigError, match=message):
+        _load_variant(tmp_path, old, new)
+
+
+def test_rejects_config_that_is_not_utf8(tmp_path):
+    path = tmp_path / "threatlens.yaml"
+    path.write_bytes(VALID_CONFIG.encode("utf-8") + b"# caf\xe9\n")
+    with pytest.raises(ConfigError, match="not valid UTF-8"):
+        load_config(path)
+
+
+def test_rejects_oversized_config(tmp_path):
+    path = tmp_path / "threatlens.yaml"
+    path.write_bytes(VALID_CONFIG.encode("utf-8") + b"#" * (1024 * 1024))
+    with pytest.raises(ConfigError, match="larger than"):
+        load_config(path)

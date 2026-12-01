@@ -124,7 +124,7 @@ Every source line becomes one `NormalizedEvent` (brief §6) with these additiona
   2. Timestamp (`invalid_timestamp`).
   3. Hostname equals target (`hostname_mismatch`).
   4. A program other than `sshd` is skipped (`unsupported_message`).
-  5. An sshd message starting with `Failed password for `, `Accepted ` or `Invalid user ` must match its full pattern, including port 1–65535 (`invalid_auth_message`). Any other sshd message is skipped (`unsupported_message`).
+  5. An sshd message that begins with the words `Failed password`, `Accepted` or `Invalid user` (or consists only of them, when cut short) must match its full pattern, including port 1–65535 (`invalid_auth_message`). Any other sshd message is skipped (`unsupported_message`). Before Phase 2 the prefixes ended in a space, so a bare `Invalid user` was skipped; it is now a parse error, with a regression test.
   6. IP (`invalid_ip`).
 - A message that starts like a supported one but does not match (for example an empty username, or `Accepted keyboard-interactive/pam`) is a parse error rather than a skipped line. It is security-relevant and should be visible, not silently ignored.
 - A username containing spaces cannot be parsed unambiguously and becomes `invalid_auth_message`.

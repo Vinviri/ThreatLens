@@ -310,3 +310,30 @@ def test_payload_evidence_only_for_nginx_rules(tmp_path):
             + "payload_evidence: true\n")
     with pytest.raises(RuleValidationError, match="payload_evidence"):
         load_rules(_rules_dir(tmp_path, {"test.yaml": text}), CONFIG)
+
+
+# --------------------------------------------------------------------------- remaining validation branches (Phase 2 coverage review)
+
+
+def test_title_length_limit(tmp_path):
+    with pytest.raises(RuleValidationError, match="title must be at most 200"):
+        _load_variant(tmp_path, "title: Test rule", "title: " + "x" * 201)
+
+
+def test_nested_quantifier_inside_atomic_group_rejected():
+    with pytest.raises(ValueError, match="nested"):
+        check_regex_safety(r"(?:(?>a+))+")
+
+
+def test_rule_file_that_is_not_utf8(tmp_path):
+    directory = _rules_dir(tmp_path, {})
+    (directory / "bad.yaml").write_bytes(BASE_RULE.encode("utf-8") + b"# caf\xe9\n")
+    with pytest.raises(RuleValidationError, match="not valid UTF-8"):
+        load_rules(directory, CONFIG)
+
+
+def test_oversized_rule_file(tmp_path):
+    directory = _rules_dir(tmp_path, {})
+    (directory / "big.yaml").write_bytes(BASE_RULE.encode("utf-8") + b"#" * (64 * 1024))
+    with pytest.raises(RuleValidationError, match="larger than"):
+        load_rules(directory, CONFIG)
