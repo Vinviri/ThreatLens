@@ -1,0 +1,292 @@
+# ThreatLens v1.0 — Design
+
+- **Date:** 2026-12-01
+- **Status:** Approved by the project owner on 2026-12-01 (Section 4 decisions D1–D5, D7). Items marked *(confirm)* extend an approved decision and are awaiting confirmation.
+- **Source brief:** [`docs/PROJECT_BRIEF.md`](../PROJECT_BRIEF.md). This document does not replace the brief. Where it differs, Section 4 states the change and the reason. Where the brief is silent, Section 5 states the decision taken.
+
+---
+
+## 1. Intent
+
+ThreatLens is a Blue Team portfolio project. It shows that its author understands log analysis, detection engineering, risk scoring, MITRE ATT&CK mapping, threat correlation, actor-centric investigation and incident reporting, and can explain every result from evidence.
+
+The audience is recruiters and interviewers for SOC / Blue Team roles. They should be able to open a public link, explore an investigation without installing anything, and trace any conclusion back to the raw log line and the rule that produced it.
+
+Priorities, in order: engineering correctness, explainability, reproducibility, investigation quality. Feature count comes last.
+
+## 2. Goals, non-goals, anti-goals
+
+**Goals**
+
+- A Python engine that turns raw Nginx access logs and Linux `auth.log` into findings, alerts, actors and campaigns, with traceable evidence, in one JSON file per scenario.
+- A static React dashboard, deployed on GitHub Pages, that visualises that JSON, replays it chronologically and exports a Markdown incident report.
+- Three reproducible synthetic scenarios with explicitly defined expected results, verified by pytest.
+
+**Non-goals (v1)**
+
+- Real-time ingestion, log shipping, a backend API, a database, Elasticsearch.
+- Machine learning or AI-based detection.
+- Log formats other than Nginx Combined and traditional syslog `auth.log` (sshd).
+- Uploading logs through the public demo.
+
+**Anti-goals** (the project fails if any of these happen, even if it runs)
+
+- A result that cannot be traced to raw log lines and a rule snapshot.
+- Claims the evidence does not support: risk score presented as a probability of compromise, campaign confidence presented as the probability that actors are the same, ATT&CK techniques forced onto weak evidence, or claims that the rules catch every SQL injection or brute force.
+- Non-deterministic analysis output (other than `generated_at`).
+- Any real data: real credentials, real public IPs, or data from the author's internship or any drill environment.
+
+## 3. Constraints
+
+All constraints in brief §3 apply unchanged: synthetic data only, no external network calls, no scanning of public systems, no real credentials, IPs only from 192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24, Python ≥ 3.11, no database or Elasticsearch, static frontend on GitHub Pages, YAML rules, traceable evidence, deterministic output, no ML.
+
+## 4. Approaches considered
+
+| Approach | Summary | Trade-off | Decision |
+|---|---|---|---|
+| **A. Python engine + static dashboard ("Hybrid Static Pipeline")** | Python produces JSON offline; React renders it; hosted on GitHub Pages. | Instant, free, nothing to attack or keep running; visitors cannot upload their own logs online. | **Chosen.** Best fit for "online demo with no waiting", Blue Team focus, and 1–3 h/day. |
+| B. Hosted backend (FastAPI + DB) + dashboard | Server parses uploaded logs. | Free tiers sleep (about 1 minute cold start); an upload endpoint that parses untrusted files is its own attack surface and may receive real personal data. | Rejected. |
+| C. Engine in TypeScript, running in the browser | Static hosting, uploads processed locally. | Engine not in Python, the common language of security tooling; browser memory limits. | Rejected. |
+| D. Build on Wazuh / Elastic | Custom decoders and rules on an existing SIEM. | Public demo needs a paid server (about 4 GB RAM or more) and an exposed SIEM dashboard; demo reduces to screenshots. | Rejected. |
+
+## 5. Changes to the brief
+
+Each change below was proposed with its reason and approved by the project owner on 2026-12-01, unless marked *(confirm)*.
+
+| ID | Brief section | Brief says | Change | Reason |
+|---|---|---|---|---|
+| D1 | §5, §13 | One `.log` file per scenario | One **folder** per scenario containing `access.log`, `auth.log`, `scenario.yaml` | Scenario 3 mixes two formats. A single file would force the parser to guess the format of each line, which contradicts the strict parser (§4C). `auth.log` also needs year, timezone and target from a dataset configuration (§4C). |
+| D2 | §11 | `data/output/analysis_output.json` | `data/output/<scenario_id>/analysis_output.json` | Phase 3 requires selecting among three scenarios (§19). The file name stays `analysis_output.json`. |
+| D3 | §4A | "Capped accumulation" (cap not defined) | Each (actor, rule) pair contributes risk points for at most `max_windows_per_rule` deduplication windows; default **3**, set in `config/threatlens.yaml` | Without a cap, one scanner active for an hour reaches CRITICAL from reconnaissance alone (12 windows × 5 points = 60). The brief's example (20 recon requests in one window → 5 points) is unchanged. |
+| D4 | §13 | Scenario 2: failures spread over minutes, and aggregation triggers brute force | Scenario 2 has **two** brute-force actors: one fast enough to trigger TL-002, one truly slow that does not trigger it. The slow one is documented as a blind spot. | TL-002 requires 5 failures in 300 s. Truly low-and-slow activity (for example one attempt every 4 minutes) never meets that threshold. Showing this honestly is better than a scenario name that contradicts the rule. |
+| D5 | §7 | Every rule has `mitre_tactic` and `mitre_technique` | Both may be `null`, with a required `mitre_note` explaining why. TL-004 uses `null` for both. *(confirm: TL-004 `mitre_tactic` and `attack_stage` are also `null`, not only `mitre_technique`.)* | A tool User-Agent is evidence of tooling, not of one technique: most listed tools are scanners, but `sqlmap` is exploitation tooling. The technique comes from co-occurring findings (for example TL-003). A `null` `attack_stage` keeps TL-004 out of kill-chain handoff, so a User-Agent alone cannot link two actors. |
+| D6 | §7 | Rule fields listed | Additional rule fields: `mitre_note`, `description`, `rationale`, `limitations`, `false_positives`, and optional `aggregation` | §7 requires each rule to document why it exists, its limits and its false positives. Keeping that next to the detection logic stops the two drifting apart. `docs/DETECTION_RULES.md` summarises it. |
+| D7 | §11 | `parse_errors` only | Adds `skipped_lines` and `summary.total_skipped_lines` | A real `auth.log` is mostly lines from other programs (CRON, systemd) or unsupported sshd messages. Those lines are valid, just out of scope; counting them as parse errors would hide real errors. |
+| D8 | §5 | Directory structure | Adds `engine/config.py`, `engine/yaml_utils.py`, `config/threatlens.yaml`, `scripts/generate_scenarios.py`, `docs/PROJECT_BRIEF.md`, `docs/design/` | All thresholds must be configurable (§4A, coding standards). `yaml_utils.py` is the one strict YAML loader shared by config, scenario and rule loading: `safe_load` semantics plus rejection of duplicate keys, which PyYAML otherwise resolves silently by keeping the last value. §13 asks for a generator but gives no location; it is not part of the engine, so it goes under `scripts/`. |
+
+## 6. Decisions where the brief is silent
+
+These follow the proposals accepted on 2026-12-01.
+
+### 6.1 Event model
+
+Every source line becomes one `NormalizedEvent` (brief §6) with these additional fields:
+
+| Field | Meaning |
+|---|---|
+| `query` | Raw query string, or `null`. `path` holds the path only. |
+| `decoded_target` | `path` + `query`, percent-decoded (at most 2 rounds, to catch double encoding), used by content rules. |
+| `raw_sha256` | SHA-256 of the original line bytes (without the line terminator). |
+| `source_file`, `line_number` | Where the line came from. |
+| `duplicate_of` | `event_id` of the first earlier line in the same file with the same `raw_sha256`, else `null`. |
+
+- **`event_id`** = `evt-` + the first 16 hex characters of SHA-256 over `scenario_id`, `source_file`, `line_number` and the raw line. It is stable across runs, and two identical lines still get distinct IDs; `raw_sha256` shows that they are duplicates.
+- **Duplicates** are kept as events and as evidence, but they are **not counted** toward aggregation thresholds, so a log line delivered twice cannot manufacture a brute force. *(confirm)*
+- **`payload_signature`** = SHA-256 of the decoded query string, lowercased, for HTTP requests that have a query; `null` otherwise. It is used only for events that belong to findings (§6.5), so ordinary shared queries such as `?page=1` cannot link actors.
+- `raw_log` is never modified. The dashboard renders it as text, never as HTML.
+
+### 6.2 Parsers (strict)
+
+**Common**
+
+- Files larger than `limits.max_file_size_bytes` are rejected before reading. Lines longer than `limits.max_line_length` (default 8192 bytes) become parse errors.
+- Lines are read as bytes. `raw_sha256` is computed on the original bytes. A line that is not valid UTF-8 becomes a parse error, stored with backslash escapes.
+- Empty lines are recorded as `skipped_lines` (reason `empty_line`).
+- One bad line never stops the run.
+- Each parse error records `source_file`, `line_number`, `reason` and `raw_log`.
+
+**Nginx Combined** (`$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent "$http_referer" "$http_user_agent"`)
+
+- The whole line must match. The IP is validated with `ipaddress`. `$time_local` is parsed with a fixed English month table (independent of system locale) and its own UTC offset, then converted to UTC.
+- The request line must be `METHOD SP origin-form-target SP HTTP/x.y`, where the target starts with `/`. Anything else (TLS bytes on an HTTP port, `"-"`, absolute-form proxy requests) is a parse error in v1, documented as a limitation.
+- `target` comes from `scenario.yaml`, because the format has no host field.
+
+**auth.log (traditional syslog)** (`Mmm dd HH:MM:SS host program[pid]: message`)
+
+- Year and timezone come from `scenario.yaml` (IANA name, for example `Asia/Jakarta`; the `tzdata` package supplies the database on Windows). If the month goes backwards (December → January), the year is incremented. This rule is documented.
+- The syslog hostname must equal the `target` configured for the file; otherwise the line is a parse error. This prevents silently mixing hosts.
+- Supported sshd messages:
+
+  | Message | `event_type` |
+  |---|---|
+  | `Failed password for [invalid user ]<user> from <ip> port <n> ssh2` | `auth_failure` |
+  | `Accepted password\|publickey for <user> from <ip> port <n> ssh2` | `auth_success` |
+  | `Invalid user <user> from <ip>[ port <n>]` | `auth_invalid_user` |
+
+- `auth_invalid_user` is not counted by TL-002, because sshd logs it next to the matching `Failed password` line; counting both would double-count.
+- Other programs and other sshd messages are `skipped_lines` (reason `unsupported_message`). A line that looks like a supported message but fails validation (for example an invalid IP) is a parse error.
+- Unsupported formats (ISO-8601 syslog timestamps, journald export, Windows event logs) are listed in the README as not supported.
+
+### 6.3 Rules
+
+```yaml
+id: TL-001
+title: Sensitive endpoint reconnaissance
+severity: LOW            # LOW | MEDIUM | HIGH | CRITICAL
+risk_points: 5
+log_source: nginx        # nginx | auth
+mitre_tactic: TA0043     # or null with mitre_note
+mitre_technique: T1595
+mitre_note: null
+attack_stage: reconnaissance   # a value from correlation.kill_chain_order, or null
+description: ...
+rationale: ...
+limitations: ...
+false_positives: [...]
+detection:
+  condition: any         # any | all
+  matchers:
+    - field: path
+      operator: startswith   # equals | contains | regex | startswith | endswith
+      values: [/admin, /backup, /wp-login, /phpmyadmin, /.env]
+      case_sensitive: false  # default false
+aggregation:             # optional
+  group_by: source_ip
+  count: 5
+  timeframe_seconds: 300
+```
+
+| ID | Title | Severity | Points | Source | Tactic / Technique | Stage | Logic |
+|---|---|---|---|---|---|---|---|
+| TL-001 | Sensitive endpoint reconnaissance | LOW | 5 | nginx | TA0043 / T1595 | reconnaissance | `path` starts with a sensitive prefix |
+| TL-002 | SSH brute force | HIGH | 15 | auth | TA0006 / T1110 | initial_access | ≥ 5 `auth_failure` from one IP within 300 s |
+| TL-003 | SQL injection pattern | HIGH | 30 | nginx | TA0001 / T1190 | exploitation | regex on `decoded_target`: `UNION SELECT`, `OR 1=1`, `SLEEP(`, `BENCHMARK(`, `information_schema` |
+| TL-004 | Offensive tool User-Agent | MEDIUM | 10 | nginx | `null` / `null` + note | `null` | `user_agent` contains `sqlmap`, `nikto`, `nmap`, `masscan`, `zgrab`, `gobuster`, `dirbuster` |
+
+- **Two labels on TL-002.** `attack_stage: initial_access` is ThreatLens's kill-chain label. `mitre_tactic: TA0006` (Credential Access) is the ATT&CK tactic. Both are intentional and documented.
+- **Validator.** YAML is loaded with `yaml.safe_load`. The validator checks required fields, enums, positive `risk_points`, operator names, and that `attack_stage` is in `kill_chain_order` or `null`. Duplicate rule IDs are rejected. Regexes must compile, stay under `limits.max_rule_pattern_length`, and contain no nested quantifiers such as `(a+)+`. Python 3.11 `re` has no timeout; together with the line-length limit, these checks are the defence against catastrophic backtracking. No third-party regex library is added.
+- **Matching.** String operators are case-insensitive unless `case_sensitive: true` is set. A matcher on a `null` field never matches.
+
+### 6.4 Findings, deduplication, risk and alerts
+
+**Finding granularity.** One finding per (`source_ip`, `rule_id`, deduplication window). Every matching event in that window is attached as evidence. The brief's example (20 recon requests) gives **1 finding with 20 `event_ids`** and 5 points.
+
+**Windows (non-aggregated rules).** Matching events for an (IP, rule) pair are sorted by (`timestamp`, `event_id`). The first event opens a window. Events with `t − t_open < dedup.window_seconds` (300) join it. The next event outside the window opens a new one.
+
+**Aggregated rules (TL-002).**
+
+- Qualifying non-duplicate events per `group_by` value are scanned in order with a sliding `timeframe_seconds` window.
+- When the count reaches `count`, a finding opens. Its detection `timestamp` is the event that crossed the threshold, and its evidence is the events in the sliding window.
+- Further qualifying events within 300 s of the finding's opening join it as evidence.
+- After that window closes, the counter restarts from events after the close.
+
+**Finding times.** `timestamp` is the detection time (first matching event, or the threshold-crossing event). `first_seen` and `last_seen` span all attached events.
+
+**Risk score.** For each actor: the sum over findings of `score_contribution`. A finding's `score_contribution` is its rule's `risk_points` if it is among the first `max_windows_per_rule` (3) findings of that (IP, rule) pair in chronological order, and 0 otherwise. Different rules always add separately. Maximum contributions per rule: TL-001 15, TL-004 30, TL-002 45, TL-003 90.
+
+**Risk level.** Configurable thresholds: LOW ≥ 0, MEDIUM ≥ 20, HIGH ≥ 40, CRITICAL ≥ 60. The score is a relative prioritisation number, never a probability of compromise.
+
+**Finding status.** `ALERT` or `OBSERVED`, with `alert_reason`:
+
+- `severity`: the rule's severity is in `risk.alert_severities` (HIGH, CRITICAL). This applies regardless of the actor's score.
+- `actor_risk`: the actor's score is ≥ `risk.alert_escalation_score` (60), which escalates all of that actor's findings.
+
+**Actor status.** `ALERT` if any of its findings is an alert, otherwise `OBSERVED`. Actors with no findings are `OBSERVED` with score 0.
+
+**Worked example.** IP A sends 20 recon requests within 4 minutes (TL-001), then 30 minutes later 8 more (TL-001, new window), using `nikto` throughout (TL-004).
+
+- Findings: 2 × TL-001 (5 + 5) and 2 × TL-004 (10 + 10).
+- Score 30, MEDIUM. No HIGH-severity rule fired, so all findings are `OBSERVED` and the actor is `OBSERVED`.
+
+### 6.5 Campaign correlation
+
+- **Scope.** Correlation runs **per target**. Nodes are actors with at least one finding on that target. A campaign therefore has one `target`, and an actor may belong to several campaigns (`campaign_ids`).
+- **Pair evidence.** For two findings *fa* (actor A) and *fb* (actor B ≠ A) on the same target:
+  - **Gate:** the time gap between their evidence intervals (`[first_seen, last_seen]`; 0 if they overlap) must be ≤ `correlation.window_seconds` (600). Only events attached to the findings are used, never the actor's other activity.
+  - Passing the gate earns **same target 20** + **temporal proximity 15**.
+  - **Kill-chain handoff 35:** both findings have a non-null `attack_stage`, the earlier-starting finding has a strictly earlier stage in `kill_chain_order` (reconnaissance → initial_access → exploitation), and it starts no later than the other. The direction (A → B) is recorded.
+  - **Shared payload signature 40:** the findings' evidence events share at least one identical non-null `payload_signature`.
+  - The pair score is the sum, capped at 100.
+- **Edge.** Edge(A, B) = the highest pair score over their finding pairs. Ties are broken by (`finding_id` of A, `finding_id` of B). The edge stores the evidence items of that pair. Target and time alone reach at most 35, below the threshold of 60, as required.
+- **Grouping.** Keep edges with score ≥ `correlation.campaign_threshold` (60). Each connected component with ≥ 2 actors is a campaign.
+- **Confidence.** The weakest edge needed to keep all members connected, i.e. the minimum edge on the component's maximum spanning tree. It is not a sum of edges. Levels are configurable: WEAK ≥ 0, POSSIBLE ≥ 30, STRONG ≥ 60, HIGH ≥ 80. Confidence describes the correlation evidence, never the probability that the actors are the same.
+- **`formed_at`.** The latest detection time among the spanning-tree edges' finding pairs. Replay shows the campaign only from then on (brief §15.6).
+- **`campaign_id`.** `cmp-` + the first 12 hex characters of SHA-256 over the target and the sorted member IPs.
+
+**Expected result for Scenario 3** (three actors, one target, within 600 s):
+
+| Edge | Evidence | Score |
+|---|---|---|
+| A(recon) ↔ B(brute force) | target + time + handoff | 70 |
+| B ↔ C(SQLi) | target + time + handoff | 70 |
+| A ↔ C | target + time + handoff + shared payload | 110 → 100 |
+
+The maximum spanning tree is {A–C 100, one 70 edge}, so confidence = **70, STRONG**.
+
+### 6.6 Configuration (`config/threatlens.yaml`)
+
+```yaml
+limits:
+  max_file_size_bytes: 52428800
+  max_line_length: 8192
+  max_rule_pattern_length: 512
+dedup:
+  window_seconds: 300
+  max_windows_per_rule: 3
+risk:
+  levels: {LOW: 0, MEDIUM: 20, HIGH: 40, CRITICAL: 60}
+  alert_escalation_score: 60
+  alert_severities: [HIGH, CRITICAL]
+correlation:
+  window_seconds: 600
+  campaign_threshold: 60
+  weights: {same_target: 20, temporal_proximity: 15, kill_chain_handoff: 35, shared_payload_signature: 40}
+  confidence_levels: {WEAK: 0, POSSIBLE: 30, STRONG: 60, HIGH: 80}
+  kill_chain_order: [reconnaissance, initial_access, exploitation]
+```
+
+Each scenario has its own `scenario.yaml`:
+
+```yaml
+scenario_id: scenario_1_botnet_noise
+title: Botnet noise
+year: 2026
+timezone: Asia/Jakarta
+sources:
+  - {file: access.log, log_source: nginx, target: web-server-01}
+  - {file: auth.log,   log_source: auth,  target: web-server-01}
+```
+
+- **Path validation.** `file` must be a plain file name inside the scenario folder (no separators, no `..`, not absolute). Output is written only under `data/output/<scenario_id>/`.
+
+### 6.7 Output
+
+- Brief §11 applies, plus `skipped_lines` and `summary.total_skipped_lines` (D7). `metadata.timestamp_timezone` is `"UTC"`.
+- The file is written atomically: a temporary file in the same folder, then `os.replace`.
+- Determinism:
+  - JSON is written with sorted keys.
+  - Actors are sorted by risk score descending, then by IP numerically.
+  - Findings and the timeline are sorted by (`timestamp`, `event_id` / `finding_id`).
+  - Two runs must be identical apart from `generated_at`, and a test checks this.
+
+## 7. Known limitations (to appear in README)
+
+- **Low-and-slow blind spot.** Activity below 5 failures per 300 s is not detected by TL-002 (Scenario 2 demonstrates it).
+- **Coincidental handoff.** In noisy internet-facing environments, unrelated actors (for example independent bots, one scanning and one probing SQLi on the same host within 10 minutes) can reach target + time + handoff = 70 and be grouped as a campaign. Scenario 1 avoids this by design. The weights are the brief's (§4B); revisiting them needs the owner's approval.
+- **IP-based actors.** Shared or NATed IPs merge different people; rotating IPs split one attacker.
+- **Strict parsing drops some evidence.** Malformed request lines, often sent by scanners, are parse errors in v1.
+- **Pattern-based detection.** Obfuscated SQL injection and slow brute force can evade the four rules.
+- **Synthetic data only**, generated for this project.
+
+## 8. Phase 1 plan (sessions of 1–3 hours)
+
+| Session | Scope | Verification |
+|---|---|---|
+| 1 | git init, `pyproject.toml`, venv, folder skeleton, `engine/models.py`, `engine/config.py` + `config/threatlens.yaml` | Install succeeds; tests for models and config pass |
+| 2 | Nginx parser | Valid and invalid sample lines give the expected events and parse errors |
+| 3 | auth.log parser + `scenario.yaml` loading | Same, including year rollover and hostname check |
+| 4 | Four rule files, `rule_loader.py` + validator | Four rules load; malformed YAML and unsafe regex are rejected with clear messages |
+| 5 | `detector.py`: matching, aggregation, findings + evidence, deduplication | Finding counts and `event_ids` match hand counts |
+| 6 | `risk_engine.py` + actor aggregation | Brief example (20 recon → 5) and the worked example in §6.4 |
+| 7 | `correlation_engine.py` | Three correlated actors vs unrelated actors vs out-of-window events |
+| 8 | `exporter.py`, `cli.py`, Scenario 1 data via `scripts/generate_scenarios.py` | Two runs give identical JSON apart from `generated_at` |
+| 9 | Phase 1 review (correctness, security, edge cases, false positives, evidence integrity) and fixes | Brief §19 Phase 1 acceptance criteria |
+
+- Each session ends with small tests that prove its code runs. The full suite (negative, regression, three scenarios) is Phase 2, as in the brief.
+- Each session ends with a commit. Nothing is pushed until the owner asks.
+
+## 9. Left to later phases
+
+- **Phase 2:** exact contents of Scenarios 2 and 3 and their expected-output fixtures.
+- **Phase 3:** dashboard layout and visual design, scenario index file, whether a relationship graph helps, replay clock implementation, how JSON is copied into `dashboard/public/`.
+- **Phase 4:** CI workflow details, GitHub Pages deployment, screenshots.
