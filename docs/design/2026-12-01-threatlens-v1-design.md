@@ -1,7 +1,7 @@
 # ThreatLens v1.0 — Design
 
 - **Date:** 2026-12-01
-- **Status:** Approved by the project owner on 2026-12-01 (Section 4 decisions D1–D5, D7). Items marked *(confirm)* extend an approved decision and are awaiting confirmation.
+- **Status:** Approved by the project owner on 2026-12-01: decisions D1–D8 and Section 6. Two follow-ups (TL-004 `mitre_tactic`/`attack_stage` are `null`; duplicates do not count toward aggregation) were confirmed the same day.
 - **Source brief:** [`docs/PROJECT_BRIEF.md`](../PROJECT_BRIEF.md). This document does not replace the brief. Where it differs, Section 4 states the change and the reason. Where the brief is silent, Section 5 states the decision taken.
 
 ---
@@ -59,7 +59,7 @@ Each change below was proposed with its reason and approved by the project owner
 | D2 | §11 | `data/output/analysis_output.json` | `data/output/<scenario_id>/analysis_output.json` | Phase 3 requires selecting among three scenarios (§19). The file name stays `analysis_output.json`. |
 | D3 | §4A | "Capped accumulation" (cap not defined) | Each (actor, rule) pair contributes risk points for at most `max_windows_per_rule` deduplication windows; default **3**, set in `config/threatlens.yaml` | Without a cap, one scanner active for an hour reaches CRITICAL from reconnaissance alone (12 windows × 5 points = 60). The brief's example (20 recon requests in one window → 5 points) is unchanged. |
 | D4 | §13 | Scenario 2: failures spread over minutes, and aggregation triggers brute force | Scenario 2 has **two** brute-force actors: one fast enough to trigger TL-002, one truly slow that does not trigger it. The slow one is documented as a blind spot. | TL-002 requires 5 failures in 300 s. Truly low-and-slow activity (for example one attempt every 4 minutes) never meets that threshold. Showing this honestly is better than a scenario name that contradicts the rule. |
-| D5 | §7 | Every rule has `mitre_tactic` and `mitre_technique` | Both may be `null`, with a required `mitre_note` explaining why. TL-004 uses `null` for both. *(confirm: TL-004 `mitre_tactic` and `attack_stage` are also `null`, not only `mitre_technique`.)* | A tool User-Agent is evidence of tooling, not of one technique: most listed tools are scanners, but `sqlmap` is exploitation tooling. The technique comes from co-occurring findings (for example TL-003). A `null` `attack_stage` keeps TL-004 out of kill-chain handoff, so a User-Agent alone cannot link two actors. |
+| D5 | §7 | Every rule has `mitre_tactic` and `mitre_technique` | Both may be `null`, with a required `mitre_note` explaining why. TL-004 uses `null` for `mitre_tactic`, `mitre_technique` and `attack_stage` (follow-up confirmed 2026-12-01). | A tool User-Agent is evidence of tooling, not of one technique: most listed tools are scanners, but `sqlmap` is exploitation tooling. The technique comes from co-occurring findings (for example TL-003). A `null` `attack_stage` keeps TL-004 out of kill-chain handoff, so a User-Agent alone cannot link two actors. |
 | D6 | §7 | Rule fields listed | Additional rule fields: `mitre_note`, `description`, `rationale`, `limitations`, `false_positives`, and optional `aggregation` | §7 requires each rule to document why it exists, its limits and its false positives. Keeping that next to the detection logic stops the two drifting apart. `docs/DETECTION_RULES.md` summarises it. |
 | D7 | §11 | `parse_errors` only | Adds `skipped_lines` and `summary.total_skipped_lines` | A real `auth.log` is mostly lines from other programs (CRON, systemd) or unsupported sshd messages. Those lines are valid, just out of scope; counting them as parse errors would hide real errors. |
 | D8 | §5 | Directory structure | Adds `engine/config.py`, `engine/yaml_utils.py`, `config/threatlens.yaml`, `scripts/generate_scenarios.py`, `docs/PROJECT_BRIEF.md`, `docs/design/` | All thresholds must be configurable (§4A, coding standards). `config.py` loads both the engine settings and each `scenario.yaml` (`load_scenario`), because both are configuration and share the same strict validation helpers. `yaml_utils.py` is the one strict YAML loader shared by config, scenario and rule loading: `safe_load` semantics plus rejection of duplicate keys, which PyYAML otherwise resolves silently by keeping the last value. §13 asks for a generator but gives no location; it is not part of the engine, so it goes under `scripts/`. |
@@ -81,7 +81,7 @@ Every source line becomes one `NormalizedEvent` (brief §6) with these additiona
 | `duplicate_of` | `event_id` of the first earlier line in the same file with the same `raw_sha256`, else `null`. |
 
 - **`event_id`** = `evt-` + the first 16 hex characters of SHA-256 over `scenario_id`, `source_file`, `line_number` and the raw line. It is stable across runs, and two identical lines still get distinct IDs; `raw_sha256` shows that they are duplicates.
-- **Duplicates** are kept as events and as evidence, but they are **not counted** toward aggregation thresholds, so a log line delivered twice cannot manufacture a brute force. *(confirm)*
+- **Duplicates** are kept as events and as evidence, but they are **not counted** toward aggregation thresholds, so a log line delivered twice cannot manufacture a brute force (follow-up confirmed 2026-12-01).
 - **`payload_signature`** = SHA-256 of the decoded query string, lowercased, for HTTP requests that have a query; `null` otherwise. It is used only for events that belong to findings (§6.5), so ordinary shared queries such as `?page=1` cannot link actors.
 - `raw_log` is never modified. The dashboard renders it as text, never as HTML.
 
@@ -160,7 +160,7 @@ false_positives: [...]
 detection:
   condition: any         # any | all
   matchers:
-    - field: path
+    - field: decoded_target
       operator: startswith   # equals | contains | regex | startswith | endswith
       values: [/admin, /backup, /wp-login, /phpmyadmin, /.env]
       case_sensitive: false  # default false
@@ -172,13 +172,31 @@ aggregation:             # optional
 
 | ID | Title | Severity | Points | Source | Tactic / Technique | Stage | Logic |
 |---|---|---|---|---|---|---|---|
-| TL-001 | Sensitive endpoint reconnaissance | LOW | 5 | nginx | TA0043 / T1595 | reconnaissance | `path` starts with a sensitive prefix |
+| TL-001 | Sensitive endpoint reconnaissance | LOW | 5 | nginx | TA0043 / T1595 | reconnaissance | `decoded_target` starts with a sensitive prefix (decoding catches `/%61dmin`) |
 | TL-002 | SSH brute force | HIGH | 15 | auth | TA0006 / T1110 | initial_access | ≥ 5 `auth_failure` from one IP within 300 s |
 | TL-003 | SQL injection pattern | HIGH | 30 | nginx | TA0001 / T1190 | exploitation | regex on `decoded_target`: `UNION SELECT`, `OR 1=1`, `SLEEP(`, `BENCHMARK(`, `information_schema` |
 | TL-004 | Offensive tool User-Agent | MEDIUM | 10 | nginx | `null` / `null` + note | `null` | `user_agent` contains `sqlmap`, `nikto`, `nmap`, `masscan`, `zgrab`, `gobuster`, `dirbuster` |
 
 - **Two labels on TL-002.** `attack_stage: initial_access` is ThreatLens's kill-chain label. `mitre_tactic: TA0006` (Credential Access) is the ATT&CK tactic. Both are intentional and documented.
-- **Validator.** YAML is loaded with `yaml.safe_load`. The validator checks required fields, enums, positive `risk_points`, operator names, and that `attack_stage` is in `kill_chain_order` or `null`. Duplicate rule IDs are rejected. Regexes must compile, stay under `limits.max_rule_pattern_length`, and contain no nested quantifiers such as `(a+)+`. Python 3.11 `re` has no timeout; together with the line-length limit, these checks are the defence against catastrophic backtracking. No third-party regex library is added.
+- **Files.**
+  - One rule per `rules/*.yaml` file. Only the `.yaml` extension is read, in file-name order, and at least one file is required. Rules are sorted by ID.
+  - **Rule snapshot.** `source_text` (the file exactly as loaded) and `source_sha256` are attached to every finding.
+  - **Ruleset version.** `rs-` + the first 12 hex characters of SHA-256 over `<file name>\x1f<file sha256>\n` for each file. Any edit to any rule changes it.
+- **Validator.** YAML goes through the strict safe loader (§D8). It checks:
+  - Every key: unknown keys are errors; `aggregation` is optional.
+  - `id` matches `TL-\d{3}`, IDs are unique across files, and `risk_points` is 1–100.
+  - `mitre_tactic` matches `TA\d{4}` and `mitre_technique` matches `T\d{4}(\.\d{3})?`. A technique requires a tactic. `mitre_note` is required when either is `null`, and optional otherwise (TL-002 uses it to explain its two labels).
+  - `attack_stage` is in `kill_chain_order` or `null`.
+  - **Matcher fields** must exist for the rule's log source, so a typo or an always-null field cannot silently disable a rule:
+    - nginx: `event_type`, `source_ip`, `target`, `method`, `path`, `query`, `decoded_target`, `status_code`, `user_agent`, `username`
+    - auth: `event_type`, `source_ip`, `target`, `username`
+  - Values are non-empty strings no longer than `limits.max_rule_pattern_length`.
+  - `aggregation.group_by` must be `source_ip` in v1, because findings belong to one actor. `count` is at least 2.
+- **Regex safety.** Python 3.11 `re` has no timeout. Each regex is parsed with CPython's own regex parser (`re._parser`) and its structure is walked. Two shapes are refused:
+  - A repeat that can run more than once and contains an unbounded repeat (`(a+)+`, `(\s+select)+`, `(a|b+)*`).
+  - Backreferences and conditional groups.
+
+  Together with the line-length limit, this is the defence against catastrophic backtracking. No third-party regex library is added. The shipped TL-003 patterns were checked against adversarial 8 KB inputs: under 1 ms for all five.
 - **Matching.** String operators are case-insensitive unless `case_sensitive: true` is set. A matcher on a `null` field never matches.
 
 ### 6.4 Findings, deduplication, risk and alerts

@@ -6,6 +6,8 @@ Every component exchanges data through the types defined here:
 - ``NormalizedEvent`` is one raw log line after parsing. All log formats map to it.
 - ``ParseError`` records a line that was rejected; ``SkippedLine`` records a valid
   line that is out of scope (for example a CRON entry in auth.log).
+- ``DetectionRule`` (with ``Matcher`` and ``Aggregation``) is one validated YAML rule;
+  ``RuleSet`` is all loaded rules plus their version.
 
 Finding, Actor and Campaign models are added in later sessions together with the
 code that creates them.
@@ -15,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import ipaddress
+import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from enum import StrEnum
@@ -157,3 +160,81 @@ class SkippedLine:
     source_file: str
     line_number: int
     reason: str
+
+
+class MatchOperator(StrEnum):
+    """How a matcher compares an event field with its values."""
+
+    EQUALS = "equals"
+    CONTAINS = "contains"
+    REGEX = "regex"
+    STARTSWITH = "startswith"
+    ENDSWITH = "endswith"
+
+
+class MatchCondition(StrEnum):
+    """Whether any or all matchers of a rule must match."""
+
+    ANY = "any"
+    ALL = "all"
+
+
+@dataclass(frozen=True, slots=True)
+class Matcher:
+    """One condition of a rule: ``field`` compared with ``values`` using ``operator``.
+
+    A matcher matches when the field matches at least one of its values.
+    ``patterns`` holds the compiled regexes for ``REGEX`` matchers and is empty otherwise.
+    """
+
+    field: str
+    operator: MatchOperator
+    values: tuple[str, ...]
+    case_sensitive: bool
+    patterns: tuple[re.Pattern[str], ...]
+
+
+@dataclass(frozen=True, slots=True)
+class Aggregation:
+    """Threshold rule: at least ``count`` matching events per ``group_by`` value within ``timeframe_seconds``."""
+
+    group_by: str
+    count: int
+    timeframe_seconds: int
+
+
+@dataclass(frozen=True, slots=True)
+class DetectionRule:
+    """A validated detection rule loaded from one YAML file.
+
+    ``source_text`` is the rule file exactly as loaded and ``source_sha256`` its hash:
+    together they are the rule snapshot attached to every finding the rule produces.
+    """
+
+    rule_id: str
+    title: str
+    severity: Severity
+    risk_points: int
+    log_source: LogSource
+    mitre_tactic: str | None
+    mitre_technique: str | None
+    mitre_note: str | None
+    attack_stage: str | None
+    description: str
+    rationale: str
+    limitations: str
+    false_positives: tuple[str, ...]
+    condition: MatchCondition
+    matchers: tuple[Matcher, ...]
+    aggregation: Aggregation | None
+    source_file: str
+    source_text: str
+    source_sha256: str
+
+
+@dataclass(frozen=True, slots=True)
+class RuleSet:
+    """All loaded rules, sorted by ``rule_id``, and a version derived from the rule files."""
+
+    rules: tuple[DetectionRule, ...]
+    version: str

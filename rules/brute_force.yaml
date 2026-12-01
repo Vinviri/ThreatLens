@@ -1,0 +1,46 @@
+id: TL-002
+title: SSH brute force
+severity: HIGH
+risk_points: 15
+log_source: auth
+mitre_tactic: TA0006          # Credential Access
+mitre_technique: T1110        # Brute Force
+mitre_note: >-
+  The ATT&CK tactic of brute force is Credential Access. attack_stage is
+  initial_access because ThreatLens's kill chain places password guessing at
+  the step where an attacker tries to get onto the host.
+attack_stage: initial_access
+
+description: >-
+  Five or more failed SSH password attempts from one source IP within
+  300 seconds.
+
+rationale: >-
+  A person rarely mistypes a password five times in five minutes. Bursts of
+  failures from one address are the typical signature of password-guessing
+  tools such as Hydra and of credential-stuffing bots.
+
+limitations: >-
+  Counts "Failed password" lines only; "Invalid user" lines are a separate
+  event type, so one attempt is never counted twice. Guessing slower than
+  5 attempts per 300 seconds (low and slow) is not detected; scenario 2 shows
+  this blind spot. Guessing spread over many IPs, each below the threshold, is
+  missed too. Public-key and other authentication failures are not counted.
+  Duplicate log lines are kept as evidence but never counted.
+
+false_positives:
+  - A user or script retrying in a loop with a wrong saved password.
+  - Many users behind one NAT address mistyping passwords at the same time.
+  - Authorised penetration tests or password audits.
+
+detection:
+  condition: any
+  matchers:
+    - field: event_type
+      operator: equals
+      values: [auth_failure]
+
+aggregation:
+  group_by: source_ip
+  count: 5
+  timeframe_seconds: 300

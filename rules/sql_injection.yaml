@@ -1,0 +1,41 @@
+id: TL-003
+title: SQL injection pattern in request
+severity: HIGH
+risk_points: 30
+log_source: nginx
+mitre_tactic: TA0001          # Initial Access
+mitre_technique: T1190        # Exploit Public-Facing Application
+mitre_note: null
+attack_stage: exploitation
+
+description: >-
+  The decoded request path or query contains a common SQL injection pattern.
+
+rationale: >-
+  UNION-based data extraction, boolean tautologies, time delays and schema
+  enumeration are the building blocks of most SQL injection attempts and of
+  tools such as sqlmap. They rarely appear in legitimate URLs.
+
+limitations: >-
+  Inspects the URL only (after up to two rounds of percent-decoding), not
+  request bodies, headers or cookies, so injection sent in a POST body is
+  invisible in an access log. Comment-split keywords (UNION/**/SELECT),
+  CHAR() encoding, other tautologies (OR 2=2, OR TRUE) and database-specific
+  syntax can evade these patterns. A match shows an attempt, not a successful
+  exploitation.
+
+false_positives:
+  - Sites where users legitimately type SQL into a search box, such as a database tutorial.
+  - Security scanners run by the site owner.
+
+detection:
+  condition: any
+  matchers:
+    - field: decoded_target
+      operator: regex
+      values:
+        - '\bunion\s+(?:all\s+)?select\b'                 # UNION SELECT data extraction
+        - '\bor\s+[''"]?1[''"]?\s*=\s*[''"]?1\b'          # OR 1=1 / OR '1'='1' tautology
+        - '\b(?:pg_)?sleep\s*\(\s*\d'                     # SLEEP(5) / pg_sleep(5) time delay
+        - '\bbenchmark\s*\(\s*\d'                         # BENCHMARK(n, ...) time delay
+        - '\binformation_schema\b'                        # schema enumeration

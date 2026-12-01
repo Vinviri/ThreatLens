@@ -1,0 +1,38 @@
+id: TL-004
+title: Offensive tool User-Agent
+severity: MEDIUM
+risk_points: 10
+log_source: nginx
+mitre_tactic: null
+mitre_technique: null
+mitre_note: >-
+  A User-Agent identifies tooling, not a technique: most listed tools are
+  scanners, while sqlmap is exploitation tooling. No ATT&CK technique is
+  assigned from the User-Agent alone; the technique comes from findings such
+  as TL-001 or TL-003 on the same requests. attack_stage is null so that a
+  User-Agent alone can never create a kill-chain handoff between actors.
+attack_stage: null
+
+description: >-
+  The User-Agent header names a well-known scanning or exploitation tool.
+
+rationale: >-
+  Many offensive tools announce themselves in their default User-Agent. A
+  match shows that automated, attack-oriented tooling is pointed at the server.
+
+limitations: >-
+  The client chooses its User-Agent, so any tool can change or randomise it,
+  and the absence of a match proves nothing. Only the seven listed tool names
+  are checked, as case-insensitive substrings.
+
+false_positives:
+  - Authorised vulnerability scans or penetration tests.
+  - The site owner's own monitoring or asset inventory using nmap or masscan.
+  - Unrelated User-Agents that happen to contain one of the names.
+
+detection:
+  condition: any
+  matchers:
+    - field: user_agent
+      operator: contains
+      values: [sqlmap, nikto, nmap, masscan, zgrab, gobuster, dirbuster]
