@@ -23,7 +23,6 @@ signatures, never other activity of the actors.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from datetime import datetime
 from typing import Sequence
 
 from engine.config import CorrelationConfig, classify_level
@@ -34,6 +33,7 @@ from engine.models import (
     CorrelationEvidence,
     CorrelationEvidenceType,
     Finding,
+    format_utc,
     ip_sort_key,
     sha256_hex,
 )
@@ -145,8 +145,8 @@ def _pair_evidence(finding_a: Finding, finding_b: Finding, config: CorrelationCo
         earlier, later = handoff
         evidence.append(CorrelationEvidence(
             CorrelationEvidenceType.KILL_CHAIN_HANDOFF, weights.kill_chain_handoff,
-            f"{earlier.source_ip} {earlier.attack_stage} ({earlier.rule_id}, from {_iso(earlier.first_seen)}) "
-            f"followed by {later.source_ip} {later.attack_stage} ({later.rule_id}, from {_iso(later.first_seen)}).",
+            f"{earlier.source_ip} {earlier.attack_stage} ({earlier.rule_id}, from {format_utc(earlier.first_seen)}) "
+            f"followed by {later.source_ip} {later.attack_stage} ({later.rule_id}, from {format_utc(later.first_seen)}).",
         ))
 
     shared = sorted(set(finding_a.payload_signatures) & set(finding_b.payload_signatures))
@@ -271,6 +271,3 @@ def _build_campaign(
 def _edge_order(edge: CorrelationEdge) -> tuple[tuple[int, int], tuple[int, int]]:
     return ip_sort_key(edge.ip_a), ip_sort_key(edge.ip_b)
 
-
-def _iso(moment: datetime) -> str:
-    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")

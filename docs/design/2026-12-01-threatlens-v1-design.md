@@ -350,6 +350,7 @@ sources:
   - `file` must be a plain file name inside the scenario folder: `[A-Za-z0-9][A-Za-z0-9._-]{0,127}`, no `..`, no separators, not absolute.
   - Windows device names (`NUL`, `CON`, `COM1`, … with or without an extension) are refused.
   - A file may be listed only once, compared case-insensitively because Windows file names are.
+  - At parse time, a log file that is a symbolic link, or that resolves outside the scenario folder, is refused with `LogFileError` (added in the Phase 1 review).
   - Output is written only under `data/output/<scenario_id>/`.
 
 ### 6.7 Output
@@ -423,6 +424,8 @@ threatlens analyze --scenario DIR [--config FILE] [--rules DIR] [--output DIR]
 - **IP-based actors.** Shared or NATed IPs merge different people; rotating IPs split one attacker.
 - **Strict parsing drops some evidence.** Malformed request lines, often sent by scanners, are parse errors in v1.
 - **Pattern-based detection.** Obfuscated SQL injection and slow brute force can evade the four rules.
+- **Shared trivial queries.** A finding carries the payload signature of *every* query string in its evidence. Two actors whose recon requests happen to share a trivial query (for example `?lang=en` on `/admin`) would gain the 40-point payload evidence. The v1 scenarios contain no such case. A Phase 2 false-positive test will decide whether signatures should be limited to payload-bearing rules.
+- **Output size.** Every event appears in `events`, in its actor's timeline and in the global timeline, so the JSON grows by about 1.5 KB per log line. The Phase 1 review measured 110,000 lines → 166 MB. That is fine for the scenarios (under 1 MB), but a Phase 4 performance item before larger inputs.
 - **Synthetic data only**, generated for this project.
 
 ## 8. Phase 1 plan (sessions of 1–3 hours)

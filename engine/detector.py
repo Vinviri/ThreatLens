@@ -30,6 +30,7 @@ from engine.models import (
     MatchOperator,
     NormalizedEvent,
     RuleSet,
+    format_utc,
     sha256_hex,
 )
 
@@ -248,13 +249,13 @@ def _detection_reason(
     if rule.aggregation is None:
         return (
             f"{_count(total, 'event')} from {source_ip} matched {rule.rule_id} ({matched}) "
-            f"within one {window_seconds} s deduplication window starting {_iso(window.detected_at)}."
+            f"within one {window_seconds} s deduplication window starting {format_utc(window.detected_at)}."
         )
     duplicates = sum(1 for event in events if event.duplicate_of is not None)
     reason = (
         f"{_count(window.threshold_count or 0, 'event')} matching {rule.rule_id} ({matched}) from {source_ip} "
         f"within {window.threshold_span_seconds:g} s reached the threshold of {rule.aggregation.count} "
-        f"in {rule.aggregation.timeframe_seconds} s at {_iso(window.detected_at)}. "
+        f"in {rule.aggregation.timeframe_seconds} s at {format_utc(window.detected_at)}. "
         f"{_count(total, 'event')} attached as evidence in the {window_seconds} s deduplication window"
     )
     if duplicates:
@@ -266,9 +267,6 @@ def _detection_reason(
 def _seconds_between(earlier: datetime, later: datetime) -> float:
     return (later - earlier).total_seconds()
 
-
-def _iso(moment: datetime) -> str:
-    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _count(number: int, noun: str) -> str:

@@ -402,7 +402,7 @@ def parse_scenario_sources(scenario: ScenarioConfig, limits: LimitsConfig) -> Pa
     results: list[ParseResult] = []
     for spec in scenario.sources:
         context = SourceContext(scenario.scenario_id, spec.file, spec.target)
-        path = scenario.directory / spec.file
+        path = _scenario_file_path(scenario.directory, spec.file)
         if spec.log_source is LogSource.NGINX:
             results.append(parse_nginx_file(path, context, limits))
         elif spec.log_source is LogSource.AUTH:
@@ -414,6 +414,20 @@ def parse_scenario_sources(scenario: ScenarioConfig, limits: LimitsConfig) -> Pa
         parse_errors=tuple(error for result in results for error in result.parse_errors),
         skipped_lines=tuple(line for result in results for line in result.skipped_lines),
     )
+
+
+def _scenario_file_path(directory: Path, file_name: str) -> Path:
+    """Return the path of a scenario log file, refusing links and anything outside the folder.
+
+    scenario.yaml already allows only plain file names; this also stops a symbolic link
+    inside the scenario folder from pointing the engine at a file elsewhere.
+    """
+    path = directory / file_name
+    if path.is_symlink():
+        raise LogFileError(f"log file {path} is a symbolic link; scenario files must be regular files")
+    if path.exists() and not path.resolve().is_relative_to(directory.resolve()):
+        raise LogFileError(f"log file {path} resolves outside the scenario folder")
+    return path
 
 
 # --------------------------------------------------------------------------- field helpers

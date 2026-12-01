@@ -29,7 +29,7 @@ from engine import __version__
 from engine.config import ScenarioConfig, ThreatLensConfig
 from engine.correlation_engine import CorrelationResult
 from engine.detector import DetectionResult
-from engine.models import Finding, RuleSet, Status, TimelineEntryType
+from engine.models import Finding, RuleSet, Status, TimelineEntryType, format_utc
 from engine.parsers import ParseResult
 from engine.risk_engine import RiskAssessment
 
@@ -181,13 +181,11 @@ def _jsonable(value: Any) -> Any:
 
 
 def _iso(moment: datetime) -> str:
-    """UTC datetime as ``YYYY-MM-DDTHH:MM:SSZ`` (with microseconds only if present)."""
-    if moment.tzinfo is None or moment.utcoffset() != timedelta(0):
-        raise ExportError(f"datetime {moment!r} is not in UTC")
-    text = moment.strftime("%Y-%m-%dT%H:%M:%S")
-    if moment.microsecond:
-        text += f".{moment.microsecond:06d}"
-    return text + "Z"
+    """UTC datetime as ``YYYY-MM-DDTHH:MM:SSZ``; a non-UTC value is an export error."""
+    try:
+        return format_utc(moment)
+    except ValueError as exc:
+        raise ExportError(str(exc)) from exc
 
 
 # --------------------------------------------------------------------------- writing

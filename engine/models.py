@@ -105,6 +105,20 @@ def ip_sort_key(ip: str) -> tuple[int, int]:
     return address.version, int(address)
 
 
+def format_utc(moment: datetime) -> str:
+    """Format a UTC datetime as ``YYYY-MM-DDTHH:MM:SSZ`` (microseconds only when present).
+
+    Raises ``ValueError`` for naive or non-UTC datetimes, so a timezone mistake cannot
+    silently reach the output.
+    """
+    if moment.tzinfo is None or moment.utcoffset() != timedelta(0):
+        raise ValueError(f"datetime {moment!r} is not in UTC")
+    text = moment.strftime("%Y-%m-%dT%H:%M:%S")
+    if moment.microsecond:
+        text += f".{moment.microsecond:06d}"
+    return text + "Z"
+
+
 @dataclass(frozen=True, slots=True)
 class NormalizedEvent:
     """One raw log line in the common ThreatLens event schema.
