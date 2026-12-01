@@ -1,0 +1,41 @@
+# Expected results for Scenario 2 (low and slow), derived by hand from the scenario
+# design (docs/design/2026-12-01-phase2-plan.md, session P2-1). Local times are
+# Asia/Jakarta (UTC+7): 01:05 local = 18:05 UTC on the previous day.
+#
+# 203.0.113.50, steady guesser:
+#   recon 01:05:00-01:05:40 with Nikto       -> TL-001 (3 events) + TL-004 (3 events)
+#   burst 1, failures every 50 s from 01:10   -> TL-002 at the 5th failure (01:13:20),
+#                                                 3 later failures join: 8 events
+#   burst 2, failures every 50 s from 01:30   -> TL-002 at 01:33:20, 6 events
+#   score 5 + 10 + 15 + 15 = 45 (HIGH); TL-002 are ALERT (severity), the rest OBSERVED
+# 198.51.100.77, low and slow: 15 failures 240 s apart -> never 5 in 300 s -> no finding
+
+summary:
+  total_findings: 4
+  total_alerts: 2
+  total_campaigns: 0
+  total_parse_errors: 0
+
+findings:
+  - {rule_id: TL-001, source_ip: 203.0.113.50, timestamp: "2026-12-01T18:05:00Z", events: 3, score_contribution: 5, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-004, source_ip: 203.0.113.50, timestamp: "2026-12-01T18:05:00Z", events: 3, score_contribution: 10, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-002, source_ip: 203.0.113.50, timestamp: "2026-12-01T18:13:20Z", events: 8, score_contribution: 15, status: ALERT, alert_reason: severity}
+  - {rule_id: TL-002, source_ip: 203.0.113.50, timestamp: "2026-12-01T18:33:20Z", events: 6, score_contribution: 15, status: ALERT, alert_reason: severity}
+
+actors:
+  203.0.113.50:
+    risk_score: 45
+    risk_level: HIGH
+    status: ALERT
+    findings: 4
+    event_counts: {auth_failure: 14, auth_invalid_user: 12, http_request: 3}
+  198.51.100.77:                 # the documented TL-002 blind spot
+    risk_score: 0
+    risk_level: LOW
+    status: OBSERVED
+    findings: 0
+    event_counts: {auth_failure: 15, auth_invalid_user: 10}
+  198.51.100.40: {risk_score: 0, risk_level: LOW, status: OBSERVED, findings: 0, event_counts: {auth_failure: 1, auth_success: 1}}
+  192.0.2.60: {risk_score: 0, risk_level: LOW, status: OBSERVED, findings: 0, event_counts: {auth_success: 1}}
+
+campaigns: []

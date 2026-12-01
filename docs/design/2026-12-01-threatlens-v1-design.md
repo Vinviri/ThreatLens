@@ -417,6 +417,27 @@ threatlens analyze --scenario DIR [--config FILE] [--rules DIR] [--output DIR]
 - 15 actors, with the highest score 15;
 - 7 correlation edges, all 35 (POSSIBLE): same target and time only, with no handoff, because bots only do reconnaissance or carry a stage-less User-Agent. This gives **0 campaigns**.
 
+### 6.9 Scenario 2 — Low and slow
+
+Seed 2026; 2026-12-02 01:00–02:00 Asia/Jakarta; target `web-server-01`. This implements D4. The attackers' times are exact (no jitter), so every expected value below was derived by hand before the generator was written. The engine matched it on the first run.
+
+| Actor | Activity | Expected |
+|---|---|---|
+| 203.0.113.50 (steady guesser) | Nikto recon 01:05:00–01:05:40 (`/.env`, `/wp-login.php`, `/phpmyadmin/`). SSH burst 1: a failure every 50 s from 01:10:00, 8 users. Burst 2: from 01:30:00, 6 users. Non-root guesses also log `Invalid user`. | TL-001 (3 events, +5) and TL-004 (3, +10), both OBSERVED. TL-002 at 01:13:20 (the 5th failure, with 3 later failures joining, 8 events, +15) and TL-002 at 01:33:20 (6 events, +15), both ALERT (`severity`). **45, HIGH, ALERT.** |
+| 198.51.100.77 (low and slow) | 15 failures, one every 240 s from 01:00:30 to 01:56:30, users `root, admin, test` | **No finding, 0, OBSERVED.** No 300 s window holds more than 2 failures: the documented TL-002 blind spot. |
+| 198.51.100.40, 192.0.2.60 | One typo then a login; a publickey login | No findings |
+| 198.51.100.30–34 | Night-time browsing | No findings |
+
+**Result:**
+
+- 98 events, 0 parse errors, 5 skipped lines;
+- 4 findings and 2 alerts;
+- 9 actors and 0 campaigns (only one actor has findings).
+
+The score breakdown shows how the attacker escalated: TL-001 5, TL-004 10, TL-002 30.
+
+**Expected-output files.** Starting in Phase 2, each scenario's expected results are written by hand in `tests/fixtures/expected/<scenario_id>.yaml`: findings, the actors that matter for the story, and campaigns. `tests/integration/test_expected_outputs.py` checks that the generator reproduces the committed data and that the engine's results equal the file.
+
 ## 7. Known limitations (to appear in README)
 
 - **Low-and-slow blind spot.** Activity below 5 failures per 300 s is not detected by TL-002 (Scenario 2 demonstrates it).

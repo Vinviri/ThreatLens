@@ -1,0 +1,13 @@
+scenario_id: scenario_2_low_and_slow
+title: Low and slow
+description: >-
+  One night-time hour on web-server-01. One attacker scans with Nikto, then guesses
+  SSH passwords in two bursts that are fast enough for TL-002. A second attacker
+  guesses one password every four minutes and stays below the threshold. Expected
+  result: four findings, two alerts, no campaign, and one undetected actor that
+  documents the TL-002 blind spot.
+year: 2026
+timezone: Asia/Jakarta
+sources:
+  - {file: access.log, log_source: nginx, target: web-server-01}
+  - {file: auth.log, log_source: auth, target: web-server-01}

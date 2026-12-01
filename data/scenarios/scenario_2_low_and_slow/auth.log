@@ -1,0 +1,59 @@
+Dec  2 01:00:00 web-server-01 CRON[6100]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  2 01:00:30 web-server-01 sshd[7300]: Failed password for root from 198.51.100.77 port 43000 ssh2
+Dec  2 01:04:30 web-server-01 sshd[7301]: Invalid user admin from 198.51.100.77 port 43001
+Dec  2 01:04:30 web-server-01 sshd[7301]: Failed password for invalid user admin from 198.51.100.77 port 43001 ssh2
+Dec  2 01:08:30 web-server-01 sshd[7302]: Invalid user test from 198.51.100.77 port 43002
+Dec  2 01:08:30 web-server-01 sshd[7302]: Failed password for invalid user test from 198.51.100.77 port 43002 ssh2
+Dec  2 01:10:00 web-server-01 sshd[7100]: Failed password for root from 203.0.113.50 port 40100 ssh2
+Dec  2 01:10:50 web-server-01 sshd[7101]: Invalid user admin from 203.0.113.50 port 40101
+Dec  2 01:10:50 web-server-01 sshd[7101]: Failed password for invalid user admin from 203.0.113.50 port 40101 ssh2
+Dec  2 01:11:40 web-server-01 sshd[7102]: Invalid user ubuntu from 203.0.113.50 port 40102
+Dec  2 01:11:40 web-server-01 sshd[7102]: Failed password for invalid user ubuntu from 203.0.113.50 port 40102 ssh2
+Dec  2 01:12:30 web-server-01 sshd[7103]: Invalid user test from 203.0.113.50 port 40103
+Dec  2 01:12:30 web-server-01 sshd[7103]: Failed password for invalid user test from 203.0.113.50 port 40103 ssh2
+Dec  2 01:12:30 web-server-01 sshd[7303]: Failed password for root from 198.51.100.77 port 43003 ssh2
+Dec  2 01:13:20 web-server-01 sshd[7104]: Invalid user oracle from 203.0.113.50 port 40104
+Dec  2 01:13:20 web-server-01 sshd[7104]: Failed password for invalid user oracle from 203.0.113.50 port 40104 ssh2
+Dec  2 01:14:10 web-server-01 sshd[7105]: Invalid user postgres from 203.0.113.50 port 40105
+Dec  2 01:14:10 web-server-01 sshd[7105]: Failed password for invalid user postgres from 203.0.113.50 port 40105 ssh2
+Dec  2 01:15:00 web-server-01 CRON[6109]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  2 01:15:00 web-server-01 sshd[7106]: Invalid user git from 203.0.113.50 port 40106
+Dec  2 01:15:00 web-server-01 sshd[7106]: Failed password for invalid user git from 203.0.113.50 port 40106 ssh2
+Dec  2 01:15:50 web-server-01 sshd[7107]: Invalid user pi from 203.0.113.50 port 40107
+Dec  2 01:15:50 web-server-01 sshd[7107]: Failed password for invalid user pi from 203.0.113.50 port 40107 ssh2
+Dec  2 01:16:30 web-server-01 sshd[7304]: Invalid user admin from 198.51.100.77 port 43004
+Dec  2 01:16:30 web-server-01 sshd[7304]: Failed password for invalid user admin from 198.51.100.77 port 43004 ssh2
+Dec  2 01:20:00 web-server-01 sshd[6201]: Accepted publickey for deploy from 192.0.2.60 port 50510 ssh2: ED25519 SHA256:q8Wm2Yt5Lp3Xc7Vn1Bz9Rk4Hs6Df0Ga2Jx8Ue5Oi3Ty
+Dec  2 01:20:01 web-server-01 systemd[1]: Started Session 41 of user deploy.
+Dec  2 01:20:30 web-server-01 sshd[7305]: Invalid user test from 198.51.100.77 port 43005
+Dec  2 01:20:30 web-server-01 sshd[7305]: Failed password for invalid user test from 198.51.100.77 port 43005 ssh2
+Dec  2 01:24:30 web-server-01 sshd[7306]: Failed password for root from 198.51.100.77 port 43006 ssh2
+Dec  2 01:28:30 web-server-01 sshd[7307]: Invalid user admin from 198.51.100.77 port 43007
+Dec  2 01:28:30 web-server-01 sshd[7307]: Failed password for invalid user admin from 198.51.100.77 port 43007 ssh2
+Dec  2 01:30:00 web-server-01 CRON[6118]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  2 01:30:00 web-server-01 sshd[7200]: Failed password for root from 203.0.113.50 port 40200 ssh2
+Dec  2 01:30:50 web-server-01 sshd[7201]: Invalid user admin from 203.0.113.50 port 40201
+Dec  2 01:30:50 web-server-01 sshd[7201]: Failed password for invalid user admin from 203.0.113.50 port 40201 ssh2
+Dec  2 01:31:40 web-server-01 sshd[7202]: Invalid user support from 203.0.113.50 port 40202
+Dec  2 01:31:40 web-server-01 sshd[7202]: Failed password for invalid user support from 203.0.113.50 port 40202 ssh2
+Dec  2 01:32:30 web-server-01 sshd[7203]: Invalid user user from 203.0.113.50 port 40203
+Dec  2 01:32:30 web-server-01 sshd[7203]: Failed password for invalid user user from 203.0.113.50 port 40203 ssh2
+Dec  2 01:32:30 web-server-01 sshd[7308]: Invalid user test from 198.51.100.77 port 43008
+Dec  2 01:32:30 web-server-01 sshd[7308]: Failed password for invalid user test from 198.51.100.77 port 43008 ssh2
+Dec  2 01:33:20 web-server-01 sshd[7204]: Invalid user guest from 203.0.113.50 port 40204
+Dec  2 01:33:20 web-server-01 sshd[7204]: Failed password for invalid user guest from 203.0.113.50 port 40204 ssh2
+Dec  2 01:34:10 web-server-01 sshd[7205]: Invalid user ftp from 203.0.113.50 port 40205
+Dec  2 01:34:10 web-server-01 sshd[7205]: Failed password for invalid user ftp from 203.0.113.50 port 40205 ssh2
+Dec  2 01:36:30 web-server-01 sshd[7309]: Failed password for root from 198.51.100.77 port 43009 ssh2
+Dec  2 01:40:00 web-server-01 sshd[6300]: Failed password for maria from 198.51.100.40 port 53311 ssh2
+Dec  2 01:40:20 web-server-01 sshd[6320]: Accepted password for maria from 198.51.100.40 port 53312 ssh2
+Dec  2 01:40:30 web-server-01 sshd[7310]: Invalid user admin from 198.51.100.77 port 43010
+Dec  2 01:40:30 web-server-01 sshd[7310]: Failed password for invalid user admin from 198.51.100.77 port 43010 ssh2
+Dec  2 01:44:30 web-server-01 sshd[7311]: Invalid user test from 198.51.100.77 port 43011
+Dec  2 01:44:30 web-server-01 sshd[7311]: Failed password for invalid user test from 198.51.100.77 port 43011 ssh2
+Dec  2 01:45:00 web-server-01 CRON[6127]: pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)
+Dec  2 01:48:30 web-server-01 sshd[7312]: Failed password for root from 198.51.100.77 port 43012 ssh2
+Dec  2 01:52:30 web-server-01 sshd[7313]: Invalid user admin from 198.51.100.77 port 43013
+Dec  2 01:52:30 web-server-01 sshd[7313]: Failed password for invalid user admin from 198.51.100.77 port 43013 ssh2
+Dec  2 01:56:30 web-server-01 sshd[7314]: Invalid user test from 198.51.100.77 port 43014
+Dec  2 01:56:30 web-server-01 sshd[7314]: Failed password for invalid user test from 198.51.100.77 port 43014 ssh2

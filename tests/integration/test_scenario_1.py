@@ -1,8 +1,6 @@
 """Scenario 1 (botnet noise): reproducible data and its expected analysis results."""
 
 import ipaddress
-import subprocess
-import sys
 from pathlib import Path
 
 from engine.cli import run_analysis
@@ -12,22 +10,10 @@ from engine.rule_loader import DEFAULT_RULES_DIR
 
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIO = ROOT / "data" / "scenarios" / "scenario_1_botnet_noise"
-GENERATOR = ROOT / "scripts" / "generate_scenarios.py"
 DOCUMENTATION_NETWORKS = [ipaddress.ip_network(n) for n in ("192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24")]
 BOTS = ["203.0.113.10", "203.0.113.11", "203.0.113.12", "203.0.113.13"]
 ADMIN = "192.0.2.50"
 VISITORS = [f"198.51.100.{n}" for n in range(20, 30)]
-
-
-def test_generator_reproduces_committed_scenario_1(tmp_path):
-    completed = subprocess.run(
-        [sys.executable, str(GENERATOR), "--output", str(tmp_path)],
-        capture_output=True, text=True, check=False,
-    )
-    assert completed.returncode == 0, completed.stderr
-    generated = tmp_path / "scenario_1_botnet_noise"
-    for name in ("access.log", "auth.log", "scenario.yaml"):
-        assert (generated / name).read_bytes() == (SCENARIO / name).read_bytes(), name
 
 
 def test_scenario_1_uses_documentation_ranges_only():

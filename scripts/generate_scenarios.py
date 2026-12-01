@@ -173,9 +173,100 @@ def build_scenario_1() -> ScenarioFiles:
     return files
 
 
+# --------------------------------------------------------------------------- scenario 2
+
+
+SCENARIO_2_YAML = """\
+scenario_id: scenario_2_low_and_slow
+title: Low and slow
+description: >-
+  One night-time hour on web-server-01. One attacker scans with Nikto, then guesses
+  SSH passwords in two bursts that are fast enough for TL-002. A second attacker
+  guesses one password every four minutes and stays below the threshold. Expected
+  result: four findings, two alerts, no campaign, and one undetected actor that
+  documents the TL-002 blind spot.
+year: 2026
+timezone: Asia/Jakarta
+sources:
+  - {file: access.log, log_source: nginx, target: web-server-01}
+  - {file: auth.log, log_source: auth, target: web-server-01}
+"""
+
+NIKTO_AGENT = "Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000003)"
+
+
+def add_ssh_guesses(files: ScenarioFiles, ip: str, first: datetime, users: list[str], interval: int,
+                    pid_base: int, port_base: int) -> None:
+    """Failed SSH password attempts at exact intervals.
+
+    Like real sshd, a guess for a user that does not exist (anything but root here)
+    first logs ``Invalid user``, then ``Failed password for invalid user`` in the same second.
+    """
+    for attempt, user in enumerate(users):
+        moment = first + timedelta(seconds=attempt * interval)
+        pid, port = pid_base + attempt, port_base + attempt
+        if user == "root":
+            files.add_auth(moment, syslog_line(moment, "sshd", pid, f"Failed password for root from {ip} port {port} ssh2"))
+        else:
+            files.add_auth(moment, syslog_line(moment, "sshd", pid, f"Invalid user {user} from {ip} port {port}"))
+            files.add_auth(moment, syslog_line(
+                moment, "sshd", pid, f"Failed password for invalid user {user} from {ip} port {port} ssh2"))
+
+
+def build_scenario_2() -> ScenarioFiles:
+    """Low and slow: a steady guesser that TL-002 catches and a slow one that it misses."""
+    rng = random.Random(2026)
+    start = datetime(2026, 12, 2, 1, 0, 0, tzinfo=LOCAL_TZ)
+    files = ScenarioFiles("scenario_2_low_and_slow", SCENARIO_2_YAML)
+
+    # A few night-time visitors.
+    for index in range(5):
+        ip = f"198.51.100.{30 + index}"
+        agent = rng.choice(BROWSER_AGENTS)
+        for _ in range(rng.randint(6, 12)):
+            moment = start + timedelta(seconds=rng.randint(0, 3599))
+            path = rng.choice(BENIGN_PAGES).format(n=rng.randint(1, 40))
+            files.add_access(moment, nginx_line(ip, moment, get(path), 200, rng.randint(800, 24000), agent))
+
+    # Routine CRON sessions and two legitimate SSH users.
+    for offset in (0, 900, 1800, 2700):
+        moment = start + timedelta(seconds=offset)
+        files.add_auth(moment, syslog_line(moment, "CRON", 6100 + offset // 100,
+                                           "pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)"))
+    deploy = start + timedelta(seconds=1200)
+    files.add_auth(deploy, syslog_line(
+        deploy, "sshd", 6201,
+        "Accepted publickey for deploy from 192.0.2.60 port 50510 ssh2: ED25519 SHA256:q8Wm2Yt5Lp3Xc7Vn1Bz9Rk4Hs6Df0Ga2Jx8Ue5Oi3Ty"))
+    files.add_auth(deploy + timedelta(seconds=1), syslog_line(
+        deploy + timedelta(seconds=1), "systemd", 1, "Started Session 41 of user deploy."))
+    for offset, message in (
+        (2400, "Failed password for maria from 198.51.100.40 port 53311 ssh2"),
+        (2420, "Accepted password for maria from 198.51.100.40 port 53312 ssh2"),
+    ):
+        moment = start + timedelta(seconds=offset)
+        files.add_auth(moment, syslog_line(moment, "sshd", 6300 + offset % 100, message))
+
+    # Steady guesser (exact times, no jitter): Nikto recon, then two SSH bursts.
+    for offset, path in ((300, "/.env"), (320, "/wp-login.php"), (340, "/phpmyadmin/")):
+        moment = start + timedelta(seconds=offset)
+        files.add_access(moment, nginx_line("203.0.113.50", moment, get(path), 404, 162, NIKTO_AGENT))
+    add_ssh_guesses(files, "203.0.113.50", start + timedelta(seconds=600),
+                    ["root", "admin", "ubuntu", "test", "oracle", "postgres", "git", "pi"], 50, 7100, 40100)
+    add_ssh_guesses(files, "203.0.113.50", start + timedelta(seconds=1800),
+                    ["root", "admin", "support", "user", "guest", "ftp"], 50, 7200, 40200)
+
+    # Low-and-slow guesser: one attempt every 240 s for an hour, never 5 within 300 s.
+    add_ssh_guesses(files, "198.51.100.77", start + timedelta(seconds=30),
+                    ["root", "admin", "test"] * 5, 240, 7300, 43000)
+    return files
+
+
 # --------------------------------------------------------------------------- writing
 
-SCENARIOS = {"scenario_1_botnet_noise": build_scenario_1}
+SCENARIOS = {
+    "scenario_1_botnet_noise": build_scenario_1,
+    "scenario_2_low_and_slow": build_scenario_2,
+}
 
 
 def write_scenario(files: ScenarioFiles, output_root: Path) -> list[Path]:

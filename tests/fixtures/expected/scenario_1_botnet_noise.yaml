@@ -1,0 +1,32 @@
+# Expected results for Scenario 1 (botnet noise). Design: docs/design/... §6.8.
+#
+# Bot request times include a seeded jitter of 0-5 s (seed 1337), so their timestamps
+# were read from the generator and checked against each bot's start offset
+# (09:02, 09:07, 09:15, 09:21 Asia/Jakarta = 02:xx UTC). Event counts follow directly
+# from each bot's path list: TL-001 counts the sensitive paths, TL-004 every request.
+
+summary:
+  total_findings: 8
+  total_alerts: 0
+  total_campaigns: 0
+  total_parse_errors: 1          # the TLS handshake line from 203.0.113.13
+
+findings:
+  - {rule_id: TL-004, source_ip: 203.0.113.10, timestamp: "2026-12-01T02:02:00Z", events: 6, score_contribution: 10, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-001, source_ip: 203.0.113.10, timestamp: "2026-12-01T02:02:16Z", events: 3, score_contribution: 5, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-004, source_ip: 203.0.113.11, timestamp: "2026-12-01T02:07:01Z", events: 4, score_contribution: 10, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-001, source_ip: 203.0.113.11, timestamp: "2026-12-01T02:07:20Z", events: 2, score_contribution: 5, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-001, source_ip: 192.0.2.50, timestamp: "2026-12-01T02:10:00Z", events: 4, score_contribution: 5, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-004, source_ip: 203.0.113.12, timestamp: "2026-12-01T02:15:05Z", events: 6, score_contribution: 10, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-001, source_ip: 203.0.113.12, timestamp: "2026-12-01T02:16:04Z", events: 2, score_contribution: 5, status: OBSERVED, alert_reason: null}
+  - {rule_id: TL-001, source_ip: 203.0.113.13, timestamp: "2026-12-01T02:21:40Z", events: 3, score_contribution: 5, status: OBSERVED, alert_reason: null}
+
+actors:
+  203.0.113.10: {risk_score: 15, risk_level: LOW, status: OBSERVED, findings: 2, event_counts: {http_request: 6}}
+  203.0.113.11: {risk_score: 15, risk_level: LOW, status: OBSERVED, findings: 2, event_counts: {http_request: 4}}
+  203.0.113.12: {risk_score: 15, risk_level: LOW, status: OBSERVED, findings: 2, event_counts: {auth_failure: 3, http_request: 6}}
+  203.0.113.13: {risk_score: 5, risk_level: LOW, status: OBSERVED, findings: 1, event_counts: {http_request: 4}}
+  192.0.2.50: {risk_score: 5, risk_level: LOW, status: OBSERVED, findings: 1, event_counts: {auth_success: 1, http_request: 4}}
+  198.51.100.21: {risk_score: 0, risk_level: LOW, status: OBSERVED, findings: 0}   # 2 typos then a login
+
+campaigns: []
