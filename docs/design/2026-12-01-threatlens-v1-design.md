@@ -91,15 +91,27 @@ Every source line becomes one `NormalizedEvent` (brief §6) with these additiona
 
 - Files larger than `limits.max_file_size_bytes` are rejected before reading. Lines longer than `limits.max_line_length` (default 8192 bytes) become parse errors.
 - Lines are read as bytes. `raw_sha256` is computed on the original bytes. A line that is not valid UTF-8 becomes a parse error, stored with backslash escapes.
-- Empty lines are recorded as `skipped_lines` (reason `empty_line`).
+- Empty or whitespace-only lines are recorded as `skipped_lines` (reason `empty_line`).
+- Lines containing control characters (C0 range including TAB, and DEL) are parse errors (`control_characters`). Nginx itself writes such bytes as `\xHH`, and rejecting them keeps terminal and HTML output safe downstream.
+- A line starting with a UTF-8 byte order mark is a parse error (`byte_order_mark`) with a message that says so, instead of a confusing downstream error such as an invalid IP.
 - One bad line never stops the run.
-- Each parse error records `source_file`, `line_number`, `reason` and `raw_log`.
+- Each parse error records `source_file`, `line_number`, a stable `reason` code, `raw_log`, and a human-readable `detail`. Over-long lines are stored truncated, with `...[truncated N bytes]`.
+- Common reason codes: `line_too_long`, `invalid_utf8`, `control_characters`, `byte_order_mark`.
 
 **Nginx Combined** (`$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent "$http_referer" "$http_user_agent"`)
 
 - The whole line must match. The IP is validated with `ipaddress`. `$time_local` is parsed with a fixed English month table (independent of system locale) and its own UTC offset, then converted to UTC.
-- The request line must be `METHOD SP origin-form-target SP HTTP/x.y`, where the target starts with `/`. Anything else (TLS bytes on an HTTP port, `"-"`, absolute-form proxy requests) is a parse error in v1, documented as a limitation.
+- The request line must be `METHOD SP origin-form-target SP HTTP/x.y`, where the method is `[A-Z]{1,16}` and the target starts with `/`. Anything else (TLS bytes on an HTTP port, `"-"`, absolute-form proxy requests, lowercase methods) is a parse error in v1, documented as a limitation.
 - `target` comes from `scenario.yaml`, because the format has no host field.
+- Field rules:
+  - `source_ip` is stored in canonical form (`str(ipaddress.ip_address(...))`), so `2001:DB8:0:0::1` and `2001:db8::1` are the same actor. `raw_log` keeps the original text.
+  - `$remote_user` maps to `username`. A User-Agent or user of `-` maps to `null`, because Nginx writes `-` for "absent".
+  - `$status` must be 100–599. `$body_bytes_sent` must be a number. `$http_referer` is validated but not stored.
+  - `path` is the request target before the first `?`. `query` is everything after it, `""` for a bare `?`, or `null` when there is no `?`.
+  - `decoded_target` applies 2 rounds of percent-decoding. `+` becomes a space only in the query. Malformed escapes such as `%zz` are left as they are, and bytes that are not valid UTF-8 become U+FFFD. Decoding can produce control characters (for example from `%00`), so consumers must treat the field as untrusted text.
+  - `payload_signature` = SHA-256 of the decoded query, lowercased, when the query is non-empty.
+- Reason codes: `invalid_format`, `invalid_ip`, `invalid_timestamp`, `invalid_request_line`, `invalid_status`.
+- The line pattern uses anchored, negated character classes with no nested quantifiers. A check on adversarial 8 KB lines took under 0.1 ms per line.
 
 **auth.log (traditional syslog)** (`Mmm dd HH:MM:SS host program[pid]: message`)
 

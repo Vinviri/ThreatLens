@@ -137,12 +137,17 @@ class NormalizedEvent:
 
 @dataclass(frozen=True, slots=True)
 class ParseError:
-    """A line that the strict parser rejected, kept so nothing disappears silently."""
+    """A line that the strict parser rejected, kept so nothing disappears silently.
+
+    ``reason`` is a stable code (for example ``invalid_ip``) suitable for grouping;
+    ``detail`` is a human-readable explanation of what exactly was wrong.
+    """
 
     source_file: str
     line_number: int
     reason: str
     raw_log: str
+    detail: str = ""
 
 
 @dataclass(frozen=True, slots=True)
