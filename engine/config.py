@@ -16,6 +16,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from enum import StrEnum
+from itertools import pairwise
 from pathlib import Path
 from typing import Any, TypeVar
 from zoneinfo import ZoneInfo
@@ -388,7 +389,7 @@ def _level_table(
     )
     if entries[0][1] != 0:
         raise ConfigError(f"{path} must start at 0 (lowest level is {entries[0][0].value}={entries[0][1]})")
-    for (lower, low_min), (upper, up_min) in zip(entries, entries[1:]):
+    for (lower, low_min), (upper, up_min) in pairwise(entries):
         if up_min <= low_min:
             raise ConfigError(f"{path} minimums must strictly increase ({lower.value}={low_min}, {upper.value}={up_min})")
     if maximum is not None and entries[-1][1] > maximum:

@@ -14,9 +14,9 @@ from __future__ import annotations
 
 import argparse
 import sys
-from datetime import datetime, timezone
+from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Sequence
 
 from engine import __version__
 from engine.config import DEFAULT_CONFIG_PATH, ConfigError, load_config, load_scenario
@@ -52,7 +52,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     try:
         result = run_analysis(args.scenario, args.config, args.rules)
-        path = export_analysis(result, args.output, datetime.now(timezone.utc).replace(microsecond=0))
+        path = export_analysis(result, args.output, datetime.now(UTC).replace(microsecond=0))
     except _EXPECTED_ERRORS as exc:
         print(f"error: {exc}", file=sys.stderr)
         return EXIT_INPUT_ERROR

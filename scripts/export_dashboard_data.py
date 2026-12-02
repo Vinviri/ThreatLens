@@ -17,7 +17,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -62,7 +62,7 @@ def main() -> int:
     parser.add_argument("--scenarios", type=Path, default=DEFAULT_SCENARIOS_DIR, help="scenario folders (default: data/scenarios)")
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT_DIR, help="output folder (default: dashboard/public/data)")
     args = parser.parse_args()
-    entries = export_all(args.scenarios, args.output, datetime.now(timezone.utc).replace(microsecond=0))
+    entries = export_all(args.scenarios, args.output, datetime.now(UTC).replace(microsecond=0))
     for entry in entries:
         summary = entry["summary"]
         print(f"{entry['scenario_id']}: {summary['total_findings']} findings, {summary['total_alerts']} alerts, "

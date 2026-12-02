@@ -15,9 +15,9 @@ The detector never computes risk scores or alert status; the risk engine does th
 from __future__ import annotations
 
 from collections import deque
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Sequence
 
 from engine.config import DedupConfig
 from engine.models import (

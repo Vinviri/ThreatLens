@@ -17,9 +17,9 @@ for an analyst; it is not a probability that anything was compromised.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from datetime import datetime
-from typing import Sequence
 
 from engine.config import DedupConfig, RiskConfig, classify_level
 from engine.models import (

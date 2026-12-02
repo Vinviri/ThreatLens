@@ -8,7 +8,8 @@ from factories import at, auth_event, http_event, make_finding
 from engine.config import load_config
 from engine.correlation_engine import correlate
 from engine.detector import detect
-from engine.models import ConfidenceLevel, CorrelationEvidenceType as Ev
+from engine.models import ConfidenceLevel
+from engine.models import CorrelationEvidenceType as Ev
 from engine.risk_engine import assess_risk
 from engine.rule_loader import DEFAULT_RULES_DIR, load_rules
 
@@ -204,7 +205,7 @@ def test_actor_in_two_campaigns():
 
 
 def test_input_order_does_not_matter():
-    findings = list(_scenario_3()) + [_f("TL-001", D, 40, 50, "reconnaissance")]
+    findings = [*_scenario_3(), _f("TL-001", D, 40, 50, "reconnaissance")]
     risk = assess_risk([], findings, CONFIG.risk, CONFIG.dedup)
     expected = correlate(risk.findings, risk.actors, CONFIG.correlation)
     shuffled = list(risk.findings)

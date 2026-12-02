@@ -42,7 +42,7 @@ def test_shared_payload_is_the_identical_probe(result):
     campaign = result.correlation.campaigns[0]
     edge = next(e for e in campaign.edges if {e.ip_a, e.ip_b} == {EXPLOIT, RECON})
     payload = next(i for i in edge.evidence if i.evidence_type is CorrelationEvidenceType.SHARED_PAYLOAD_SIGNATURE)
-    assert sha256_hex("id=1' or '1'='1".encode("utf-8")) in payload.description
+    assert sha256_hex(b"id=1' or '1'='1") in payload.description
 
 
 def test_handoff_direction_follows_the_kill_chain(result):

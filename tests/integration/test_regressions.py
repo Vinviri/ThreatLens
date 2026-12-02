@@ -34,7 +34,7 @@ def test_detection_reason_grammar_with_one_duplicate():
     failures = [auth_event(seconds=s) for s in (0, 10, 20, 30)]
     duplicate = auth_event(seconds=30, duplicate_of=failures[-1].event_id)
     fifth = auth_event(seconds=40)
-    finding = detect(failures + [duplicate, fifth], RuleSet((rule,), "rs-test"),
+    finding = detect([*failures, duplicate, fifth], RuleSet((rule,), "rs-test"),
                      DedupConfig(window_seconds=300, max_windows_per_rule=3)).findings[0]
     assert "including 1 duplicate line that was not counted." in finding.detection_reason
 

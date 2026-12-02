@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import itertools
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from urllib.parse import unquote_plus
 
 from engine.models import (
@@ -27,7 +27,7 @@ from engine.models import (
     sha256_hex,
 )
 
-BASE_TIME = datetime(2026, 12, 1, 2, 0, 0, tzinfo=timezone.utc)
+BASE_TIME = datetime(2026, 12, 1, 2, 0, 0, tzinfo=UTC)
 _line_numbers = itertools.count(1)
 
 
@@ -128,7 +128,7 @@ def make_finding(
     """
     if events is None:
         events = [http_event(seconds=seconds, ip=ip, target=target, path=f"/{rule_id.lower()}")]
-    finding_id = "fnd-" + sha256_hex(f"{rule_id}|{ip}|{target}|{seconds}".encode("utf-8"))[:16]
+    finding_id = "fnd-" + sha256_hex(f"{rule_id}|{ip}|{target}|{seconds}".encode())[:16]
     return Finding(
         finding_id=finding_id, rule_id=rule_id, title=f"Test rule {rule_id}", severity=severity,
         risk_points=risk_points, source_ip=ip, target=target, log_source=LogSource.NGINX,
@@ -140,5 +140,5 @@ def make_finding(
             for e in events
         ),
         payload_signatures=payload_signatures, matched_conditions=("test",), detection_reason="test",
-        matched_rule_yaml=f"id: {rule_id}\n", rule_sha256=sha256_hex(f"id: {rule_id}\n".encode("utf-8")),
+        matched_rule_yaml=f"id: {rule_id}\n", rule_sha256=sha256_hex(f"id: {rule_id}\n".encode()),
     )

@@ -7,7 +7,8 @@ __pycache__/
 build/
 dist/
 
-# Generated analysis output (regenerate with `threatlens analyze`; publishing is decided in Phase 4)
+# Generated analysis output (regenerate with `threatlens analyze`). Not committed: CI runs the engine
+# and publishes the dashboard data to GitHub Pages (.github/workflows/ci.yml).
 data/output/*/
 
 # Dashboard (Phase 3)

@@ -1,6 +1,6 @@
 """Unit tests for the strict Nginx Combined parser."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -10,7 +10,7 @@ from engine.models import EventType, LogSource, NormalizedEvent, ParseError, mak
 from engine.parsers import NginxParser, SourceContext, parse_nginx_file
 
 CONTEXT = SourceContext(scenario_id="scenario_test", source_file="access.log", target="web-server-01")
-UTC = timezone.utc
+UTC = UTC
 VALID = '192.0.2.10 - - [01/Dec/2026:09:00:00 +0700] "GET /admin HTTP/1.1" 404 153 "-" "Mozilla/5.0 (X11; Linux x86_64)"'
 
 
@@ -65,7 +65,7 @@ def test_query_split_decoded_and_signed():
     assert event.path == "/search"
     assert event.query == "q=1%27%20UNION%20SELECT%20password%20FROM%20users--"
     assert event.decoded_target == "/search?q=1' UNION SELECT password FROM users--"
-    assert event.payload_signature == sha256_hex("q=1' union select password from users--".encode("utf-8"))
+    assert event.payload_signature == sha256_hex(b"q=1' union select password from users--")
 
 
 def test_double_encoded_payload_decoded_in_two_rounds():

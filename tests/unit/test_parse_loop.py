@@ -4,7 +4,7 @@ A tiny stub line parser is used so these tests do not depend on any real log for
 lines starting with "ok" become events, anything else becomes a parse error.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -23,7 +23,7 @@ class StubParser:
             return ParseError(SOURCE, line_number, "invalid_format", text, "stub rejects this line")
         return NormalizedEvent(
             event_id=make_event_id("scenario_test", SOURCE, line_number, raw),
-            timestamp=datetime(2026, 12, 1, 2, 0, 0, tzinfo=timezone.utc),
+            timestamp=datetime(2026, 12, 1, 2, 0, 0, tzinfo=UTC),
             source_ip="192.0.2.10",
             target="web-server-01",
             log_source=LogSource.NGINX,

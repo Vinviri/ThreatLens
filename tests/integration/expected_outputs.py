@@ -7,8 +7,9 @@ keeps only what those files describe, so a test can compare the two exactly.
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from engine.exporter import AnalysisResult
 from engine.models import format_utc
@@ -89,5 +90,5 @@ def restrict_to_expected_keys(actual: Any, expected: Any) -> Any:
     if isinstance(expected, dict) and isinstance(actual, dict):
         return {key: restrict_to_expected_keys(actual.get(key), value) for key, value in expected.items()}
     if isinstance(expected, list) and isinstance(actual, list) and len(expected) == len(actual):
-        return [restrict_to_expected_keys(a, e) for a, e in zip(actual, expected)]
+        return [restrict_to_expected_keys(a, e) for a, e in zip(actual, expected, strict=True)]
     return actual

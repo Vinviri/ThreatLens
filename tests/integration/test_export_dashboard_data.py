@@ -2,14 +2,14 @@
 
 import importlib.util
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 SCENARIOS = ROOT / "data" / "scenarios"
-GENERATED_AT = datetime(2026, 12, 4, 1, 2, 3, tzinfo=timezone.utc)
+GENERATED_AT = datetime(2026, 12, 4, 1, 2, 3, tzinfo=UTC)
 
 
 def _load_script():
@@ -67,7 +67,7 @@ def test_only_expected_files_are_written(exported):
 
 def test_dashboard_test_fixtures_match_the_engine(tmp_path):
     """dashboard/src/fixtures holds real engine output; this fails if the engine changes and they go stale."""
-    fixed = datetime(2026, 12, 1, 0, 0, 0, tzinfo=timezone.utc)
+    fixed = datetime(2026, 12, 1, 0, 0, 0, tzinfo=UTC)
     _load_script().export_all(SCENARIOS, tmp_path, fixed)
     fixtures = ROOT / "dashboard" / "src" / "fixtures"
     for name in ("index.json", "scenario_3_coordinated_attack.json"):

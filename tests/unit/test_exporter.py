@@ -2,7 +2,7 @@
 
 import json
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -29,7 +29,7 @@ from engine.risk_engine import assess_risk
 from engine.rule_loader import DEFAULT_RULES_DIR, load_rules
 
 CONFIG = load_config()
-GENERATED_AT = datetime(2026, 12, 2, 3, 4, 5, tzinfo=timezone.utc)
+GENERATED_AT = datetime(2026, 12, 2, 3, 4, 5, tzinfo=UTC)
 A, B, C = "192.0.2.10", "198.51.100.7", "203.0.113.5"
 
 
@@ -157,7 +157,7 @@ def test_render_is_deterministic_and_only_generated_at_changes():
     again = render_report(build_report(RESULT, GENERATED_AT))
     later = render_report(build_report(RESULT, GENERATED_AT + timedelta(hours=1)))
     assert first == again
-    differing = [(a, b) for a, b in zip(first.splitlines(), later.splitlines()) if a != b]
+    differing = [(a, b) for a, b in zip(first.splitlines(), later.splitlines(), strict=True) if a != b]
     assert differing == [('    "generated_at": "2026-12-02T03:04:05Z",', '    "generated_at": "2026-12-02T04:04:05Z",')]
 
 

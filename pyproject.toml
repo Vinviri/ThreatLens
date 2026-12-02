@@ -17,13 +17,28 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "ruff==0.17.6"]
 
 [project.scripts]
 threatlens = "engine.cli:main"
 
 [tool.setuptools]
 packages = ["engine"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+extend-exclude = ["dashboard"]
+
+[tool.ruff.lint]
+# Errors, imports, modern syntax, likely bugs (bugbear) and security checks (bandit).
+select = ["E4", "E7", "E9", "F", "W", "I", "UP", "B", "S", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert, run the ThreatLens CLI itself, and shuffle with seeded random.
+"tests/**" = ["S101", "S603", "S311"]
+# Synthetic data and benchmarks use seeded, non-cryptographic random on purpose.
+"scripts/**" = ["S311"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

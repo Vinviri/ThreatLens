@@ -1,6 +1,6 @@
 """Unit tests for the strict auth.log (traditional syslog, sshd) parser and scenario-wide parsing."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -10,7 +10,7 @@ from engine.models import EventType, LogSource, NormalizedEvent, ParseError, Ski
 from engine.parsers import AuthLogParser, LogFileError, SourceContext, parse_auth_file, parse_scenario_sources
 
 CONTEXT = SourceContext(scenario_id="scenario_test", source_file="auth.log", target="web-server-01")
-UTC = timezone.utc
+UTC = UTC
 FAILED_ROOT = "Dec  1 09:00:00 web-server-01 sshd[1001]: Failed password for root from 192.0.2.10 port 50000 ssh2"
 
 
@@ -167,5 +167,5 @@ def test_parse_scenario_sources_merges_all_files(tmp_path):
 
 def test_parse_scenario_sources_missing_file(tmp_path):
     directory = _write_scenario(tmp_path, None, [FAILED_ROOT])
-    with pytest.raises(LogFileError, match="access.log"):
+    with pytest.raises(LogFileError, match=r"access.log"):
         parse_scenario_sources(load_scenario(directory), load_config().limits)

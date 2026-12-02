@@ -11,9 +11,11 @@ from engine.models import (
     Aggregation,
     EventType,
     LogSource,
-    MatchOperator as Op,
     RuleSet,
     sha256_hex,
+)
+from engine.models import (
+    MatchOperator as Op,
 )
 from engine.rule_loader import DEFAULT_RULES_DIR, load_rules
 
@@ -199,14 +201,14 @@ def test_counter_restarts_after_window_closes():
 def test_duplicates_do_not_count_toward_threshold():
     events = _failures([0, 10, 20, 30])
     duplicate = auth_event(seconds=30, duplicate_of=events[-1].event_id)
-    assert _detect(events + [duplicate], BRUTE).findings == ()
+    assert _detect([*events, duplicate], BRUTE).findings == ()
 
 
 def test_duplicates_inside_window_are_evidence():
     events = _failures([0, 10, 20, 30])
     duplicate = auth_event(seconds=30, duplicate_of=events[-1].event_id)
     fifth = auth_event(seconds=40)
-    finding = _detect(events + [duplicate, fifth], BRUTE).findings[0]
+    finding = _detect([*events, duplicate, fifth], BRUTE).findings[0]
     assert duplicate.event_id in finding.event_ids
     assert finding.timestamp == at(40)
 

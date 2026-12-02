@@ -21,10 +21,11 @@ from __future__ import annotations
 
 import ipaddress
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Protocol, Sequence
+from typing import Protocol
 from urllib.parse import unquote, unquote_plus
 from zoneinfo import ZoneInfo
 
@@ -354,7 +355,7 @@ class AuthLogParser:
             raise _LineRejected("invalid_timestamp", f"not a real date and time in {year}: {exc}") from exc
         # Commit the year/month state only for valid timestamps.
         self._year, self._previous_month = year, month
-        return local.astimezone(timezone.utc)
+        return local.astimezone(UTC)
 
     def _build_event(
         self, message: str, pattern: re.Pattern[str], event_type: EventType,
@@ -464,7 +465,7 @@ def _parse_nginx_time(value: str) -> datetime:
         )
     except ValueError as exc:
         raise _LineRejected("invalid_timestamp", f"{value!r} is not a real date and time: {exc}") from exc
-    return local.astimezone(timezone.utc)
+    return local.astimezone(UTC)
 
 
 def _parse_request_line(value: str) -> tuple[str, str, str | None]:

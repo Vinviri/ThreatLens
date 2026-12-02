@@ -26,7 +26,7 @@ import sys
 import tempfile
 import time
 import tracemalloc
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -145,7 +145,7 @@ def run_once(lines: int, measure_memory: bool) -> dict[str, float | int]:
         correlation = correlate(risk.findings, risk.actors, config.correlation)
         lap("correlate")
         result = AnalysisResult(scenario, config, ruleset, parsed, detection, risk, correlation)
-        text = render_report(build_report(result, datetime(2026, 12, 4, tzinfo=timezone.utc)))
+        text = render_report(build_report(result, datetime(2026, 12, 4, tzinfo=UTC)))
         lap("export")
         peak = tracemalloc.get_traced_memory()[1] if measure_memory else 0
         if measure_memory:

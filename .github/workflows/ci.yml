@@ -1,0 +1,114 @@
+# CI for ThreatLens, and the GitHub Pages deployment of the dashboard.
+#
+# GitHub Pages only serves static files; it cannot run the Python engine. So the
+# deploy job runs the engine here, exports the three scenarios to JSON, builds the
+# dashboard with that data, and publishes the result (brief §18).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  engine:
+    name: Engine (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint (ruff, including bandit security rules)
+        run: ruff check .
+      - name: Test (pytest)
+        # On Linux the real symlink test runs too; Windows skips it.
+        run: pytest -q
+      - name: CLI smoke run
+        run: threatlens analyze --scenario data/scenarios/scenario_3_coordinated_attack --output "$RUNNER_TEMP/output"
+
+  dashboard:
+    name: Dashboard
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Type-check
+        run: npm run typecheck
+      - name: Test (vitest)
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Content Security Policy is in the built page
+        run: grep -q 'http-equiv="Content-Security-Policy"' dist/index.html
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [engine, dashboard]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install the engine
+        run: python -m pip install -e .
+      - name: Run the engine on every scenario and export the dashboard data
+        run: python scripts/export_dashboard_data.py
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Build the dashboard with that data
+        working-directory: dashboard
+        run: |
+          npm ci
+          npm run build
+          test -f dist/data/index.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dashboard/dist
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

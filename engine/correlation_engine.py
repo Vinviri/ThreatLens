@@ -22,8 +22,8 @@ signatures, never other activity of the actors.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
-from typing import Sequence
 
 from engine.config import CorrelationConfig, classify_level
 from engine.models import (

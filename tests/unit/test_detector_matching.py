@@ -4,7 +4,8 @@ import pytest
 from factories import auth_event, http_event, make_rule, matcher
 
 from engine.detector import match_event
-from engine.models import EventType, LogSource, MatchCondition, MatchOperator as Op
+from engine.models import EventType, LogSource, MatchCondition
+from engine.models import MatchOperator as Op
 
 
 @pytest.mark.parametrize(("operator", "value", "expected"), [

@@ -27,7 +27,7 @@ def test_python_object_tag_rejected():
 
 
 def test_syntax_error_wrapped_with_source_name():
-    with pytest.raises(YamlLoadError, match="broken.yaml"):
+    with pytest.raises(YamlLoadError, match=r"broken.yaml"):
         load_yaml_strict("a: [1, 2", "broken.yaml")
 
 

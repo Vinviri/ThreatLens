@@ -2,7 +2,7 @@
 
 import dataclasses
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
@@ -14,7 +14,7 @@ from engine.models import (
     sha256_hex,
 )
 
-UTC = timezone.utc
+UTC = UTC
 RAW = b"Dec  1 09:00:00 web-server-01 sshd[1001]: Failed password for root from 192.0.2.10 port 50000 ssh2"
 
 
