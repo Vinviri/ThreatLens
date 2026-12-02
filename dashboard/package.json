@@ -1,7 +1,7 @@
 {
   "name": "threatlens-dashboard",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Static investigation dashboard for ThreatLens analysis output (synthetic data only).",
   "scripts": {
