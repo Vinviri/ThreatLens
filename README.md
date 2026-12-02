@@ -1,10 +1,12 @@
 # ThreatLens
 
+[![CI](https://github.com/Vinviri/ThreatLens/actions/workflows/ci.yml/badge.svg)](https://github.com/Vinviri/ThreatLens/actions/workflows/ci.yml)
+
 **SOC detection engine and actor-centric investigation platform**, built as a Blue Team portfolio project.
 
 ThreatLens reads raw Nginx access logs and Linux `auth.log`, detects attacks with YAML rules, scores each attacker by source IP, recognises when several IPs act as one team, and lets you replay and investigate the whole incident in a static web dashboard. Every conclusion traces back to the raw log line and the exact rule that produced it.
 
-**Live demo:** *published with GitHub Pages; the link is added at deployment.* It opens on a phone, tablet or laptop with nothing to install or start.
+**Live demo: [vinviri.github.io/ThreatLens](https://vinviri.github.io/ThreatLens/)**. It opens on a phone, tablet or laptop with nothing to install or start.
 
 ![ThreatLens dashboard, Scenario 3 overview](docs/images/overview.png)
 
@@ -129,7 +131,7 @@ The engine runs offline, locally or in CI, and produces one JSON file per scenar
 **Requirements:** Python 3.11 or newer; Node.js 22 for the dashboard.
 
 ```bash
-git clone <repository-url> ThreatLens
+git clone https://github.com/Vinviri/ThreatLens.git
 cd ThreatLens
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -226,7 +228,7 @@ A complete incident report is in [docs/samples/scenario_3_incident_report.md](do
 
 A three-minute tour of Scenario 3, also written out in [docs/SAMPLE_INVESTIGATION.md](docs/SAMPLE_INVESTIGATION.md):
 
-1. **Open the demo.** Choose *Coordinated attack*. The Overview shows 3 alerts and one campaign of three IPs.
+1. **Open the [demo](https://vinviri.github.io/ThreatLens/).** Choose *Coordinated attack*. The Overview shows 3 alerts and one campaign of three IPs.
 2. **Replay it.** Reset, then play at 5×. Watch reconnaissance, the brute force and sqlmap appear in order. The campaign forms at **07:08:20**, when the last piece of evidence lands.
 3. **Open the brute force** (TL-002, 198.51.100.90). Read why it fired, the 8 raw log lines with hashes, and the rule YAML. On the actor's timeline, a **successful login as `webadmin`** follows.
 4. **Open Campaigns.** Two links are kill-chain handoffs (recon → brute force → exploitation). One is an identical SQL injection payload. The unrelated scanner's links score 35, below the threshold, so it stays out.
@@ -269,7 +271,7 @@ GitHub Pages serves only static files and **cannot run the Python engine**. The 
 
 The generated JSON is not committed. `base: "./"` keeps every asset and data path relative, so the site works under any Pages sub-path.
 
-**One-time setup:** in the repository settings, set *Pages → Build and deployment → Source* to **GitHub Actions**.
+**One-time setup for a fork:** in the repository settings, set *Pages → Build and deployment → Source* to **GitHub Actions**.
 
 ## Limitations
 
