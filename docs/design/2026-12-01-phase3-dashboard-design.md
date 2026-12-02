@@ -43,7 +43,7 @@ The brief pins: dark, clean, minimalist, professional SOC interface; neutral dar
   | low | `#8FA3BF` | LOW |
   | medium | `#D9A63A` | MEDIUM |
   | high | `#E8813A` | HIGH |
-  | critical | `#E5534B` | CRITICAL |
+  | critical | `#EE6A62` | CRITICAL (was `#E5534B`; lightened in P3-5 to reach 4.5:1 on raised surfaces) |
   | link | `#9D8CF0` | correlation and campaigns only |
 
 - **Type:**

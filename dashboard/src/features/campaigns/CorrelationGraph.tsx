@@ -1,7 +1,7 @@
 // Actors on a circle, joined by their correlation edges:
 //   spanning — solid violet: the links that set a campaign's confidence;
 //   strong   — dashed violet: at or above the threshold, but not needed to connect the group;
-//   weak     — dashed grey: below the threshold, so these actors were not grouped.
+//   weak     — dashed grey: below the threshold, so the link does not group actors.
 
 import type { RiskLevel } from "../../utils/analysisTypes";
 import { SEVERITY_COLOR } from "../../utils/severity";

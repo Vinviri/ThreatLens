@@ -118,6 +118,48 @@ describe("App shell", () => {
     expect(screen.getByRole("tab", { name: "Campaigns" })).toHaveAttribute("aria-selected", "true");
   });
 
+  it("gives keyboard focus back to the control that opened the drawer", async () => {
+    const user = userEvent.setup();
+    window.location.hash = "#/overview?scenario=scenario_3_coordinated_attack";
+    render(<App fetchFn={fixtureFetch()} />);
+    const feed = await screen.findByRole("region", { name: "Detections" });
+    const opener = within(feed).getAllByRole("button", { name: "TL-002 SSH brute force" })[0]!;
+    await user.click(opener);
+    expect(screen.getByRole("dialog", { name: "SSH brute force" })).toHaveFocus();
+
+    await user.click(screen.getByRole("button", { name: "Close investigation" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+  });
+
+  it("names the browser tab after the scenario", async () => {
+    window.location.hash = "#/overview?scenario=scenario_3_coordinated_attack";
+    render(<App fetchFn={fixtureFetch()} />);
+    await overviewLoaded();
+    expect(document.title).toBe("Coordinated attack · ThreatLens");
+  });
+
+  it("exports the incident report from the header and from the drawer", async () => {
+    const names: string[] = [];
+    URL.createObjectURL = vi.fn(() => "blob:threatlens/report");
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      names.push(this.download);
+    });
+    const sqli = scenarioFixture.findings.find((f) => f.rule_id === "TL-003")!;
+    window.location.hash = `#/overview?scenario=scenario_3_coordinated_attack&finding=${sqli.finding_id}`;
+    render(<App fetchFn={fixtureFetch()} />);
+    const drawer = await screen.findByRole("dialog");
+
+    fireEvent.click(screen.getByRole("button", { name: "Export report" }));
+    fireEvent.click(within(drawer).getByRole("button", { name: "Export incident report" }));
+
+    expect(names).toEqual(Array(2).fill("threatlens-incident-scenario_3_coordinated_attack.md"));
+    const blob = vi.mocked(URL.createObjectURL).mock.calls[0]![0] as Blob;
+    expect(await blob.text()).toContain("# Incident report: Coordinated attack");
+    click.mockRestore();
+  });
+
   it("explains what to run when the data is missing", async () => {
     render(<App fetchFn={fixtureFetch({ "./data/index.json": () => new Response("nope", { status: 404 }) })} />);
     const alert = await screen.findByRole("alert");

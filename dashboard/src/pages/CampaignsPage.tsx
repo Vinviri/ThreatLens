@@ -72,7 +72,7 @@ export function CampaignsPage({ analysis, selectedCampaignId, onSelectCampaign, 
             <ul className="space-y-1.5 text-xs text-ink-2">
               <li className="flex items-center gap-2"><span className="h-0.5 w-6 bg-link" />Sets the campaign's confidence</li>
               <li className="flex items-center gap-2"><span className="w-6 border-t-[1.5px] border-dashed border-link" />Strong link, not needed to connect the group</li>
-              <li className="flex items-center gap-2"><span className="w-6 border-t-[1.5px] border-dotted border-line-strong" />Below the threshold of {threshold}: not grouped</li>
+              <li className="flex items-center gap-2"><span className="w-6 border-t-[1.5px] border-dotted border-line-strong" />Below the threshold of {threshold}: does not group actors</li>
             </ul>
           </div>
         </Panel>
@@ -85,7 +85,7 @@ export function CampaignsPage({ analysis, selectedCampaignId, onSelectCampaign, 
       )}
 
       {weak.length > 0 && (
-        <Panel title="Links below the threshold" aside={`Under ${threshold}, so these actors were not grouped`}>
+        <Panel title="Links below the threshold" aside={`Under ${threshold}, so these links do not group actors`}>
           <EdgeList edges={weak} findings={findings} onOpenFinding={onOpenFinding} />
         </Panel>
       )}

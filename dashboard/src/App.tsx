@@ -1,9 +1,11 @@
+import { useEffect } from "react";
 import { Header } from "./components/Header";
 import { LoadFailed, Loading } from "./components/StatusMessage";
 import { TabBar, VIEW_LABELS } from "./components/TabBar";
 import { useHashRoute, type View } from "./hooks/useHashRoute";
 import { useLoad } from "./hooks/useLoad";
 import { InvestigationDrawer } from "./features/investigation/InvestigationDrawer";
+import { exportIncidentReport } from "./features/investigation/incidentReport";
 import { ReplayProvider } from "./features/replay/ReplayContext";
 import { TimeSpine } from "./features/replay/TimeSpine";
 import { ActorsPage } from "./pages/ActorsPage";
@@ -29,6 +31,12 @@ export default function App({ fetchFn = fetch }: AppProps) {
     selected?.file ?? "none",
   );
 
+  // The tab title names the scenario, so several open tabs stay distinguishable.
+  const selectedTitle = selected?.title ?? null;
+  useEffect(() => {
+    document.title = selectedTitle ? `${selectedTitle} · ThreatLens` : "ThreatLens";
+  }, [selectedTitle]);
+
   const scenarioId = selected?.scenario_id ?? null;
   const selectScenario = (next: string) => navigate({ view: route.view, id: null, scenario: next, finding: null });
   const selectView = (view: View) => navigate({ view, id: null, scenario: scenarioId, finding: null });
@@ -49,6 +57,7 @@ export default function App({ fetchFn = fetch }: AppProps) {
         selected={selected?.scenario_id ?? null}
         rulesetVersion={ready?.metadata.ruleset_version ?? null}
         onSelect={selectScenario}
+        onExport={ready ? () => exportIncidentReport(ready) : undefined}
       />
       {analysis.status === "loading" && <Loading what={selected?.title ?? "scenario"} />}
       {analysis.status === "error" && <LoadFailed message={analysis.message} />}

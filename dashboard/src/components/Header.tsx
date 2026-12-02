@@ -1,3 +1,4 @@
+import { Download } from "lucide-react";
 import type { ScenarioIndexEntry } from "../utils/analysisTypes";
 
 interface HeaderProps {
@@ -5,9 +6,11 @@ interface HeaderProps {
   selected: string | null;
   rulesetVersion: string | null;
   onSelect: (scenarioId: string) => void;
+  /** Present once a scenario has loaded. */
+  onExport?: () => void;
 }
 
-export function Header({ scenarios, selected, rulesetVersion, onSelect }: HeaderProps) {
+export function Header({ scenarios, selected, rulesetVersion, onSelect, onExport }: HeaderProps) {
   return (
     <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-4 py-2.5">
       <h1 className="text-[15px] font-medium tracking-tight">ThreatLens</h1>
@@ -33,6 +36,16 @@ export function Header({ scenarios, selected, rulesetVersion, onSelect }: Header
           </>
         )}
       </p>
+      {onExport && (
+        <button
+          type="button"
+          onClick={onExport}
+          className="flex items-center gap-1.5 rounded-md border border-line-strong bg-raised px-2.5 py-1 text-sm hover:border-ink-2"
+        >
+          <Download aria-hidden className="size-3.5" />
+          Export report
+        </button>
+      )}
     </header>
   );
 }

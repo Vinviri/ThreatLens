@@ -1,12 +1,13 @@
 // The investigation drawer: everything behind one finding, traceable to the raw log lines
 // and the exact rule text that produced it. All engine text is rendered as React text.
 
-import { X } from "lucide-react";
+import { Download, X } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
 import type { AnalysisOutput, Finding, Status } from "../../utils/analysisTypes";
 import { formatClock, plural } from "../../utils/format";
 import { SEVERITY_COLOR, SEVERITY_LABEL } from "../../utils/severity";
 import { useReplay } from "../replay/ReplayContext";
+import { exportIncidentReport } from "./incidentReport";
 
 interface InvestigationDrawerProps {
   analysis: AnalysisOutput;
@@ -46,6 +47,16 @@ export function InvestigationDrawer({ analysis, findingId, onClose, onOpenActor 
   const finding = analysis.findings.find((f) => f.finding_id === findingId);
   const atT = snapshot.findings.find((f) => f.finding_id === findingId);
 
+  // Remember what had focus when the drawer opened and give focus back on close,
+  // so keyboard users continue where they were. Declared first: it must run before
+  // the drawer takes focus.
+  useEffect(() => {
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    return () => {
+      if (opener?.isConnected) opener.focus();
+    };
+  }, []);
+
   useEffect(() => {
     drawer.current?.focus();
   }, [findingId]);
@@ -68,16 +79,19 @@ export function InvestigationDrawer({ analysis, findingId, onClose, onOpenActor 
       className="fixed inset-y-0 right-0 z-20 flex w-full flex-col border-l border-line-strong bg-panel outline-none sm:w-[480px]"
     >
       <div className="flex items-start gap-3 border-b border-line px-4 py-3">
-        <h2 id="investigation-title" className="min-w-0 flex-1 text-[15px] font-medium">
-          {finding ? finding.title : "Finding not found"}
-        </h2>
+        <div className="min-w-0 flex-1">
+          <h2 id="investigation-title" className="text-[15px] font-medium">
+            {finding ? finding.title : "Finding not found"}
+          </h2>
+          <p className="mt-0.5 break-all font-mono text-[11px] text-ink-2">{findingId}</p>
+        </div>
         <button type="button" onClick={onClose} aria-label="Close investigation" className="rounded p-1 text-ink-2 hover:text-ink">
           <X aria-hidden className="size-4" />
         </button>
       </div>
 
       {finding ? (
-        <div className="flex flex-col gap-3 overflow-y-auto px-4 py-3 text-sm">
+        <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-3 text-sm">
           <div className="flex flex-wrap gap-1.5">
             <Badge tone={SEVERITY_COLOR[finding.severity]}>
               {statusText(finding, atT?.statusAtT ?? finding.status, analysis.metadata.configuration.risk.alert_escalation_score)}
@@ -143,8 +157,20 @@ export function InvestigationDrawer({ analysis, findingId, onClose, onOpenActor 
           </Section>
         </div>
       ) : (
-        <p className="px-4 py-3 text-sm text-ink-2">This finding is not part of {analysis.metadata.scenario.title}.</p>
+        <p className="flex-1 px-4 py-3 text-sm text-ink-2">This finding is not part of {analysis.metadata.scenario.title}.</p>
       )}
+
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-line px-4 py-2.5">
+        <p className="text-xs text-ink-2">The report covers the whole scenario.</p>
+        <button
+          type="button"
+          onClick={() => exportIncidentReport(analysis)}
+          className="flex items-center gap-1.5 rounded-md border border-line-strong bg-raised px-2.5 py-1 text-sm hover:border-ink-2"
+        >
+          <Download aria-hidden className="size-3.5" />
+          Export incident report
+        </button>
+      </div>
     </aside>
   );
 }

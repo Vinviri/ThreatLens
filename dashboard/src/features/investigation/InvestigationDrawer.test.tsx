@@ -23,6 +23,7 @@ describe("InvestigationDrawer", () => {
     renderDrawer(SQLI.finding_id);
     const dialog = screen.getByRole("dialog", { name: "SQL injection pattern in request" });
     expect(dialog).toHaveFocus();
+    expect(within(dialog).getByText(SQLI.finding_id)).toBeInTheDocument();
     for (const badge of ["High, alert by severity", "TL-003", "TA0001 / T1190", "+30 risk", "Detected 07:08:20 UTC"]) {
       expect(within(dialog).getByText(badge)).toBeInTheDocument();
     }
